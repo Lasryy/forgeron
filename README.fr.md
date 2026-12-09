@@ -22,6 +22,7 @@
   <br><br>
   <a href="#-démarrage-rapide">Démarrage rapide</a> ·
   <a href="#-ce-quil-fait">Ce qu'il fait</a> ·
+  <a href="#-ce-qui-se-passe-quand-tu-demandes-un-skill">Étape par étape</a> ·
   <a href="#-demande-simplement">Exemples</a> ·
   <a href="#️-comment-demander-un-skill">Bien demander</a> ·
   <a href="#-la-boîte-à-outils">Outils</a> ·
@@ -121,6 +122,27 @@ forgeron choisit l'un des cinq parcours selon ta demande :
 | **C · Auditer** | Vérifier un skill tiers **avant** de l'installer, sans exécuter son code |
 | **D · Fusionner ou découper** | Deux skills se chevauchent, ou un seul en fait trop |
 | **E · Diagnostiquer** | Un skill ne se déclenche jamais, ou se déclenche sur tout |
+
+## 🔬 Ce qui se passe quand tu demandes un skill
+
+forgeron ne se contente pas d'écrire un `SKILL.md`. Il prouve que le skill vaut la peine, en 11 étapes qu'il te montre sous forme de checklist :
+
+1. **Cadrer** : l'objectif, les mots qui doivent le déclencher, les entrées et sorties, des exemples réels, les agents visés. Si la démarche est déjà dans la conversation, il l'extrait et ne pose de questions que sur les trous.
+2. **Vérifier le mécanisme** : si un hook, une ligne de `CLAUDE.md`, un connecteur MCP ou un sous-agent convient mieux, il le dit et s'arrête là.
+3. **Concevoir** : il choisit l'un des 7 types de skill et répartit le contenu entre `SKILL.md`, les références, les scripts et les gabarits.
+4. **Échafauder** le dossier à partir du gabarit correspondant.
+5. **Les evals d'abord** : il écrit 3 à 5 scénarios réalistes et un cas limite, et en fait traiter une partie par l'agent **sans** le skill. Seuls les échecs observés justifient le contenu du skill.
+6. **Rédiger** la description et les consignes.
+7. **Valider** jusqu'à 0 erreur (frontmatter, longueurs, liens, fichiers orphelins, encodage…).
+8. **Tester avec et sans le skill** : chaque eval tourne dans un contexte neuf, des deux façons, et elle est notée avec preuves. Si le skill ne fait pas mieux que l'agent seul, il itère.
+9. **Tester le déclenchement** : une vingtaine de requêtes, moitié qui doivent déclencher le skill, moitié de *quasi-pièges* qui y ressemblent mais ne doivent pas le déclencher, dans chaque langue des utilisateurs. Puis il cherche les conflits avec les skills déjà installés.
+10. **Contrôle qualité et sécurité** : au moins 80/100 sur la grille publiée, aucun risque de sécurité critique ou élevé.
+11. **Livrer** : numéro de version, CHANGELOG, archive `.skill`, installation pour tes agents.
+
+Les autres parcours suivent la même logique :
+- **Améliorer** : il garde une copie de l'ancienne version, te montre le diff avant de l'appliquer, puis relance les evals ancienne contre nouvelle. Un test qui passait ne doit pas échouer.
+- **Auditer** : il analyse un skill tiers *sans l'exécuter*, lit chaque script, puis rend un verdict (installer / corriger d'abord / refuser) avec les preuves `fichier:ligne`.
+- **Diagnostiquer** : il passe en revue les causes habituelles dans l'ordre : YAML invalide, invocation désactivée, description sans les mots des utilisateurs, trop de skills installés, un autre skill qui capte la demande.
 
 ## 💬 Demande simplement
 

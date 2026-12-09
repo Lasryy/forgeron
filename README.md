@@ -22,6 +22,7 @@
   <br><br>
   <a href="#-quick-start">Quick start</a> ·
   <a href="#-what-it-does">What it does</a> ·
+  <a href="#-what-happens-when-you-ask-for-a-skill">Step by step</a> ·
   <a href="#-just-ask">Just ask</a> ·
   <a href="#️-how-to-ask-for-a-skill">How to ask</a> ·
   <a href="#-the-toolbox">Toolbox</a> ·
@@ -121,6 +122,27 @@ forgeron picks one of five routes from what you ask:
 | **C · Audit** | Check a third-party skill **before** installing it, without running its code |
 | **D · Merge or split** | Two skills overlap, or one does too much |
 | **E · Diagnose** | A skill never triggers, or triggers on everything |
+
+## 🔬 What happens when you ask for a skill
+
+forgeron doesn't just write a `SKILL.md`. It proves the skill is worth having, in 11 steps it shows you as a checklist:
+
+1. **Frame**: goal, the words that should trigger it, inputs and outputs, real examples, target agents. If the workflow is already in the conversation, it extracts it and only asks about the gaps.
+2. **Check the mechanism**: if a hook, a `CLAUDE.md` line, an MCP connector or a subagent fits better, it says so and stops there.
+3. **Design**: picks one of 7 skill types and decides what goes in `SKILL.md`, in references, scripts or templates.
+4. **Scaffold** the folder from the matching template.
+5. **Evals first**: writes 3 to 5 realistic scenarios plus an edge case, and runs some of them on the agent **without** the skill. Only the failures it sees justify content in the skill.
+6. **Write** the description and the instructions.
+7. **Validate** until there are 0 errors (frontmatter, lengths, links, orphan files, encoding…).
+8. **Test with and without the skill**: each eval runs in a fresh context, both ways, and is graded with evidence. If the skill doesn't beat the baseline, it iterates.
+9. **Test triggering**: about 20 queries, half that should fire the skill, half *near-misses* that look similar but shouldn't, in every language the users speak. Plus a check for clashes with skills you already have installed.
+10. **Quality and security gate**: at least 80/100 on the published rubric, no critical or high security finding.
+11. **Ship**: version number, CHANGELOG, `.skill` archive, install for your agents.
+
+The other routes follow the same idea:
+- **Improve**: snapshot the old version, show you the diff before applying it, then rerun the evals old vs. new. A test that used to pass must not fail.
+- **Audit**: scan a third-party skill *without running it*, read every script, then give a verdict (install / fix first / refuse) with `file:line` evidence.
+- **Diagnose**: walk through the usual causes in order: invalid YAML, disabled invocation, missing user words in the description, too many skills installed, another skill catching the request.
 
 ## 💬 Just ask
 
