@@ -103,11 +103,12 @@ flowchart TB
         direction LR
         D[Evals avec et<br>sans le skill] --> E[Tests de déclenchement<br>et conflits] --> F[Versionner<br>et empaqueter] -. plus tard .-> G[Améliorer · fusionner<br>découper · retirer]
     end
-    C --> D
-    Q -.->|hook · MCP · CLAUDE.md · sous-agent| X([T'oriente vers le bon outil])
+    r1 --> r2
     style r1 fill:none,stroke:none
     style r2 fill:none,stroke:none
 ```
+
+Si un hook, un connecteur MCP, une ligne de `CLAUDE.md` ou un sous-agent convient mieux qu'un skill, forgeron le dit avant de construire quoi que ce soit.
 
 forgeron choisit l'un des cinq parcours selon ta demande :
 

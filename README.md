@@ -103,11 +103,12 @@ flowchart TB
         direction LR
         D[Evals with vs.<br>without the skill] --> E[Trigger tests<br>& conflicts] --> F[Version<br>& package] -. later .-> G[Improve · merge<br>split · retire]
     end
-    C --> D
-    Q -.->|hook · MCP · CLAUDE.md · subagent| X([Points you to it])
+    r1 --> r2
     style r1 fill:none,stroke:none
     style r2 fill:none,stroke:none
 ```
+
+If a hook, an MCP connector, a `CLAUDE.md` line or a subagent fits better than a skill, forgeron says so before building anything.
 
 forgeron picks one of five routes from what you ask:
 
