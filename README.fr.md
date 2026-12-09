@@ -96,24 +96,9 @@ unzip forgeron.skill -d ~/.claude/skills
 
 ## 🔨 Ce qu'il fait
 
-```mermaid
-flowchart TB
-    subgraph r1 [" "]
-        direction LR
-        Q{"Skill ou<br>autre chose ?"} -->|skill| A[Cadrer] --> B[Créer depuis<br>un des 7 gabarits] --> C[Valider<br>et noter /100]
-    end
-    subgraph r2 [" "]
-        direction LR
-        D[Evals avec et<br>sans le skill] --> E[Tests de déclenchement<br>et conflits] --> F[Versionner<br>et empaqueter] -. plus tard .-> G[Améliorer · fusionner<br>découper · retirer]
-    end
-    r1 --> r2
-    style r1 fill:none,stroke:none
-    style r2 fill:none,stroke:none
-```
+Tu demandes un skill avec tes mots. forgeron te pose les bonnes questions, construit le skill, **le teste contre l'agent sans le skill**, vérifie quand il se déclenche, l'audite, puis le versionne et l'empaquette. Il sait aussi améliorer, auditer, fusionner ou réparer des skills existants.
 
-Si un hook, un connecteur MCP, une ligne de `CLAUDE.md` ou un sous-agent convient mieux qu'un skill, forgeron le dit avant de construire quoi que ce soit.
-
-forgeron choisit l'un des cinq parcours selon ta demande :
+Il choisit l'un des cinq parcours selon ta demande :
 
 | Parcours | Quand |
 |---|---|

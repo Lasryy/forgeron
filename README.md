@@ -96,24 +96,9 @@ unzip forgeron.skill -d ~/.claude/skills
 
 ## 🔨 What it does
 
-```mermaid
-flowchart TB
-    subgraph r1 [" "]
-        direction LR
-        Q{"Skill or<br>something else?"} -->|skill| A[Frame] --> B[Create from<br>one of 7 templates] --> C[Validate<br>& lint /100]
-    end
-    subgraph r2 [" "]
-        direction LR
-        D[Evals with vs.<br>without the skill] --> E[Trigger tests<br>& conflicts] --> F[Version<br>& package] -. later .-> G[Improve · merge<br>split · retire]
-    end
-    r1 --> r2
-    style r1 fill:none,stroke:none
-    style r2 fill:none,stroke:none
-```
+You ask for a skill in plain words. forgeron interviews you, builds the skill, **tests it against the agent without the skill**, checks when it triggers, audits it, then versions and packages it. It can also improve, audit, merge or fix skills you already have.
 
-If a hook, an MCP connector, a `CLAUDE.md` line or a subagent fits better than a skill, forgeron says so before building anything.
-
-forgeron picks one of five routes from what you ask:
+It picks one of five routes from what you ask:
 
 | Route | When |
 |---|---|
