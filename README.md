@@ -1,137 +1,218 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="branding/forgeron-horizontal-on-dark.svg">
-    <img src="branding/forgeron-horizontal.svg" alt="forgeron" width="420">
+    <img src="branding/forgeron-horizontal.svg" alt="forgeron" width="440">
   </picture>
 </p>
 
-# forgeron
+<p align="center">
+  <strong>The skill that forges Agent Skills.</strong><br>
+  Create, test, audit and package <code>SKILL.md</code> skills for Claude Code, Codex, Gemini CLI and Cursor.
+</p>
 
-Méta-skill qui **crée, améliore, teste, audite et empaquette** des Agent Skills (dossiers `SKILL.md`) pour Claude Code, Codex, Gemini CLI et Cursor. Il est rédigé en français et se déclenche sur des demandes en français comme en anglais.
+<p align="center">
+  <img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-E8590C?style=flat-square">
+  <img alt="License MIT" src="https://img.shields.io/badge/license-MIT-1D1B18?style=flat-square">
+  <img alt="Python 3.9+, standard library only" src="https://img.shields.io/badge/python-3.9%2B%20%C2%B7%20stdlib%20only-1D1B18?style=flat-square">
+  <img alt="Quality 98/100" src="https://img.shields.io/badge/self--lint-98%2F100-E8590C?style=flat-square">
+</p>
 
-- Archive prête : `dist/forgeron.skill` (identique à `dist/forgeron.zip`), 36 fichiers, 106 Ko.
-- Prérequis : Python 3.9+ (bibliothèque standard uniquement).
-- Vérification : 0 erreur, 0 avertissement ; qualité 98/100 ; détail dans `docs/03-verification.md`.
+<p align="center">
+  <b>English</b> · <a href="README.fr.md">Français</a>
+  <br><br>
+  <a href="#-quick-start">Quick start</a> ·
+  <a href="#-what-it-does">What it does</a> ·
+  <a href="#-just-ask">Just ask</a> ·
+  <a href="#-the-toolbox">Toolbox</a> ·
+  <a href="#-how-it-compares">Comparison</a> ·
+  <a href="#-sources">Sources</a>
+</p>
 
-## Installation
+---
 
-Décompresse l'archive dans le dossier de skills de l'agent. Elle contient le dossier `forgeron/` à sa racine.
+Most skills fail quietly: they never trigger, trigger on everything, or were written from the model's memory instead of real expertise. **forgeron** runs the whole lifecycle of a skill, from *"is a skill even the right tool?"* to a tested, audited, versioned `.skill` archive. Every step is checked by a bundled script, and none of them needs a dependency.
 
-**Claude Code**
+> [!NOTE]
+> The skill's own instructions are written in French. It triggers on **English and French** requests, and it writes each new skill in the language of that skill's users.
+
+## ⚡ Quick start
+
 ```bash
-mkdir -p ~/.claude/skills && unzip dist/forgeron.skill -d ~/.claude/skills
-```
-Pour un projet partagé avec l'équipe : `.claude/skills/` à la racine du dépôt. Vérifie ensuite avec `/skills`.
-
-**Codex**
-```bash
-mkdir -p ~/.agents/skills && unzip dist/forgeron.skill -d ~/.agents/skills
-```
-Invocation explicite : `$forgeron`.
-
-**Gemini CLI**
-```bash
-unzip dist/forgeron.skill -d /tmp/sf && gemini skills install /tmp/sf/forgeron
-```
-Ou décompresse l'archive dans `~/.agents/skills/`, puis lance `/skills reload` dans la session.
-
-**Cursor**
-```bash
-mkdir -p ~/.cursor/skills && unzip dist/forgeron.skill -d ~/.cursor/skills
-```
-Cursor lit aussi `~/.agents/skills/` et `.claude/skills/`.
-
-**Une seule copie pour les 4 agents** : décompresse dans `.agents/skills/`, lu par Codex, Gemini CLI et Cursor. Pour Claude Code, ajoute ensuite un lien :
-```bash
-mkdir -p .claude/skills && ln -s "$PWD/.agents/skills/forgeron" .claude/skills/forgeron
+git clone --depth 1 https://github.com/Lasryy/forgeron.git
+cp -r forgeron/forgeron ~/.claude/skills/
 ```
 
-**claude.ai et API (pour information).** Sur claude.ai : Personnaliser → Skills → importer `forgeron.skill`. Le frontmatter respecte les 6 champs du standard, il est donc accepté. Sur claude.ai et via l'API, les scripts tournent sans réseau, ce dont ils n'ont pas besoin.
+Then, in Claude Code, ask *"create a skill that writes our release notes"*. Run `/skills` to check that it is loaded.
 
-## Exemples de demandes
+<details>
+<summary><b>Codex</b></summary>
 
-| Demande | Parcours |
+```bash
+mkdir -p ~/.agents/skills && cp -r forgeron/forgeron ~/.agents/skills/
+```
+Call it explicitly with `$forgeron`.
+</details>
+
+<details>
+<summary><b>Gemini CLI</b></summary>
+
+```bash
+gemini skills install forgeron/forgeron
+```
+Or copy the folder into `~/.agents/skills/`, then run `/skills reload` in the session.
+</details>
+
+<details>
+<summary><b>Cursor</b></summary>
+
+```bash
+mkdir -p ~/.cursor/skills && cp -r forgeron/forgeron ~/.cursor/skills/
+```
+Cursor also reads `~/.agents/skills/` and `.claude/skills/`.
+</details>
+
+<details>
+<summary><b>One copy for all four agents</b></summary>
+
+Put it in `.agents/skills/`, which Codex, Gemini CLI and Cursor all read, then link it for Claude Code:
+```bash
+mkdir -p .agents/skills .claude/skills
+cp -r forgeron/forgeron .agents/skills/
+ln -s "$PWD/.agents/skills/forgeron" .claude/skills/forgeron
+```
+</details>
+
+<details>
+<summary><b>claude.ai, the API, or an offline install</b></summary>
+
+Use the ready-made archive [`dist/forgeron.skill`](dist/forgeron.skill) (36 files, 106 KB). On claude.ai, go to *Customize → Skills → Upload*. The frontmatter uses only the six standard fields, so it is accepted everywhere. The scripts never need the network.
+```bash
+unzip dist/forgeron.skill -d ~/.claude/skills
+```
+</details>
+
+## 🔨 What it does
+
+```mermaid
+flowchart LR
+    Q{"Skill or<br>something else?"} -->|skill| A[Frame]
+    Q -.->|hook · MCP · CLAUDE.md · subagent| X([Points you to it])
+    A --> B[Create from<br>one of 7 templates]
+    B --> C[Validate<br>& lint /100]
+    C --> D[Evals with vs.<br>without the skill]
+    D --> E[Trigger tests<br>& conflicts]
+    E --> F[Version<br>& package]
+    F -. later .-> G[Improve · merge · split · retire]
+```
+
+forgeron picks one of five routes from what you ask:
+
+| Route | When |
 |---|---|
-| « Crée-moi un skill qui rédige nos comptes rendus de réunion au format maison » | A. Créer |
-| « Fais un skill de ce qu'on vient de faire » | A, à partir de la conversation |
-| « Turn our on-call runbook into a skill for Codex and Cursor » | A, multi-plateforme |
-| « Améliore mon skill release-notes, il se déclenche sur tout » | B. Améliorer, puis E |
-| « J'ai trouvé ce skill sur GitHub, je peux l'installer sans risque ? » | C. Auditer un skill tiers |
-| « docx-writer et word-docs font la même chose, on fusionne ? » | D. Fusionner ou découper |
-| « My pdf skill never triggers, why? » | E. Diagnostiquer |
-| « Bump la version de mon skill et empaquette-le pour claude.ai » | B, étape 7, puis A, étape 11 |
+| **A · Create** | A new skill, or *"make a skill out of what we just did"* |
+| **B · Improve** | Fix, extend or shorten an existing skill, with non-regression checks |
+| **C · Audit** | Check a third-party skill **before** installing it, without running its code |
+| **D · Merge or split** | Two skills overlap, or one does too much |
+| **E · Diagnose** | A skill never triggers, or triggers on everything |
 
-Les scripts s'utilisent aussi seuls. Depuis le dossier du skill installé :
+## 💬 Just ask
+
+| You say | forgeron |
+|---|---|
+| *"Create a skill that writes our meeting minutes in our house format"* | A · interviews you, picks a template, builds and tests it |
+| *"Make a skill out of what we just did"* | A · extracts the workflow from the conversation |
+| *"Turn our on-call runbook into a skill for Codex and Cursor"* | A · portable layout for several agents |
+| *"My release-notes skill fires on everything"* | B + E · rewrites the description, re-tests triggers |
+| *"I found this skill on GitHub, is it safe to install?"* | C · offline security audit, archives included |
+| *"docx-writer and word-docs do the same thing, should we merge them?"* | D · overlap report, then merge plan |
+| *"My pdf skill never triggers, why?"* | E · trigger evals with near-miss queries |
+| *"Bump my skill's version and package it for claude.ai"* | B · semver + CHANGELOG, then `.skill` |
+
+## 🧰 The toolbox
+
+Nine Python scripts. They need only the standard library, run under `python3 -I`, and support `--json` and distinct exit codes, so they also fit CI.
+
+| Script | What it checks or does | Exit codes |
+|---|---|---|
+| `init_skill.py` | Scaffolds a skill from a type template | 0 ok · 1 refused |
+| `validate_skill.py` | Frontmatter, lengths, names, links, anchors, orphans, encoding, nested `SKILL.md` | 0 ok · 1 errors · 3 warnings (`--strict`) |
+| `lint_quality.py` | Score out of 100 on 10 published criteria | 0 ≥ threshold · 1 below |
+| `security_audit.py` | Network, deletion, exfiltration, secrets, prompt injection, hidden Unicode, zip-slip | 0 safe · 1 high · 4 critical |
+| `find_conflicts.py` | Duplicate names and overlapping descriptions across installed skills | 0 none · 1 conflicts |
+| `trigger_eval.py` | Trigger rate, false positives and negatives (live, static or report mode) | 0 pass · 1 failures |
+| `benchmark.py` | Aggregates `grading.json` runs with vs. without the skill | 0 ok · 3 nothing found |
+| `bump_version.py` | Semver bump + CHANGELOG entry | 0 ok · 1 refused |
+| `package_skill.py` | Validates, then builds a reproducible `.skill` / `.zip` | 0 ok · 1 invalid |
+
 ```bash
-python3 scripts/validate_skill.py chemin/du/skill
-python3 scripts/lint_quality.py chemin/du/skill --min 80
-python3 scripts/security_audit.py skill-telecharge.skill
-python3 scripts/find_conflicts.py
+python3 forgeron/scripts/validate_skill.py path/to/skill
+python3 forgeron/scripts/lint_quality.py path/to/skill --min 80
+python3 forgeron/scripts/security_audit.py downloaded-skill.skill
+python3 forgeron/scripts/find_conflicts.py
 ```
 
-## Pourquoi il est supérieur (appuyé sur le comparatif de `docs/01-synthese-recherche.md` §11)
+## 📊 How it compares
 
-| Besoin | Anthropic | OpenAI | superpowers | agent-skill-creator | tessl | **forgeron** |
-|---|---|---|---|---|---|---|
-| Création guidée et adaptative (pas de question déjà résolue) | ✓ | partiel | ✓ | ✓ (entretien obligatoire) | — | **✓** |
-| « Skill ou autre mécanisme ? » (hook, MCP, CLAUDE.md, sous-agent) | — | — | — | — | — | **✓** |
-| Gabarits par type de skill | — | — | — | partiel | — | **✓ (7)** |
-| Validateur complet (mots réservés, liens, ancres, orphelins, profondeur, encodage, SKILL.md imbriqués) | minimal | minimal | — | partiel | ✓ (en ligne) | **✓ (hors ligne)** |
-| Note de qualité /100 sur 10 critères, seuils | — | — | — | — | ✓ (opaque) | **✓ (grille publiée)** |
-| Audit de sécurité d'un skill tiers, archives comprises | — | — | — | ✓ | ✓ (en ligne) | **✓ (hors ligne, 19 contrôles)** |
-| Evals avec et sans le skill, benchmark | ✓ | — | méthode | — | — | **✓** |
-| Tests de déclenchement avec quasi-pièges et découpage 60/40 | ✓ (Claude Code seul) | — | — | — | — | **✓ (live, static, report)** |
-| Conflits entre skills installés (4 agents) | — | — | — | — | — | **✓** |
-| Portabilité Claude Code, Codex, Gemini CLI, Cursor | Claude | Codex | ✓ | ✓ | — | **✓** |
-| Maintenance : non-régression, fusion/découpage, semver + CHANGELOG | partiel | — | — | — | — | **✓** |
-| Aucune dépendance | — (PyYAML) | — (PyYAML) | n/a | — | — (compte) | **✓** |
-| SKILL.md concis, conforme à ses propres règles | 485 lignes | 368 lignes | ✓ | ~50 Ko | n/a | **251 lignes, 98/100** |
+Based on the comparison in [`docs/01-synthese-recherche.md`](docs/01-synthese-recherche.md) §11.
 
-**Ce qu'il fait de mieux, en bref**
-- Il couvre **tout le cycle de vie** d'un skill : cadrer, créer, tester, auditer, maintenir, retirer.
-- Il est **outillé localement sans aucune dépendance**.
-- Il est **le seul à détecter les conflits** entre skills installés et à demander d'abord **si un skill est le bon mécanisme**.
+| Need | Anthropic | OpenAI | superpowers | agent-skill-creator | tessl | **forgeron** |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|
+| Guided, adaptive creation | ✓ | partial | ✓ | ✓ | — | **✓** |
+| *"Skill or another mechanism?"* | — | — | — | — | — | **✓** |
+| Templates per skill type | — | — | — | partial | — | **7** |
+| Full validator (links, anchors, orphans, nesting…) | minimal | minimal | — | partial | online | **offline** |
+| Quality score with a published rubric | — | — | — | — | opaque | **✓** |
+| Security audit of third-party skills | — | — | — | ✓ | online | **offline** |
+| Evals with vs. without the skill | ✓ | — | method | — | — | **✓** |
+| Trigger tests with near-misses, 60/40 split | Claude Code | — | — | — | — | **3 modes** |
+| Conflicts between installed skills | — | — | — | — | — | **✓** |
+| Claude Code · Codex · Gemini CLI · Cursor | Claude | Codex | ✓ | ✓ | — | **✓** |
+| Maintenance: non-regression, merge/split, semver | partial | — | — | — | — | **✓** |
+| Zero dependencies | PyYAML | PyYAML | n/a | — | account | **✓** |
+| Concise `SKILL.md` that follows its own rules | 485 lines | 368 lines | ✓ | ~50 KB | n/a | **251 lines · 98/100** |
 
-Le skill-creator d'Anthropic reste la référence pour l'évaluation par sous-agents (visionneuse HTML, comparateur à l'aveugle). forgeron en reprend le protocole sans la visionneuse, qui sortait du périmètre validé.
+Anthropic's skill-creator is still the reference for subagent-based evaluation, with its HTML viewer and blind comparator. forgeron follows the same protocol but has no viewer.
 
-## Contenu
+## 🗂 Repository
 
 ```
-forgeron/               le skill (voir SKILL.md)
-dist/                   forgeron.skill / .zip + les 2 skills de test empaquetés
-branding/               logo (SVG clair/sombre), icônes, planche de présentation, GUIDE.md
-test-skills/            writing-python-cli-scripts (code), writing-meeting-minutes (document) + leurs evals exécutées
-docs/                   01 synthèse de recherche · 02 analyse des manques · 03 rapport de vérification
+forgeron/      the skill itself: SKILL.md, references/, assets/templates/, scripts/, evals/
+dist/          forgeron.skill / .zip, plus the two test skills, packaged
+test-skills/   two skills built with forgeron (code + document), with their eval runs
+docs/          research synthesis · gap analysis · verification report
+branding/      logo (light/dark SVG), icons, presentation board, usage guide
 ```
 
-## Sources
+Verification report: 0 errors, 0 warnings, quality 98/100, 0 security findings. See [`docs/03-verification.md`](docs/03-verification.md).
 
-**Officielles Anthropic**
-- [Agent Skills — Overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)
-- [Best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
-- [Skills for enterprise](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise)
-- [Skills API guide](https://platform.claude.com/docs/en/build-with-claude/skills-guide)
-- [Claude Code skills](https://code.claude.com/docs/en/skills)
-- [Billet d'ingénierie](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)
-- Support : [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude), [Creating custom skills](https://support.claude.com/en/articles/12512198-creating-custom-skills)
-- [anthropics/skills](https://github.com/anthropics/skills) (skill-creator et ses scripts)
+## 📚 Sources
 
-**Standard ouvert**
-- [agentskills.io/specification](https://agentskills.io/specification) et ses pages de bonnes pratiques, d'optimisation des descriptions, d'évaluation et de scripts
+<details>
+<summary>Official docs, open standard, other agents, community research</summary>
+
+**Anthropic**
+- [Agent Skills — Overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [Best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) · [Skills for enterprise](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise) · [Skills API guide](https://platform.claude.com/docs/en/build-with-claude/skills-guide)
+- [Claude Code skills](https://code.claude.com/docs/en/skills) · [Engineering blog post](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)
+- Support: [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) · [Creating custom skills](https://support.claude.com/en/articles/12512198-creating-custom-skills)
+- [anthropics/skills](https://github.com/anthropics/skills) (skill-creator and its scripts)
+
+**Open standard**
+- [agentskills.io/specification](https://agentskills.io/specification), with its pages on best practices, descriptions, evaluation and scripts
 - [skills-ref](https://github.com/agentskills/agentskills/tree/main/skills-ref)
 
-**Autres agents**
-- [Codex skills](https://developers.openai.com/codex/skills), [openai/skills](https://github.com/openai/skills)
-- [Gemini CLI skills](https://geminicli.com/docs/cli/skills/)
-- [Cursor skills](https://cursor.com/docs/skills)
+**Other agents**
+- [Codex skills](https://developers.openai.com/codex/skills) · [openai/skills](https://github.com/openai/skills)
+- [Gemini CLI skills](https://geminicli.com/docs/cli/skills/) · [Cursor skills](https://cursor.com/docs/skills)
 
-**Communauté et recherche**
-- [superpowers writing-skills](https://github.com/obra/superpowers/tree/main/skills/writing-skills)
-- [agent-skill-creator](https://github.com/FrancyJGLisboa/agent-skill-creator)
-- Destefanis, arXiv:2607.25032 ; « Empirical Study of Agent Skills' Downstream Utility », arXiv:2610.08875
-- Philipp Schmid : [8 tips](https://www.philschmid.de/agent-skills-tips), [testing skills](https://www.philschmid.de/testing-skills)
-- [Arize — 6 data-backed practices](https://arize.com/blog/how-to-write-effective-ai-agent-skills/)
-- [tessl review](https://docs.tessl.io/improving-your-skills/reviewing-skills)
-- skills.sh, listes awesome-agent-skills (via résultats de recherche)
+**Community and research**
+- [superpowers writing-skills](https://github.com/obra/superpowers/tree/main/skills/writing-skills) · [agent-skill-creator](https://github.com/FrancyJGLisboa/agent-skill-creator)
+- Destefanis, arXiv:2607.25032 · *Empirical Study of Agent Skills' Downstream Utility*, arXiv:2610.08875
+- Philipp Schmid: [8 tips](https://www.philschmid.de/agent-skills-tips) · [Testing skills](https://www.philschmid.de/testing-skills)
+- [Arize — 6 data-backed practices](https://arize.com/blog/how-to-write-effective-ai-agent-skills/) · [tessl review](https://docs.tessl.io/improving-your-skills/reviewing-skills)
 
-Liste détaillée, avec ce qui a été lu, dans `docs/01-synthese-recherche.md` §12.
+The full annotated list is in [`docs/01-synthese-recherche.md`](docs/01-synthese-recherche.md) §12.
+</details>
+
+## License
+
+[MIT](forgeron/LICENSE.txt). Logo and branding assets: see [`branding/GUIDE.md`](branding/GUIDE.md).
