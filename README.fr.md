@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="branding/forgeron-horizontal-on-dark.svg">
-    <img src="branding/forgeron-horizontal.svg" alt="forgeron" width="440">
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/forgeron-logo-dark.svg">
+    <img src=".github/assets/forgeron-logo.svg" alt="forgeron" width="440">
   </picture>
 </p>
 
@@ -85,9 +85,10 @@ ln -s "$PWD/.agents/skills/forgeron" .claude/skills/forgeron
 <details>
 <summary><b>claude.ai, l'API ou une installation hors ligne</b></summary>
 
-Utilise l'archive prête [`dist/forgeron.skill`](dist/forgeron.skill) (36 fichiers, 106 Ko). Sur claude.ai : *Personnaliser → Skills → Importer*. Le frontmatter n'utilise que les six champs du standard, il est donc accepté partout. Les scripts n'ont jamais besoin du réseau.
+Télécharge [`forgeron.skill`](https://github.com/Lasryy/forgeron/releases/latest/download/forgeron.skill) depuis la [dernière release](https://github.com/Lasryy/forgeron/releases/latest) (36 fichiers, 106 Ko). Sur claude.ai : *Personnaliser → Skills → Importer*. Le frontmatter n'utilise que les six champs du standard, il est donc accepté partout. Les scripts n'ont jamais besoin du réseau.
 ```bash
-unzip dist/forgeron.skill -d ~/.claude/skills
+curl -LO https://github.com/Lasryy/forgeron/releases/latest/download/forgeron.skill
+unzip forgeron.skill -d ~/.claude/skills
 ```
 </details>
 
@@ -158,8 +159,6 @@ python3 forgeron/scripts/find_conflicts.py
 
 ## 📊 Comparatif
 
-D'après le comparatif de [`docs/01-synthese-recherche.md`](docs/01-synthese-recherche.md) §11.
-
 | Besoin | Anthropic | OpenAI | superpowers | agent-skill-creator | tessl | **forgeron** |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|
 | Création guidée et adaptative | ✓ | partiel | ✓ | ✓ | — | **✓** |
@@ -178,16 +177,25 @@ D'après le comparatif de [`docs/01-synthese-recherche.md`](docs/01-synthese-rec
 
 Le skill-creator d'Anthropic reste la référence pour l'évaluation par sous-agents, avec sa visionneuse HTML et son comparateur à l'aveugle. forgeron suit le même protocole, mais sans visionneuse.
 
-## 🗂 Le dépôt
+## 🗂 Contenu
 
 ```
-forgeron/      le skill : SKILL.md, references/, assets/templates/, scripts/, evals/
-dist/          forgeron.skill, l'archive prête à importer
-docs/          synthèse de recherche · analyse des manques · rapport de vérification
-branding/      logo (SVG clair/sombre), icônes, planche de présentation, guide d'usage
+forgeron/
+├── SKILL.md             la démarche : 5 parcours, règles, pièges, exemples
+├── references/          chargées seulement au besoin : spec, bonnes pratiques, évaluation, sécurité…
+├── assets/templates/    7 gabarits de types de skill + gabarits d'evals et de requêtes de déclenchement
+├── scripts/             les 9 outils ci-dessus, bibliothèque standard uniquement
+├── evals/               les cas de test de forgeron lui-même (exclus de l'archive .skill)
+├── CHANGELOG.md
+└── LICENSE.txt
 ```
 
-Rapport de vérification : 0 erreur, 0 avertissement, qualité 98/100, aucun constat de sécurité. Détail dans [`docs/03-verification.md`](docs/03-verification.md).
+forgeron passe ses propres contrôles. Vérifie-le toi-même :
+```bash
+python3 forgeron/scripts/validate_skill.py forgeron --strict        # 0 erreur, 0 avertissement
+python3 forgeron/scripts/lint_quality.py forgeron                   # 98/100
+python3 forgeron/scripts/security_audit.py forgeron --honor-suppressions   # 0 constat
+```
 
 ## 📚 Sources
 
@@ -214,9 +222,8 @@ Rapport de vérification : 0 erreur, 0 avertissement, qualité 98/100, aucun con
 - Philipp Schmid : [8 tips](https://www.philschmid.de/agent-skills-tips) · [Testing skills](https://www.philschmid.de/testing-skills)
 - [Arize — 6 data-backed practices](https://arize.com/blog/how-to-write-effective-ai-agent-skills/) · [tessl review](https://docs.tessl.io/improving-your-skills/reviewing-skills)
 
-La liste complète et commentée est dans [`docs/01-synthese-recherche.md`](docs/01-synthese-recherche.md) §12.
 </details>
 
 ## Licence
 
-[MIT](LICENSE). Logo et identité visuelle : voir [`branding/GUIDE.md`](branding/GUIDE.md).
+[MIT](LICENSE)

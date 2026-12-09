@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="branding/forgeron-horizontal-on-dark.svg">
-    <img src="branding/forgeron-horizontal.svg" alt="forgeron" width="440">
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/forgeron-logo-dark.svg">
+    <img src=".github/assets/forgeron-logo.svg" alt="forgeron" width="440">
   </picture>
 </p>
 
@@ -85,9 +85,10 @@ ln -s "$PWD/.agents/skills/forgeron" .claude/skills/forgeron
 <details>
 <summary><b>claude.ai, the API, or an offline install</b></summary>
 
-Use the ready-made archive [`dist/forgeron.skill`](dist/forgeron.skill) (36 files, 106 KB). On claude.ai, go to *Customize → Skills → Upload*. The frontmatter uses only the six standard fields, so it is accepted everywhere. The scripts never need the network.
+Download [`forgeron.skill`](https://github.com/Lasryy/forgeron/releases/latest/download/forgeron.skill) from the [latest release](https://github.com/Lasryy/forgeron/releases/latest) (36 files, 106 KB). On claude.ai, go to *Customize → Skills → Upload*. The frontmatter uses only the six standard fields, so it is accepted everywhere. The scripts never need the network.
 ```bash
-unzip dist/forgeron.skill -d ~/.claude/skills
+curl -LO https://github.com/Lasryy/forgeron/releases/latest/download/forgeron.skill
+unzip forgeron.skill -d ~/.claude/skills
 ```
 </details>
 
@@ -158,8 +159,6 @@ python3 forgeron/scripts/find_conflicts.py
 
 ## 📊 How it compares
 
-Based on the comparison in [`docs/01-synthese-recherche.md`](docs/01-synthese-recherche.md) §11.
-
 | Need | Anthropic | OpenAI | superpowers | agent-skill-creator | tessl | **forgeron** |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|
 | Guided, adaptive creation | ✓ | partial | ✓ | ✓ | — | **✓** |
@@ -178,16 +177,25 @@ Based on the comparison in [`docs/01-synthese-recherche.md`](docs/01-synthese-re
 
 Anthropic's skill-creator is still the reference for subagent-based evaluation, with its HTML viewer and blind comparator. forgeron follows the same protocol but has no viewer.
 
-## 🗂 Repository
+## 🗂 What's inside
 
 ```
-forgeron/      the skill itself: SKILL.md, references/, assets/templates/, scripts/, evals/
-dist/          forgeron.skill, the ready-to-upload archive
-docs/          research synthesis · gap analysis · verification report
-branding/      logo (light/dark SVG), icons, presentation board, usage guide
+forgeron/
+├── SKILL.md             the workflow: 5 routes, rules, pitfalls, examples
+├── references/          loaded only when needed: spec, best practices, evaluation, security…
+├── assets/templates/    7 skill-type templates + evals and trigger-query templates
+├── scripts/             the 9 stdlib-only tools above
+├── evals/               forgeron's own test cases (left out of the .skill archive)
+├── CHANGELOG.md
+└── LICENSE.txt
 ```
 
-Verification report: 0 errors, 0 warnings, quality 98/100, 0 security findings. See [`docs/03-verification.md`](docs/03-verification.md).
+forgeron passes its own checks. Run them yourself:
+```bash
+python3 forgeron/scripts/validate_skill.py forgeron --strict        # 0 errors, 0 warnings
+python3 forgeron/scripts/lint_quality.py forgeron                   # 98/100
+python3 forgeron/scripts/security_audit.py forgeron --honor-suppressions   # 0 findings
+```
 
 ## 📚 Sources
 
@@ -214,9 +222,8 @@ Verification report: 0 errors, 0 warnings, quality 98/100, 0 security findings. 
 - Philipp Schmid: [8 tips](https://www.philschmid.de/agent-skills-tips) · [Testing skills](https://www.philschmid.de/testing-skills)
 - [Arize — 6 data-backed practices](https://arize.com/blog/how-to-write-effective-ai-agent-skills/) · [tessl review](https://docs.tessl.io/improving-your-skills/reviewing-skills)
 
-The full annotated list is in [`docs/01-synthese-recherche.md`](docs/01-synthese-recherche.md) §12.
 </details>
 
 ## License
 
-[MIT](LICENSE). Logo and branding assets: see [`branding/GUIDE.md`](branding/GUIDE.md).
+[MIT](LICENSE)
