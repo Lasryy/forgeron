@@ -182,8 +182,7 @@ Le skill-creator d'Anthropic reste la référence pour l'évaluation par sous-ag
 
 ```
 forgeron/      le skill : SKILL.md, references/, assets/templates/, scripts/, evals/
-dist/          forgeron.skill / .zip, plus les deux skills de test empaquetés
-test-skills/   deux skills créés avec forgeron (code + document), avec leurs evals exécutées
+dist/          forgeron.skill, l'archive prête à importer
 docs/          synthèse de recherche · analyse des manques · rapport de vérification
 branding/      logo (SVG clair/sombre), icônes, planche de présentation, guide d'usage
 ```
@@ -220,4 +219,4 @@ La liste complète et commentée est dans [`docs/01-synthese-recherche.md`](docs
 
 ## Licence
 
-[MIT](forgeron/LICENSE.txt). Logo et identité visuelle : voir [`branding/GUIDE.md`](branding/GUIDE.md).
+[MIT](LICENSE). Logo et identité visuelle : voir [`branding/GUIDE.md`](branding/GUIDE.md).

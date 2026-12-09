@@ -1,7 +1,0 @@
-[09:02] Nadia : bon on commence, point hebdo du 9 décembre 2026, il y a Nadia, Paul et Inès.
-[09:03] Paul : la migration de la base est finie, on bascule officiellement lundi, c'est validé.
-[09:05] Inès : il faudrait mettre à jour la doc d'exploitation, quelqu'un peut s'en charger ?
-[09:05] Nadia : on verra, pas tout de suite.
-[09:07] Paul : moi je prépare le plan de retour arrière pour vendredi.
-[09:09] Inès : on n'a toujours pas décidé si on coupe l'ancien serveur en janvier ou en février.
-[09:10] Nadia : on en reparle la semaine prochaine. Ah et au fait, quelqu'un a vu le match hier ?

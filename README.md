@@ -182,8 +182,7 @@ Anthropic's skill-creator is still the reference for subagent-based evaluation, 
 
 ```
 forgeron/      the skill itself: SKILL.md, references/, assets/templates/, scripts/, evals/
-dist/          forgeron.skill / .zip, plus the two test skills, packaged
-test-skills/   two skills built with forgeron (code + document), with their eval runs
+dist/          forgeron.skill, the ready-to-upload archive
 docs/          research synthesis · gap analysis · verification report
 branding/      logo (light/dark SVG), icons, presentation board, usage guide
 ```
@@ -220,4 +219,4 @@ The full annotated list is in [`docs/01-synthese-recherche.md`](docs/01-synthese
 
 ## License
 
-[MIT](forgeron/LICENSE.txt). Logo and branding assets: see [`branding/GUIDE.md`](branding/GUIDE.md).
+[MIT](LICENSE). Logo and branding assets: see [`branding/GUIDE.md`](branding/GUIDE.md).

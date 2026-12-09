@@ -63,7 +63,7 @@ Tests négatifs des scripts sur des skills volontairement défectueux :
 
 ## 2. Deux skills de test créés avec forgeron
 
-Les deux skills ont été créés en suivant le parcours A : `init_skill.py`, rédaction, evals, validation, lint, audit, exécution des evals, empaquetage. Ils se trouvent dans `test-skills/`, et leurs archives dans `dist/test-skills/`.
+Les deux skills ont été créés en suivant le parcours A : `init_skill.py`, rédaction, evals, validation, lint, audit, exécution des evals, empaquetage. Ils ont servi de banc d'essai et ne sont pas publiés dans ce dépôt : leurs `SKILL.md` seraient proposés à l'installation par les outils qui parcourent un dépôt à la recherche de skills.
 
 | | `writing-python-cli-scripts` | `writing-meeting-minutes` |
 |---|---|---|
@@ -93,7 +93,7 @@ Résultat : 3 assertions sur 3.
 
 Le témoin négatif, un résumé libre typique (« Résumé / Prochaines étapes »), est rejeté avec 3 problèmes.
 
-`benchmark.py` agrège ces notations, qui sont rangées dans `test-skills/*-workspace/iteration-1/`.
+`benchmark.py` agrège ces notations, qui étaient rangées dans les dossiers `*-workspace/iteration-1/` de chaque skill de test.
 
 ⚠ **Ligne de base « sans skill » non mesurée de façon indépendante.** La comparaison rigoureuse exige un contexte neuf par exécution, avec sous-agents ou `claude -p`. La CLI `claude` n'est pas installée sur cette machine. Dans Claude Code, le protocole est décrit dans `references/evaluation.md` §3.
 

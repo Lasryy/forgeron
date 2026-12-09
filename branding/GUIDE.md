@@ -14,6 +14,7 @@
 | `forgeron-icon-tile.svg` | Avatar GitHub, icône sociale, source du favicon |
 | `forgeron-wordmark.svg` / `-on-dark.svg` | Mot seul, quand le symbole est déjà présent à côté |
 | `icons/` | favicon.ico, favicon.svg, PNG 16→512, apple-touch, maskable, `site.webmanifest`, `head-snippet.html` |
+| `social-preview.png` | Image d'aperçu GitHub (1280×640), à déposer dans *Settings → General → Social preview* |
 | `variants/` | Horizontale en noir, blanc et braise (SVG + PNG 1200 px) |
 
 ## 2. Zone de protection
