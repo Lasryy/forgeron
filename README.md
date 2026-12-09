@@ -23,6 +23,7 @@
   <a href="#-quick-start">Quick start</a> ·
   <a href="#-what-it-does">What it does</a> ·
   <a href="#-just-ask">Just ask</a> ·
+  <a href="#️-how-to-ask-for-a-skill">How to ask</a> ·
   <a href="#-the-toolbox">Toolbox</a> ·
   <a href="#-how-it-compares">Comparison</a> ·
   <a href="#-sources">Sources</a>
@@ -133,6 +134,30 @@ forgeron picks one of five routes from what you ask:
 | *"docx-writer and word-docs do the same thing, should we merge them?"* | D · overlap report, then merge plan |
 | *"My pdf skill never triggers, why?"* | E · trigger evals with near-miss queries |
 | *"Bump my skill's version and package it for claude.ai"* | B · semver + CHANGELOG, then `.skill` |
+
+## ✍️ How to ask for a skill
+
+**Keep the prompt short, but bring real material.** forgeron runs the interview itself (at most 4 questions at a time, never one your message or files already answer), then chooses the structure, writes and tests the description, validates and packages. What it can't invent is your know-how: a skill written from the model's memory does worse than no skill at all.
+
+| Worth giving | Not worth writing |
+|---|---|
+| 2–3 **real examples** of a good result | Long descriptions of the format |
+| The **mistakes** the agent makes today without the skill | *"Be rigorous and professional"* |
+| Your **house rules**: always do this, never do that | Things any agent already knows |
+| Files, templates or scripts you already use | |
+
+**The easiest way:** do the task once with the agent, correct it along the way, then say *"make a skill out of what we just did"*. Your corrections become the skill.
+
+**Otherwise, four lines are enough:** what, examples, what goes wrong today, which agents.
+
+```text
+Create a skill that writes our release notes from the commits.
+Here are 2 release notes we published and liked: [paste them or point to the files].
+Without a skill, the agent lists every technical commit instead of what changes for users.
+It's for Claude Code and Cursor.
+```
+
+Then answer its questions and review its test results: that is where being precise pays off.
 
 ## 🧰 The toolbox
 

@@ -23,6 +23,7 @@
   <a href="#-démarrage-rapide">Démarrage rapide</a> ·
   <a href="#-ce-quil-fait">Ce qu'il fait</a> ·
   <a href="#-demande-simplement">Exemples</a> ·
+  <a href="#️-comment-demander-un-skill">Bien demander</a> ·
   <a href="#-la-boîte-à-outils">Outils</a> ·
   <a href="#-comparatif">Comparatif</a> ·
   <a href="#-sources">Sources</a>
@@ -133,6 +134,30 @@ forgeron choisit l'un des cinq parcours selon ta demande :
 | *« docx-writer et word-docs font la même chose, on fusionne ? »* | D · rapport de chevauchement, puis plan de fusion |
 | *« Mon skill pdf ne se déclenche jamais, pourquoi ? »* | E · tests de déclenchement avec des quasi-pièges |
 | *« Monte la version de mon skill et empaquette-le pour claude.ai »* | B · semver + CHANGELOG, puis `.skill` |
+
+## ✍️ Comment demander un skill
+
+**Un prompt court, mais de la vraie matière.** forgeron mène l'entretien lui-même (4 questions au plus à la fois, jamais une dont la réponse est déjà dans ton message ou tes fichiers), puis choisit la structure, écrit et teste la description, valide et empaquette. Ce qu'il ne peut pas inventer, c'est ton savoir-faire : un skill écrit de mémoire par le modèle fait moins bien que pas de skill du tout.
+
+| Utile à donner | Inutile d'écrire |
+|---|---|
+| 2 ou 3 **exemples réels** de bon résultat | De longues descriptions du format |
+| Les **erreurs** que fait l'agent aujourd'hui sans skill | *« Sois rigoureux et professionnel »* |
+| Tes **règles maison** : toujours ceci, jamais cela | Ce que tout agent sait déjà |
+| Les fichiers, gabarits ou scripts que tu utilises déjà | |
+
+**Le plus simple :** fais la tâche une fois avec l'agent, corrige-le en chemin, puis dis *« fais un skill de ce qu'on vient de faire »*. Tes corrections deviennent le skill.
+
+**Sinon, quatre lignes suffisent :** quoi, des exemples, ce qui coince aujourd'hui, pour quels agents.
+
+```text
+Crée un skill qui rédige nos notes de version à partir des commits.
+Voici 2 notes qu'on a publiées et qui sont bien : [colle-les ou donne les fichiers].
+Sans skill, l'agent liste tous les commits techniques au lieu de résumer ce qui change pour l'utilisateur.
+C'est pour Claude Code et Cursor.
+```
+
+Ensuite, réponds à ses questions et relis les résultats de ses tests : c'est là que la précision paie.
 
 ## 🧰 La boîte à outils
 
