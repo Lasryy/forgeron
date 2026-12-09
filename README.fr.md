@@ -94,15 +94,19 @@ unzip dist/forgeron.skill -d ~/.claude/skills
 ## 🔨 Ce qu'il fait
 
 ```mermaid
-flowchart LR
-    Q{"Skill ou<br>autre chose ?"} -->|skill| A[Cadrer]
+flowchart TB
+    subgraph r1 [" "]
+        direction LR
+        Q{"Skill ou<br>autre chose ?"} -->|skill| A[Cadrer] --> B[Créer depuis<br>un des 7 gabarits] --> C[Valider<br>et noter /100]
+    end
+    subgraph r2 [" "]
+        direction LR
+        D[Evals avec et<br>sans le skill] --> E[Tests de déclenchement<br>et conflits] --> F[Versionner<br>et empaqueter] -. plus tard .-> G[Améliorer · fusionner<br>découper · retirer]
+    end
+    C --> D
     Q -.->|hook · MCP · CLAUDE.md · sous-agent| X([T'oriente vers le bon outil])
-    A --> B[Créer depuis<br>un des 7 gabarits]
-    B --> C[Valider<br>et noter /100]
-    C --> D[Evals avec et<br>sans le skill]
-    D --> E[Tests de déclenchement<br>et conflits]
-    E --> F[Versionner<br>et empaqueter]
-    F -. plus tard .-> G[Améliorer · fusionner · découper · retirer]
+    style r1 fill:none,stroke:none
+    style r2 fill:none,stroke:none
 ```
 
 forgeron choisit l'un des cinq parcours selon ta demande :

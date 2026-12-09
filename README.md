@@ -94,15 +94,19 @@ unzip dist/forgeron.skill -d ~/.claude/skills
 ## 🔨 What it does
 
 ```mermaid
-flowchart LR
-    Q{"Skill or<br>something else?"} -->|skill| A[Frame]
+flowchart TB
+    subgraph r1 [" "]
+        direction LR
+        Q{"Skill or<br>something else?"} -->|skill| A[Frame] --> B[Create from<br>one of 7 templates] --> C[Validate<br>& lint /100]
+    end
+    subgraph r2 [" "]
+        direction LR
+        D[Evals with vs.<br>without the skill] --> E[Trigger tests<br>& conflicts] --> F[Version<br>& package] -. later .-> G[Improve · merge<br>split · retire]
+    end
+    C --> D
     Q -.->|hook · MCP · CLAUDE.md · subagent| X([Points you to it])
-    A --> B[Create from<br>one of 7 templates]
-    B --> C[Validate<br>& lint /100]
-    C --> D[Evals with vs.<br>without the skill]
-    D --> E[Trigger tests<br>& conflicts]
-    E --> F[Version<br>& package]
-    F -. later .-> G[Improve · merge · split · retire]
+    style r1 fill:none,stroke:none
+    style r2 fill:none,stroke:none
 ```
 
 forgeron picks one of five routes from what you ask:
