@@ -1,0 +1,22 @@
+[
+  {"query": "crée-moi un skill pour générer nos comptes rendus de réunion à partir des notes brutes", "should_trigger": true},
+  {"query": "fais un skill de ce qu'on vient de faire, je veux pouvoir le réutiliser la semaine prochaine", "should_trigger": true},
+  {"query": "my SKILL.md for pdf extraction never triggers, can you figure out why?", "should_trigger": true},
+  {"query": "Can you write an Agent Skill that teaches Codex our Terraform module conventions?", "should_trigger": true},
+  {"query": "j'ai trouvé un skill sur github pour gérer les factures, tu peux vérifier qu'il est safe avant que je l'installe ?", "should_trigger": true},
+  {"query": "améliore la description de mon skill release-notes, elle se déclenche sur tout et n'importe quoi", "should_trigger": true},
+  {"query": "package my skill folder as a .skill file so I can upload it to claude.ai", "should_trigger": true},
+  {"query": "j'ai deux skills qui font quasi la même chose (docx-writer et word-docs), faut-il les fusionner ?", "should_trigger": true},
+  {"query": "set up evals for my brand-voice skill and compare with vs without it", "should_trigger": true},
+  {"query": "transforme notre runbook d'astreinte en skill pour Gemini CLI", "should_trigger": true},
+  {"query": "écris un serveur MCP en Python qui expose notre API de facturation", "should_trigger": false},
+  {"query": "add a PreToolUse hook that runs prettier after every file edit", "should_trigger": false},
+  {"query": "quelles compétences (skills) dois-je mettre sur mon CV de développeur ?", "should_trigger": false},
+  {"query": "update CLAUDE.md to say we use pnpm instead of npm", "should_trigger": false},
+  {"query": "crée un sous-agent spécialisé en revue de sécurité dans .claude/agents", "should_trigger": false},
+  {"query": "review this Python pull request for bugs", "should_trigger": false},
+  {"query": "rédige les notes de version de la 2.4 à partir des PR fusionnées", "should_trigger": false},
+  {"query": "explain the difference between skills and slash commands in one paragraph", "should_trigger": false},
+  {"query": "écris une fonction python qui valide un fichier YAML contre un schéma JSON", "should_trigger": false},
+  {"query": "publish my VS Code extension to the marketplace", "should_trigger": false}
+]

@@ -1,0 +1,26 @@
+{
+  "skill_name": "{{name}}",
+  "evals": [
+    {
+      "id": "cas-nominal",
+      "prompt": "[À COMPLÉTER : demande réaliste avec contexte, chemins, registre familier]",
+      "expected_output": "[À COMPLÉTER : description du résultat réussi]",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": "cas-variante",
+      "prompt": "[À COMPLÉTER : autre formulation ou autre entrée]",
+      "expected_output": "[À COMPLÉTER]",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": "cas-limite",
+      "prompt": "[À COMPLÉTER : entrée vide, invalide ou ambiguë]",
+      "expected_output": "[À COMPLÉTER : comportement attendu, par ex. message clair]",
+      "files": [],
+      "assertions": []
+    }
+  ]
+}

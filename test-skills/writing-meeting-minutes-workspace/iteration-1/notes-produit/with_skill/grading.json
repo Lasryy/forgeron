@@ -1,0 +1,19 @@
+{
+ "assertion_results": [
+  {
+   "text": "check_minutes.py renvoie 0 sur le fichier produit",
+   "passed": true,
+   "evidence": "« Conforme. », code 0"
+  },
+  {
+   "text": "l'action de Karim a l'échéance 2026-03-13",
+   "passed": true,
+   "evidence": "ligne 8 : '— @Karim — échéance 2026-03-13' (vendredi après le jeudi 12)"
+  },
+  {
+   "text": "le prix early bird apparaît dans Points ouverts, pas dans Décisions",
+   "passed": true,
+   "evidence": "ligne 11 sous ## Points ouverts"
+  }
+ ]
+}

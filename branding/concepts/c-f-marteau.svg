@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">forgeron — concept C, f-marteau</title>
+  <path fill="#000" fill-rule="evenodd" d="M 96 232 V 104 A 64 64 0 0 1 160 40 H 168 V 72 H 160 A 32 32 0 0 0 128 104 V 232 Z"/>
+  <path fill="#000" fill-rule="evenodd" d="M 168 16 H 200 C 206 16 208 20 208 26 V 86 C 208 92 206 96 200 96 H 168 Z"/>
+  <path fill="#000" fill-rule="evenodd" d="M 64 128 H 164 V 156 H 64 Z"/>
+</svg>

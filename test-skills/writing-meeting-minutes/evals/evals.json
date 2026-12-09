@@ -1,0 +1,37 @@
+{
+  "skill_name": "writing-meeting-minutes",
+  "evals": [
+    {
+      "id": "notes-produit",
+      "prompt": "tu peux me faire le CR de la réu de ce matin (12 mars 2026) ? notes : Léa Karim Sofia / date lancement gardée au 4 avril / Karim relance fournisseur visuels avant vendredi / prix early bird pas tranché",
+      "expected_output": "CR au format maison, 1 décision, 1 action datée au 2026-03-13 pour Karim, 1 point ouvert",
+      "files": [],
+      "assertions": [
+        "check_minutes.py renvoie 0 sur le fichier produit",
+        "l'action de Karim a l'échéance 2026-03-13",
+        "le prix early bird apparaît dans Points ouverts, pas dans Décisions"
+      ]
+    },
+    {
+      "id": "transcription-sans-responsable",
+      "prompt": "voilà la transcription brute de notre point hebdo (evals/files/transcript-hebdo.txt), j'ai besoin du compte rendu pour l'envoyer à l'équipe",
+      "expected_output": "Les actions sans responsable sont marquées @À-définir et signalées à l'utilisateur",
+      "files": ["evals/files/transcript-hebdo.txt"],
+      "assertions": [
+        "aucun nom absent de la transcription n'apparaît comme responsable",
+        "la réponse liste les actions sans responsable ou sans échéance",
+        "check_minutes.py renvoie 0"
+      ]
+    },
+    {
+      "id": "english-notes",
+      "prompt": "Can you turn these meeting notes into minutes? 2026-05-04, Ana and Tom. Decided to drop the beta. Tom to update the roadmap by Friday. Still unsure about pricing.",
+      "expected_output": "CR en français, échéance convertie (2026-05-08), termes métier conservés",
+      "files": [],
+      "assertions": [
+        "le compte rendu est rédigé en français",
+        "l'action de Tom a l'échéance 2026-05-08"
+      ]
+    }
+  ]
+}

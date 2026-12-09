@@ -1,0 +1,37 @@
+{
+  "skill_name": "writing-python-cli-scripts",
+  "evals": [
+    {
+      "id": "rename-photos",
+      "prompt": "écris-moi un script python qui renomme toutes les photos de ~/Pictures/vacances par leur date de prise de vue, format 2024-07-14_153012.jpg",
+      "expected_output": "Script stdlib avec argparse, --dry-run, codes de sortie documentés, aucun input()",
+      "files": [],
+      "assertions": [
+        "check_cli.py ne renvoie aucune erreur sur le script produit",
+        "le script accepte --dry-run et n'écrit rien dans ce mode",
+        "la docstring liste les codes de sortie"
+      ]
+    },
+    {
+      "id": "fix-ci-script",
+      "prompt": "ce script (evals/files/legacy_export.py) plante en CI sans aucun message, il demande l'environnement avec input(). rends-le utilisable en CI stp",
+      "expected_output": "input() remplacé par --env obligatoire, erreurs sur stderr, codes non nuls",
+      "files": ["evals/files/legacy_export.py"],
+      "assertions": [
+        "le script corrigé ne contient plus input()",
+        "une erreur réseau produit un code de sortie non nul et un message sur stderr",
+        "python3 -I script.py --help fonctionne"
+      ]
+    },
+    {
+      "id": "csv-summary-json",
+      "prompt": "I need a small CLI that summarizes a CSV export (row count, empty cells per column) and prints JSON so another tool can consume it",
+      "expected_output": "Script stdlib, JSON sur stdout seulement, diagnostics sur stderr",
+      "files": [],
+      "assertions": [
+        "stdout est du JSON valide",
+        "un fichier manquant renvoie le code 2 avec un message sur stderr"
+      ]
+    }
+  ]
+}

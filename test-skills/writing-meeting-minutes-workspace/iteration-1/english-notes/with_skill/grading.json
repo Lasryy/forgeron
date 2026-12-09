@@ -1,0 +1,14 @@
+{
+ "assertion_results": [
+  {
+   "text": "le compte rendu est rédigé en français",
+   "passed": true,
+   "evidence": "sections Décisions/Actions/Points ouverts, phrases en français"
+  },
+  {
+   "text": "l'action de Tom a l'échéance 2026-05-08",
+   "passed": true,
+   "evidence": "'— @Tom — échéance 2026-05-08' (vendredi après le lundi 4)"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+[
+  {"query": "[À COMPLÉTER : demande qui DOIT déclencher, formulation réelle]", "should_trigger": true},
+  {"query": "[À COMPLÉTER : autre formulation positive, autre langue si besoin]", "should_trigger": true},
+  {"query": "[À COMPLÉTER : quasi-piège, mêmes mots mais autre besoin]", "should_trigger": false},
+  {"query": "[À COMPLÉTER : demande voisine relevant d'un autre skill]", "should_trigger": false}
+]

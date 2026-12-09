@@ -1,0 +1,9 @@
+<svg fill="#e8590c" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title"><title>forgeron</title>
+  <title id="title">forgeron</title>
+  <g id="anvil" fill="#e8590c">
+    <path fill-rule="evenodd" d="M24 60 H198 V94 H232 V108 H200 C188 112 184 124 184 140 C184 164 200 176 216 180 V200 H88 V180 C104 176 120 164 120 140 C120 124 116 112 104 108 H88 C64 108 40 94 24 70 Z"/>
+  </g>
+  <g id="fold" fill="#e8590c">
+    <path fill-rule="evenodd" d="M204 60 L232 88 H204 Z"/>
+  </g>
+</svg>

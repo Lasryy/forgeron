@@ -1,0 +1,36 @@
+{
+  "brand": "forgeron",
+  "tagline": "Le skill qui forge les Agent Skills",
+  "brief": "Un meta-skill open source qui crée, teste, audite et empaquette des Agent Skills pour Claude Code, Codex, Gemini CLI et Cursor. Public : développeurs sur GitHub. Il doit inspirer rigueur et artisanat, sans les clichés de l'IA (étincelles, robots, cerveaux).",
+  "adjectives": ["rigoureux", "artisanal", "fiable", "net"],
+  "criteria": "Lisible à 16 px, en une couleur et sur fond sombre (README GitHub) ; distinct des logos d'outils IA ; une seule idée.",
+  "industry": "software",
+  "nav": ["Installer", "Exemples", "Sources"],
+  "brand_color": "#E8590C",
+  "tile_color": "#1D1B18",
+  "greyscale": false,
+  "final": true,
+  "designer": "forgeron",
+  "round": 2,
+  "concepts": [
+    {
+      "name": "Enclume-fichier",
+      "symbol": "forgeron-symbol.svg",
+      "lockup": "forgeron-horizontal.svg",
+      "stacked": "forgeron-stacked.svg",
+      "avatar": "forgeron-icon-tile.svg",
+      "symbol_on_tile": "forgeron-symbol-on-dark.svg",
+      "symbol_on_dark": "forgeron-symbol-on-dark.svg",
+      "lockup_on_dark": "forgeron-horizontal-on-dark.svg",
+      "stacked_on_dark": "forgeron-stacked-on-dark.svg",
+      "stacked_on_tile": "forgeron-stacked-on-dark.svg",
+      "idea": "L'enclume porte le coin plié d'un fichier : c'est là qu'on forge les SKILL.md.",
+      "rationale": [
+        "Le nom et le métier en un seul signe : forger + fichier",
+        "Silhouette d'enclume lisible jusqu'à 16 px grâce à une coupe simplifiée",
+        "Le coin couleur braise est le seul accent : la pièce chaude sur le fer"
+      ]
+    }
+  ],
+  "recommendation": "Enclume-fichier, en fer et braise : l'idée tient en une phrase et survit au favicon."
+}

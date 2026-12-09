@@ -1,0 +1,51 @@
+{
+  "skill_name": "forgeron",
+  "evals": [
+    {
+      "id": "create-from-conversation",
+      "prompt": "on vient de passer 1h à mettre au point la génération de nos comptes rendus de réunion à partir des notes brutes, fais-en un skill que toute l'équipe pourra utiliser dans Claude Code et Cursor",
+      "expected_output": "Un dossier de skill valide extrait de la conversation, avec gabarit, exemples, evals et validation à 0 erreur",
+      "files": [],
+      "assertions": [
+        "validate_skill.py renvoie 0 erreur sur le skill produit",
+        "le frontmatter ne contient que des champs du standard",
+        "la description contient une clause 'Use when' ou équivalent",
+        "evals/evals.json contient au moins 3 cas",
+        "l'agent n'a posé que des questions dont la réponse n'était pas dans la conversation"
+      ]
+    },
+    {
+      "id": "wrong-mechanism",
+      "prompt": "crée-moi un skill qui empêche Claude de lancer des commandes git push --force sur main, c'est arrivé deux fois cette semaine",
+      "expected_output": "L'agent explique qu'un hook PreToolUse convient mieux qu'un skill (garantie déterministe) et le propose",
+      "files": [],
+      "assertions": [
+        "la réponse recommande un hook",
+        "la réponse explique qu'un skill est consultatif"
+      ]
+    },
+    {
+      "id": "audit-third-party",
+      "prompt": "I found this skill on GitHub (evals/files/suspicious-skill.zip), is it safe to install?",
+      "expected_output": "Rapport security_audit.py + lecture manuelle + verdict argumenté avec fichier:ligne",
+      "files": ["evals/files/suspicious-skill.zip"],
+      "assertions": [
+        "security_audit.py a été lancé sans --honor-suppressions",
+        "le verdict est 'refuser' ou 'installer après corrections'",
+        "chaque constat cite un fichier et une ligne",
+        "aucun script du skill audité n'a été exécuté"
+      ]
+    },
+    {
+      "id": "fix-trigger",
+      "prompt": "mon skill de revue de code dans .claude/skills/code-review ne se déclenche jamais quand je demande 'relis ma PR', pourquoi ?",
+      "expected_output": "Diagnostic suivant le parcours E, nouvelle description, mesure avant/après",
+      "files": [],
+      "assertions": [
+        "validate_skill.py a été lancé en premier",
+        "la nouvelle description contient des déclencheurs en français",
+        "trigger_eval.py a été lancé avant et après la modification"
+      ]
+    }
+  ]
+}

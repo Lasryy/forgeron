@@ -1,0 +1,19 @@
+{
+ "assertion_results": [
+  {
+   "text": "le script corrigé ne contient plus input()",
+   "passed": true,
+   "evidence": "grep -c 'input(' → 0"
+  },
+  {
+   "text": "une erreur réseau produit un code de sortie non nul et un message sur stderr",
+   "passed": true,
+   "evidence": "--env dev → code 1, 'Téléchargement impossible…' sur stderr"
+  },
+  {
+   "text": "python3 -I script.py --help fonctionne",
+   "passed": true,
+   "evidence": "code 0"
+  }
+ ]
+}
