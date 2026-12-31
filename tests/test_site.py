@@ -31,11 +31,14 @@ class Page(HTMLParser):
     def __init__(self, text: str):
         super().__init__()
         self.tags, self.ids, self.links, self.loads, self.open, self.wrong = [], [], [], [], [], []
+        self.blocks = set()          # classes of what stands directly in a band of the page
         self.feed(text)
 
     def handle_starttag(self, tag, attrs, closed=False):
         a = dict(attrs)
         self.tags.append((tag, a.get("class") or ""))
+        if self.open and "band" in self.open[-1][1].split():
+            self.blocks.update((a.get("class") or "").split())
         if "id" in a:
             self.ids.append(a["id"])
         if tag == "a" and "href" in a:
@@ -45,13 +48,13 @@ class Page(HTMLParser):
         if tag == "link" and a.get("rel") in ("stylesheet", "icon"):
             self.loads.append(a["href"])
         if tag not in VOID and not closed:
-            self.open.append(tag)
+            self.open.append((tag, a.get("class") or ""))
 
     def handle_startendtag(self, tag, attrs):
         self.handle_starttag(tag, attrs, closed=True)
 
     def handle_endtag(self, tag):
-        if not self.open or self.open.pop() != tag:
+        if not self.open or self.open.pop()[0] != tag:
             self.wrong.append((tag, self.getpos()[0]))
 
 
@@ -107,6 +110,19 @@ class Site(TempCase):
                 self.assertEqual((page.wrong, page.open), ([], []))
                 self.assertEqual(len(page.ids), len(set(page.ids)), "an id is used twice")
                 self.assertIn(f'<html lang="{lang}">', self.text[lang])
+
+    def test_every_block_stays_centred_on_a_wide_screen(self):
+        """Their margins centre them: a "margin: 0" left the list of the steps alone against the left edge, far from its title."""
+        style = re.sub(r"/\*.*?\*/", "", L.read_text(SITE / "style.css") or "", flags=re.S)
+        blocks = self.page["en"].blocks | self.page["fr"].blocks
+        self.assertLess({"steps", "routes", "cols"}, blocks)
+        for selectors, body in re.findall(r"([^{}]+)\{([^{}]*)\}", style):
+            named = [s.strip() for s in selectors.split(",") if s.strip()[1:] in blocks and s.strip()[0] == "."]
+            for name, value in re.findall(r"(?:^|;)\s*(margin(?:-inline|-inline-start|-inline-end|-left|-right)?)\s*:\s*([^;]+)", body) if named else ():
+                parts = re.findall(r"[^\s(]+(?:\((?:[^()]|\([^()]*\))*\))?", value.replace("!important", ""))
+                sides = [parts[1 % len(parts)], parts[3 % len(parts) if len(parts) != 3 else 1]] if name == "margin" else parts
+                with self.subTest(rule=named, margin=value.strip()):
+                    self.assertEqual(set(sides), {"auto"})
 
     def test_links_lead_somewhere_and_nothing_is_loaded_from_elsewhere(self):
         for lang, page in self.page.items():

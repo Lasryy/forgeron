@@ -1378,10 +1378,19 @@ class Speed(Base):
         }.items():
             for text in texts:
                 with self.subTest(name, text=text[:40]):
-                    root = self.skill(files={name: head * name.endswith(".md") + text})
-                    begin = time.process_time()
-                    S.audit(root)
-                    self.assertLess(time.process_time() - begin, 10)        # about 1 s; the naive reading takes minutes
+                    root, text, asked, real = self.skill(files={name: "x\n"}), head * name.endswith(".md") + text, [], L._read_bytes
+
+                    def read(path):
+                        """The text never touches the disk: Windows Defender took "eval(eval(eval(" for a virus, warned the person and deleted it before the audit."""
+                        if path != root / name:
+                            return real(path)
+                        asked.append(name)
+                        return text.encode("utf-8")
+                    with mock.patch.object(L, "_read_bytes", read):
+                        begin = time.process_time()
+                        S.audit(root)
+                        self.assertLess(time.process_time() - begin, 10)        # about 1 s; the naive reading takes minutes
+                    self.assertTrue(asked, "the audit did not read this text")
 
 
 class Accuracy(Base):
