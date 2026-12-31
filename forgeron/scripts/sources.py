@@ -57,6 +57,7 @@ import html
 import http.client
 import ipaddress
 import json
+import math
 import os
 import re
 import socket
@@ -221,10 +222,10 @@ def _rank(files: list, topic: str) -> None:
     index = T.TfIdf([" ".join([re.sub(r"[/_.-]+", " ", f["path"]), f["title"], f["title"], f["_text"]]) for f in files])
     wanted = set(T.tokenize(topic))
     mean = sum(map(len, index.docs)) / max(len(files), 1) or 1
-    best = sum(index.idf.get(t, 0) for t in wanted) * 2.2 or 1
+    best = math.fsum(index.idf.get(t, 0) for t in wanted) * 2.2 or 1
     for f, words in zip(files, index.docs):
         length = 1.2 * (0.25 + 0.75 * len(words) / mean)
-        f["relevance"] = round(sum(index.idf[t] * n * 2.2 / (n + length) for t in wanted for n in [words.count(t)] if n) / best, 2)
+        f["relevance"] = round(math.fsum(index.idf[t] * n * 2.2 / (n + length) for t in wanted for n in [words.count(t)] if n) / best, 2)
 
 
 def scan(root: Path, topic: str = "") -> dict:

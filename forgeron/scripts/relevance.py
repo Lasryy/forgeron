@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import math
 import os
 import re
 import sys
@@ -418,8 +419,8 @@ def idea(text: str, installed: list) -> dict:
     index = T.TfIdf([e["text"] for e in entries])
     words = set(T.tokenize(text)) - _ASKING
     weight = {w: index.idf.get(w, index.idf and max(index.idf.values()) or 1) for w in words}
-    total = sum(weight.values()) or 1
-    found = sorted(({"name": e["name"], "path": e["path"], "scope": e["scope"], "similarity": round(sum(weight[w] for w in words & set(doc)) / total, 2)} for e, doc in zip(entries, index.docs)),
+    total = math.fsum(weight.values()) or 1
+    found = sorted(({"name": e["name"], "path": e["path"], "scope": e["scope"], "similarity": round(math.fsum(weight[w] for w in words & set(doc)) / total, 2)} for e, doc in zip(entries, index.docs)),
                    key=lambda c: (-c["similarity"], c["name"]))
     close = [c for c in found if c["similarity"] >= 0.2][:3]
     asked, spoken = T.request_language(text), {e["path"]: e["language"] for e in entries}

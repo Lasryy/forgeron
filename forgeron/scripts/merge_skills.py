@@ -303,16 +303,16 @@ class Library:
         self.idf = T.TfIdf([*background, *(u.text for _, u, _, _ in self.units)]).idf
 
     def share(self, words: set, other: set) -> float:
-        total = sum(self.idf.get(w, 1.0) for w in words)
-        return sum(self.idf.get(w, 1.0) for w in words & other) / total if total else 1.0
+        total = math.fsum(self.idf.get(w, 1.0) for w in words)          # sum() depends on the order of a set: chance would settle a tie
+        return math.fsum(self.idf.get(w, 1.0) for w in words & other) / total if total else 1.0
 
     def shares(self, words: set) -> dict:
         """{index of a statement: share of these words found in it}. Those that have none are left out: a big skill has thousands."""
-        found, total = Counter(), sum(self.idf.get(w, 1.0) for w in words)
+        found, total = {}, math.fsum(self.idf.get(w, 1.0) for w in words)
         for w in words:
             for i in self.holders.get(w, ()):
-                found[i] += self.idf.get(w, 1.0)
-        return {i: x / total for i, x in found.items()} if words else dict.fromkeys(range(len(self.units)), 1.0)
+                found.setdefault(i, []).append(self.idf.get(w, 1.0))
+        return {i: math.fsum(x) / total for i, x in found.items()} if words else dict.fromkeys(range(len(self.units)), 1.0)
 
     def find(self, unit: T.Unit) -> tuple:
         """(share found, indexes of the statements that may carry it)."""

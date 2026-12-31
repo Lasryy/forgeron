@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import json
+import math
 import os
+import random
 import re
 import shlex
 import shutil
@@ -1214,6 +1216,21 @@ class Reversed(Small):
         found = self.seen("Sign every quote with the name of the seller.", "The name of the seller opens every quote.", ban, code=1)
         self.assertEqual(found["code"], "M001")
         self.assertIn(f"SKILL.md:10 : « {ban} »", found["hint"])
+
+    def test_two_equal_shares_are_equal_whatever_the_order_of_the_words(self):
+        """The words come in any order, and a plain addition rounds each order its own way: of two sentences just as close, chance chose which one was read."""
+        def plain(values, start=0):          # sum() before Python 3.12
+            for v in values:
+                start += v
+            return start
+        names, rng = [f"word{i}" for i in range(60)], random.Random(1)
+        lib = merge_skills.Library([], [], [])
+        lib.idf, lib.holders, lib.units = {w: rng.uniform(1, 3) for w in names}, {w: [0] for w in names[:40]}, [None]
+        expected = math.fsum(lib.idf[w] for w in names[:40]) / math.fsum(lib.idf.values())
+        with mock.patch.object(merge_skills, "sum", plain, create=True):
+            for _ in range(50):
+                words = set(rng.sample(names, 60))
+                self.assertEqual((lib.share(words, set(names[:40])), lib.shares(words)), (expected, {0: expected}))
 
     def test_order_is_not_found_inside_the_ban_that_opposes_it(self):
         self.assertEqual(self.seen("Push to main.", "Never push to main.", code=1)["code"], "M001")

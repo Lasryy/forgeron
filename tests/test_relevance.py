@@ -49,8 +49,9 @@ class Base(TempCase):
         return make_skill(self.skills, name, desc, body, **kw)
 
     def later(self, days):
-        """Nobody can change the date a file came to this disk: the clock moves instead."""
-        return mock.patch.object(time, "time", return_value=time.time() + days * 86400)
+        """Nobody can change the date a file came to this disk: the clock moves instead, by one minute more than asked.
+        Before Python 3.13 the clock of Windows goes by steps of 16 ms: a file just written is often dated after it, and 200 days were 199."""
+        return mock.patch.object(time, "time", return_value=time.time() + days * 86400 + 60)
 
     def portfolio(self):
         self.skill()
