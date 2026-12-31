@@ -153,7 +153,7 @@ class PrePush(unittest.TestCase):
 
     def test_a_pattern_protects_a_family_of_branches(self):
         hook = self.work / ".githooks" / "pre-push"
-        hook.write_text(hook.read_text(encoding="utf-8").replace('protected="main master"', 'protected="main release/*"'), encoding="utf-8", newline="\n")
+        hook.write_bytes(hook.read_bytes().replace(b'protected="main master"', b'protected="main release/*"'))
         (self.work / "release").mkdir()
         (self.work / "release" / "notes.md").write_text("x", encoding="utf-8")   # the pattern is not for files
         self.assertIn("release/1.0", self.git("push", "origin", "main:refs/heads/release/1.0").stderr)
