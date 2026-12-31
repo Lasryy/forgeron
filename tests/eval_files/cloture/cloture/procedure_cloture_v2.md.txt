@@ -1,0 +1,59 @@
+# Clôture mensuelle, v2
+
+Karim, 9 février 2026
+Relu par Solène jusqu'à la partie 5, la suite pas encore
+
+Cette version remplace celle de mars 2025 pour tout ce qu'elle traite. Les avoirs à recevoir, les congés payés et les immobilisations ne sont pas réécrits : pour ces trois-là, c'est toujours le texte de 2025 qui sert.
+
+## 1. Comment on compte
+
+J est le dernier jour ouvré du mois qu'on ferme, pas le 30 ni le 31, et on compte en jours ouvrés. Janvier 2026 finissait un samedi : J était le vendredi 30 et J+1 le lundi 2 février.
+
+## 2. Les deux dates à tenir
+
+| Jour | Quoi |
+|---|---|
+| J+2 à midi | on ferme la saisie des factures fournisseurs |
+| J+5 | Solène verrouille la période |
+
+Jusqu'à la fin 2025 on était à J+8. On vient de tenir J+5 pour janvier sans rien casser, donc on garde. La clôture de décembre a droit à plus de temps, Nils a mis le délai dans son script.
+
+## 3. Banque et clients
+
+La banque passe en premier. On ne lettre aucun règlement client tant que les deux comptes ne sont pas rapprochés au centime. En novembre on a lettré avant, et il a fallu tout délettrer.
+
+## 4. Fournisseurs
+
+À partir de quel montant on passe une FNP ou une charge constatée d'avance : voir `seuils_cloture.csv`. Je ne recopie pas les chiffres ici, sinon on aura deux versions. L'extourne se fait au 1er du mois suivant, comme avant.
+
+## 5. Stock
+
+L'entrepôt compte une partie des références chaque mois et m'envoie le fichier, je valorise à partir de là.
+
+Les articles à rotation lente sont dépréciés selon une grille de taux, `grille_rotation_lente.xlsx`. Je la mets dans ce dossier dès qu'elle est prête.
+
+## 6. Devises
+
+Taux moyen du mois, rien de changé.
+
+## 7. Namur
+
+Même principe et même contact qu'en 2025. L'écart qu'on accepte est dans le tableau des seuils.
+
+## 8. Écritures
+
+Une écriture validée ne se supprime pas, elle se contre-passe. Gescarol laisse supprimer tant que la période est ouverte, c'est bien pour ça que je l'écris.
+
+## 9. Écarts au budget
+
+On commente les postes à plus de 10 % d'écart. Repris tel quel de 2025, à revoir un jour.
+
+## 10. Verrouillage et compte rendu
+
+Avant de verrouiller, on exporte la balance sous le nom `balance_AAAA-MM_avant_verrou.csv`. C'est elle qui passe dans le script de contrôle, et c'est elle qu'on ressort quand quelqu'un conteste un chiffre trois mois après. Solène est la seule à verrouiller. Personne d'autre n'y touche, même pour dépanner.
+
+Le compte rendu part le jour même, à Maëlle et à moi, sur la base de `modele_compte_rendu.md`. On le range avec la balance et les justificatifs dans `Clotures/AAAA/AAAA-MM/`.
+
+## 11. Avoirs, congés payés, immobilisations
+
+à écrire

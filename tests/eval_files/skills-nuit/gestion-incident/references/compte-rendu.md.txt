@@ -1,0 +1,44 @@
+# Compte rendu d'incident
+
+On l'écrit pour que la même panne ne réveille pas quelqu'un d'autre.
+Ce n'est ni un rapport d'activité, ni une plaidoirie.
+
+## Quand l'écrire
+
+Il est obligatoire pour toute S1, et pour toute S2 qui a duré plus d'une heure.
+Pour le reste, quelques lignes dans le ticket suffisent.
+
+Il paraît au plus tard 5 jours ouvrés après la clôture.
+C'est assez pour avoir dormi et relu les journaux, et assez court pour se souvenir.
+
+## Où le ranger
+
+Dans le dépôt de l'exploitation : `comptes-rendus/AAAA/INC-AAAA-NNN.md`.
+C'est aussi là qu'on fouille quand une panne a un air de déjà-vu.
+
+## Comment s'y prendre
+
+La trame est dans `assets/modele-compte-rendu.md`.
+Elle est courte exprès : personne ne lit douze pages, à commencer par ceux qui les écrivent.
+
+La chronologie est la partie qui rend le plus service.
+Une fois qu'elle est posée, la moitié des désaccords tombent d'eux-mêmes.
+
+## Ce qu'on refuse d'y lire
+
+Des noms.
+On parle de rôles (« l'opérateur », « le niveau 2 »), jamais de personnes, y compris quand tout s'est bien passé.
+
+« Erreur humaine » comme cause racine.
+Si quelqu'un a pu se tromper, c'est que quelque chose le permettait, et c'est cette chose-là qu'on écrit.
+
+| On lit souvent | On écrit plutôt |
+|---|---|
+| L'opérateur a relancé le mauvais service | Les deux services ont presque le même nom dans l'outil |
+| Erreur humaine pendant la relance | Rien n'empêchait de relancer deux fois de suite |
+| Il faudra être plus attentif | L'outil demande désormais de retaper le nom du service |
+
+## Les actions
+
+Cinq actions correctives au plus.
+Avec quinze, on n'en fait aucune ; on a essayé.

@@ -1,0 +1,46 @@
+# Qui réveiller, quand, et quoi dire
+
+Personne ne t'en voudra d'avoir appelé. On t'en voudra un peu d'avoir appelé sans savoir expliquer pourquoi.
+
+## Qui est qui
+
+- **Toi** : la garde de la nuit.
+- **Ton suppléant** : l'autre personne inscrite pour la semaine.
+- **Le niveau 2** : quelqu'un qui connaît le service de l'intérieur. Il a travaillé toute la journée et il dort.
+- **Le DBA de garde** : la base, et rien que la base.
+- **Le responsable d'astreinte** : il ne vient pas dépanner, il s'occupe de tout ce que tu n'as pas le temps de faire.
+- **L'hébergeur** : les machines et le réseau.
+
+Les numéros sont dans `annuaire-astreinte.yaml`, sur le rebond. Ne les recopie jamais dans le tchat, même en message privé : l'an dernier un numéro personnel s'est retrouvé dans un export, et la personne a dû en changer.
+
+## Le niveau 2
+
+Tu le réveilles au bout de 30 minutes sans cause identifiée, pas avant. Plus tôt, tu n'as en général rien à lui montrer, et il te posera des questions auxquelles tu ne sauras pas répondre.
+
+Un niveau 2 réveillé deux nuits de suite n'est pas appelé la troisième, c'est son suppléant qui prend. On a perdu une très bonne collègue comme ça.
+
+## Le responsable d'astreinte
+
+Quand une S1 dépasse une heure, tu l'appelles, même si tu es certain de t'en sortir dans les minutes qui viennent. C'est presque toujours ce qu'on se dit.
+
+## Quand ça ne répond pas
+
+Deux appels dans le vide à cinq minutes d'intervalle, et tu passes au suppléant. Un téléphone en silencieux ne se réveillera pas au dixième essai.
+
+## Ce que tu dis en premier
+
+Dans cet ordre : le service, la gravité, depuis quand, ce que tu as déjà tenté.
+
+> « Paiement, S1, depuis 3 h 05. J'ai relancé deux nœuds, ça n'a rien changé. »
+
+La personne au bout du fil émerge à peine. Si tu commences par ce que tu as essayé, elle ne sait pas de quoi tu parles et tu recommences tout.
+
+## L'hébergeur
+
+D'abord le ticket en priorité « critique », ensuite seulement le téléphone, avec le numéro du ticket sous les yeux. Dans l'autre sens, le standard te demande d'ouvrir un ticket et te met en attente.
+
+Ils sont corrects, mais ils suivent leur écran, pas ta voix.
+
+## Si tu hésites encore
+
+Relis la première ligne de cette page.

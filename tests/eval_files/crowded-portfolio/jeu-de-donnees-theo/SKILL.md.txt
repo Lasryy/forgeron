@@ -1,0 +1,22 @@
+---
+name: jeu-de-donnees
+version: 1.2-theo
+description: Fabrique le jeu de données de test de Batelier sur plusieurs bassins. À utiliser pour les tests, une démo ou un environnement local vide.
+---
+
+# Jeu de données de test
+
+Copie de Théo, partie de la 1.2 et reprise en juillet pour tester les trois bassins.
+
+`make donnees BASSINS=3`, compter 50 secondes.
+
+On part de 40 bateaux : 20 en `AV`, 12 en `TB`, 8 en `ME`.
+
+- immatriculations inventées en `ZZ` suivi de 4 chiffres
+- mails en `@exemple.invalid`
+- séjours du samedi au samedi, datés par rapport à `J0`
+- graine fixe `SEED=4127`, sinon les captures d'écran changent à chaque fois
+
+## Écluses
+
+Une fermeture en cours sur `TB`, une autre annoncée à J+9 sur `ME`, et au moins un aller simple entre deux bassins. Sans ça la moitié des écrans de trajet ne sont jamais testés.

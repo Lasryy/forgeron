@@ -1,0 +1,6 @@
+---
+description: Langue du code
+alwaysApply: true
+---
+
+Le code et les commentaires sont en anglais.

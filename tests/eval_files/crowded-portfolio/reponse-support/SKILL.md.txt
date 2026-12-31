@@ -1,0 +1,25 @@
+---
+name: reponse-support
+description: Répondre à un mail ou à un ticket de plaisancier reçu par le support Halebrune.
+version: 1.3
+---
+
+# Réponses du support
+
+Relu par Bérénice en juin.
+
+Répondre dans la langue du message si c'est du français, de l'anglais, de l'allemand ou du néerlandais, sinon en anglais. Le numéro de dossier va dans l'objet, pas dans le texte.
+
+| Sujet | Quoi répondre |
+|---|---|
+| panne à bord | pas de mail, on rappelle dans les 30 minutes |
+| remboursement | « votre demande est transmise », réponse sous 4 jours ouvrés, jamais de montant |
+| crue, météo | le lien vers la page des fermetures, aucun pronostic |
+| objet oublié | gardé 40 jours au quai de départ |
+| réclamation | reprendre chaque point, dans l'ordre |
+
+Geste commercial : jusqu'à 60 € on décide seul, avec le code `GESTE-` suivi du numéro de dossier. Au-dessus c'est Solène.
+
+Vouvoiement, trois paragraphes au plus, des excuses une seule fois.
+
+Signature : le prénom, puis « L'équipe du quai ». « L'équipe Halebrune » est abandonnée depuis juin, des gens croyaient écrire à un robot.

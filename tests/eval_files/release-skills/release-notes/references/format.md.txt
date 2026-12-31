@@ -1,0 +1,6 @@
+# Format détaillé
+
+- Titre : `## [X.Y.Z] - AAAA-MM-JJ`.
+- Une version majeure commence par un paragraphe « Pourquoi cette version » de 3 lignes au plus.
+- Une version majeure contient une section « Migration » avec les étapes numérotées.
+- Les API retirées sont listées avec leur remplacement.

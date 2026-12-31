@@ -1,0 +1,10 @@
+code;libelle;valeur;unite;maj;par;remarque
+fnp;Factures non parvenues, à partir de (par facture);500;EUR HT;02/02/2026;Karim;300 avant, on passait des heures sur des broutilles
+cca;Charges constatées d'avance, à partir de (par facture);1000;EUR HT;02/02/2026;Karim;
+namur;Écart accepté avec Namur;20;EUR;02/02/2026;Karim;vu avec Pieter
+c471;Solde maximum du 471 au verrouillage;150;EUR;02/02/2026;Solène;il restait des virements de l'an dernier dedans
+visa;Écriture de clôture à faire viser par Maëlle, à partir de;10000;EUR;02/02/2026;Solène;visa avant le verrouillage
+creance_90;Dépréciation des créances à plus de 90 jours;25;% du HT;10/03/2025;Solène;
+creance_180;Dépréciation des créances à plus de 180 jours;100;% du HT;10/03/2025;Solène;
+conges;Charges sociales sur la provision congés payés;45;%;10/03/2025;Solène;
+budget;Écart au budget à commenter, au-delà de;10;%;10/03/2025;Karim;

@@ -1,0 +1,15 @@
+"""Clé de contrôle des numéros de dossier.
+
+>>> cle("AV", "2614", "0372")
+'T'
+"""
+
+ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ"  # 23 lettres, sans I, L, O
+
+
+def cle(bassin: str, semaine: str, compteur: str) -> str:
+    # lettres du bassin : A = 1 ... Z = 26
+    valeurs = [ord(c) - 64 for c in bassin] + [int(c) for c in semaine + compteur]
+    # la douchette des quais refait le même calcul de son côté, ne pas changer les poids
+    poids = [3, 7] * 5
+    return ALPHABET[sum(v * p for v, p in zip(valeurs, poids)) % 23]

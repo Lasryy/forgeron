@@ -1,0 +1,23 @@
+"""Compare la ligne Z du fichier du mois avec la vue ventes_mois.
+
+Usage : python controle.py HB_202609_VT.txt
+"""
+import sys
+
+from batelier.base import vue
+
+
+def total_fichier(chemin):
+    with open(chemin, encoding="cp1252", newline="") as f:
+        lignes = [ligne for ligne in f.read().split("\r\n") if ligne]
+    if not lignes[-1].startswith("Z|"):
+        sys.exit("ligne de total absente")
+    # les lignes RECT comptent dans le total, contrairement à ce que dit la doc du cabinet
+    return int(lignes[-1].split("|")[-1])
+
+
+chemin = sys.argv[1]
+mois = chemin.split("_")[1]
+ecart = total_fichier(chemin) - vue("ventes_mois", mois)
+print(f"écart : {ecart} centime(s)")
+sys.exit(0 if ecart == 0 else 1)

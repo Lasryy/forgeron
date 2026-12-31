@@ -1,0 +1,16 @@
+---
+name: mails-support
+description: Écrire une réponse à un mail reçu par le support (question, réclamation, plaisancier mécontent).
+---
+
+# Mails du support
+
+Premier jet de janvier, à compléter avec Bérénice.
+
+- vouvoyer
+- rappeler le numero de dossier en haut du mail
+- repondre à tous les points, dans l'ordre
+- ne pas promettre de remboursement
+- signer « L'équipe Halebrune »
+
+Faire court, et rester poli même si la personne ne l'est pas.

@@ -1,0 +1,23 @@
+---
+name: accessibilite-web
+description: Bonnes pratiques d'accessibilité web. À utiliser pour toute page, tout formulaire ou composant.
+---
+
+# Accessibilité
+
+Notes de la formation de mars. À vérifier sur chaque page :
+
+- [ ] les images utiles ont un texte alternatif, les décoratives un `alt` vide
+- [ ] contraste d'au moins 4,5:1 pour le texte courant
+- [ ] chaque champ de formulaire a son `<label>`
+- [ ] tout se fait au clavier et le focus reste visible
+- [ ] un seul `<h1>`, des titres dans l'ordre
+- [ ] la langue de la page est déclarée
+- [ ] la couleur n'est jamais le seul indice
+- [ ] les messages d'erreur sont reliés à leur champ (`aria-describedby`)
+
+Préférer les éléments HTML natifs à ARIA : un `<button>` plutôt qu'un `<div role="button">`.
+
+Tester avec un lecteur d'écran et avec un zoom à 200 %.
+
+Référence : WCAG 2.1, niveau AA.

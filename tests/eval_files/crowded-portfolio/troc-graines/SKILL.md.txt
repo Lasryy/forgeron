@@ -1,0 +1,27 @@
+---
+name: troc-graines
+description: Import du stock et règles d'échange de Troc'Graines, mon appli pour l'association des jardiniers. À utiliser pour le fichier stock.csv, les sachets ou les échanges.
+---
+
+# Troc'Graines
+
+Projet perso, rien à voir avec le boulot.
+
+`stock.csv` sort du vieux tableur de Marcelle : séparateur `;`, latin-1, trois lignes d'en-tête à sauter, récolte notée `MM/AA`.
+
+À l'import :
+
+- pas d'année de récolte : la ligne va dans `a_verifier.csv`, on ne devine pas
+- même variété, même donateur, même année : un seul lot, on additionne les sachets
+- on garde l'orthographe de Marcelle même quand elle est fausse, les gens cherchent comme ça
+
+La date « à semer avant » = récolte + durée, moins un an de marge.
+
+| Famille | Durée |
+|---|---|
+| tomate, courge | 6 ans |
+| haricot, pois | 4 ans |
+| carotte, poireau | 3 ans |
+| panais | 1 an, sans la marge |
+
+Pendant une rencontre, 5 sachets par personne au plus. Le rôle `racine` (les organisateurs) n'a pas de limite. On montre le prénom et le numéro de parcelle, jamais le mail ni le téléphone.

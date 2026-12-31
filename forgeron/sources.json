@@ -1,0 +1,1940 @@
+{
+  "schema": 1,
+  "skill": "forgeron",
+  "needs": [],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Agent Skills, spécification",
+      "kind": "standard",
+      "locator": "https://agentskills.io/specification",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S2",
+      "title": "skills-ref, outil de référence du standard",
+      "kind": "standard",
+      "locator": "https://github.com/agentskills/agentskills/tree/main/skills-ref",
+      "version": "",
+      "consulted": "2026-12-30",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S3",
+      "title": "Anthropic, Agent Skills : vue d'ensemble",
+      "kind": "official",
+      "locator": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S4",
+      "title": "Anthropic, écrire un bon skill",
+      "kind": "official",
+      "locator": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S5",
+      "title": "Anthropic, skills en entreprise",
+      "kind": "official",
+      "locator": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S6",
+      "title": "API Claude, guide des skills",
+      "kind": "official",
+      "locator": "https://platform.claude.com/docs/en/build-with-claude/skills-guide",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S7",
+      "title": "Anthropic, consignes pour Claude Fable 5",
+      "kind": "official",
+      "locator": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S8",
+      "title": "Anthropic, bonnes pratiques de rédaction des consignes",
+      "kind": "official",
+      "locator": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S9",
+      "title": "Anthropic, catégories de refus",
+      "kind": "official",
+      "locator": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S10",
+      "title": "Claude Code, skills",
+      "kind": "official",
+      "locator": "https://code.claude.com/docs/en/skills",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S11",
+      "title": "Claude Code, CLAUDE.md et AGENTS.md",
+      "kind": "official",
+      "locator": "https://code.claude.com/docs/en/memory",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S12",
+      "title": "Claude Code, réglages",
+      "kind": "official",
+      "locator": "https://code.claude.com/docs/en/settings-reference",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S13",
+      "title": "Claude Code, bac à sable",
+      "kind": "official",
+      "locator": "https://code.claude.com/docs/en/sandboxing",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S14",
+      "title": "Claude Code, plugin eval",
+      "kind": "official",
+      "locator": "https://code.claude.com/docs/en/plugin-evals",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S15",
+      "title": "Claude Code, noms réservés",
+      "kind": "official",
+      "locator": "https://code.claude.com/docs/en/ship-command-troubleshooting",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S16",
+      "title": "Claude Code, installer un plugin",
+      "kind": "official",
+      "locator": "https://code.claude.com/docs/en/plugins/install",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S17",
+      "title": "Codex, skills",
+      "kind": "official",
+      "locator": "https://learn.chatgpt.com/docs/build-skills",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S18",
+      "title": "Gemini CLI, skills",
+      "kind": "official",
+      "locator": "https://geminicli.com/docs/cli/skills/",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S19",
+      "title": "Antigravity, skills",
+      "kind": "official",
+      "locator": "https://antigravity.google/docs/skills/",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S20",
+      "title": "Cursor et Grok Build, skills",
+      "kind": "official",
+      "locator": "https://docs.grok.com/build/agents-window/skills",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S21",
+      "title": "GitHub Copilot, skills",
+      "kind": "official",
+      "locator": "https://docs.github.com/en/copilot/concepts/customizations/agent-skills",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S22",
+      "title": "OpenCode, skills",
+      "kind": "official",
+      "locator": "https://opencode.ai/docs/skills/",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S23",
+      "title": "Outil skills de Vercel",
+      "kind": "official",
+      "locator": "https://github.com/vercel-labs/skills",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S24",
+      "title": "SkillsBench",
+      "kind": "research",
+      "locator": "https://arxiv.org/html/2602.12670v4",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S25",
+      "title": "Formulation des consignes et obéissance",
+      "kind": "research",
+      "locator": "https://arxiv.org/html/2611.04367v1",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S26",
+      "title": "Ce qui rend un skill efficace",
+      "kind": "research",
+      "locator": "https://arxiv.org/html/2612.12725v1",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S27",
+      "title": "Raccourcir un skill",
+      "kind": "research",
+      "locator": "https://arxiv.org/html/2607.03048",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S28",
+      "title": "Skill++, choisir parmi des skills proches",
+      "kind": "research",
+      "locator": "https://arxiv.org/html/2611.00544",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S29",
+      "title": "Skills publics de développement web",
+      "kind": "research",
+      "locator": "https://arxiv.org/html/2608.23067v1",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S30",
+      "title": "Retirer un skill déjà su",
+      "kind": "research",
+      "locator": "https://arxiv.org/html/2610.32322",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S31",
+      "title": "Skills qui se contredisent",
+      "kind": "research",
+      "locator": "https://arxiv.org/html/2610.25064",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S32",
+      "title": "Notes de rédaction et gain réel",
+      "kind": "research",
+      "locator": "https://arxiv.org/html/2608.20614",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S33",
+      "title": "Répéter un cas ou en ajouter un",
+      "kind": "research",
+      "locator": "https://arxiv.org/html/2606.00920v2",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S34",
+      "title": "Contourner les scanners de skills",
+      "kind": "research",
+      "locator": "https://arxiv.org/html/2607.02357",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S35",
+      "title": "JFrog, faux skills en tête d'un annuaire",
+      "kind": "research",
+      "locator": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S36",
+      "title": "StepSecurity, copies piégées d'un skill",
+      "kind": "research",
+      "locator": "https://www.stepsecurity.io/blog/trojanpony-fake-ai-agent-skill-forks-analysis",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S37",
+      "title": "Gestion sémantique de version",
+      "kind": "standard",
+      "locator": "https://semver.org/lang/fr/",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S38",
+      "title": "Essais des scripts de Forgeron",
+      "kind": "observed",
+      "locator": "tests/ du dépôt Forgeron",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S39",
+      "title": "Claude Code, modèles",
+      "kind": "official",
+      "locator": "https://code.claude.com/docs/en/model-config",
+      "version": "",
+      "consulted": "2026-12-30",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S40",
+      "title": "Rulestack, 160 descriptions dans Claude Code",
+      "kind": "community",
+      "locator": "https://dev.to/rulestack/cutting-160-claude-code-skill-descriptions-to-130-characters-fit-all-of-them-on-21319-on-cle",
+      "version": "",
+      "consulted": "2026-12-30",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S41",
+      "title": "Cursor, réponse de l'éditeur sur son forum",
+      "kind": "community",
+      "locator": "https://forum.cursor.com/t/skill-descriptions-are-truncated-in-initial-agent-context/163761",
+      "version": "",
+      "consulted": "2026-12-30",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S42",
+      "title": "VS Code, skills",
+      "kind": "official",
+      "locator": "https://code.visualstudio.com/docs/agent-customization/agent-skills",
+      "version": "",
+      "consulted": "2026-12-30",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S43",
+      "title": "claude.ai, utiliser les compétences",
+      "kind": "official",
+      "locator": "https://support.claude.com/fr/articles/12512180-utiliser-les-competences-dans-claude",
+      "version": "",
+      "consulted": "2026-12-30",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S44",
+      "title": "Mesures de la description de Forgeron",
+      "kind": "observed",
+      "locator": "essais avec Claude Code, Haiku 5.5 et Sonnet 5.6, demandes neuves",
+      "version": "",
+      "consulted": "2026-12-30",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S45",
+      "title": "Code de Codex et de Gemini CLI, recherche des skills",
+      "kind": "observed",
+      "locator": "dépôts GitHub openai/codex (MAX_SCAN_DEPTH) et google-gemini/gemini-cli (motif */SKILL.md)",
+      "version": "",
+      "consulted": "2026-12-30",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S46",
+      "title": "VS Code, réglage chat.agentSkillsLocations",
+      "kind": "observed",
+      "locator": "VS Code installé sur la machine de mise au point",
+      "version": "1.151.1",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S47",
+      "title": "Notes de lint_quality.py sur 54 skills installés",
+      "kind": "observed",
+      "locator": "machine de mise au point, 76 versions de ces skills",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S48",
+      "title": "GitHub, branches protégées",
+      "kind": "official",
+      "locator": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S49",
+      "title": "Claude Code, permissions",
+      "kind": "official",
+      "locator": "https://code.claude.com/docs/en/permissions",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S50",
+      "title": "Git, hooks",
+      "kind": "official",
+      "locator": "https://git-scm.com/docs/githooks",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S51",
+      "title": "Git, commande push",
+      "kind": "official",
+      "locator": "https://git-scm.com/docs/git-push",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S52",
+      "title": "Claude Code, hooks",
+      "kind": "official",
+      "locator": "https://code.claude.com/docs/en/hooks",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S53",
+      "title": "Claude Code, outils",
+      "kind": "official",
+      "locator": "https://code.claude.com/docs/en/tools-reference",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S54",
+      "title": "Codex, hooks",
+      "kind": "official",
+      "locator": "https://learn.chatgpt.com/docs/hooks",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S55",
+      "title": "Cursor et Grok Build, hooks",
+      "kind": "official",
+      "locator": "https://docs.grok.com/build/agents-window/hooks",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S56",
+      "title": "Gemini CLI, hooks",
+      "kind": "official",
+      "locator": "https://geminicli.com/docs/hooks/",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S57",
+      "title": "GitHub Copilot, hooks",
+      "kind": "official",
+      "locator": "https://docs.github.com/en/copilot/reference/hooks-configuration",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S58",
+      "title": "Antigravity, hooks",
+      "kind": "official",
+      "locator": "https://antigravity.google/docs/hooks/",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S59",
+      "title": "Grok Build, skills et plugins dans le terminal",
+      "kind": "official",
+      "locator": "https://docs.grok.com/build/features/skills-plugins-marketplaces",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    },
+    {
+      "id": "S60",
+      "title": "Grok Build, hooks dans le terminal",
+      "kind": "official",
+      "locator": "https://docs.grok.com/build/features/hooks",
+      "version": "",
+      "consulted": "2026-12-31",
+      "license": "",
+      "usage": "facts",
+      "used_in": []
+    }
+  ],
+  "facts": [
+    {
+      "text": "`relevance.py --idea \"<l'idée>\"` cherche un skill déjà installé et la forme à proposer : hook, connecteur MCP ou AGENTS.md",
+      "sources": [
+        "S38"
+      ],
+      "where": "SKILL.md"
+    },
+    {
+      "text": "Description : 3e personne, ce que fait le skill, puis quand l'utiliser avec les mots réels, l'essentiel dans les 100 premiers caractères, la frontière avec le voisin, 1 024 caractères au plus",
+      "sources": [
+        "S1",
+        "S4",
+        "S38"
+      ],
+      "where": "SKILL.md",
+      "quote": "Must be 1-1024 characters",
+      "seen": "2026-12-31 eb768704"
+    },
+    {
+      "text": "`find_conflicts.py --skill <skill>` nomme les voisins et prépare la phrase qui les sépare ; il ne compare pas ceux d'une autre langue",
+      "sources": [
+        "S38"
+      ],
+      "where": "SKILL.md"
+    },
+    {
+      "text": "Seuls la version et le journal changent sans annuler la mesure : `relevance.py`, `bump_version.py <skill> minor -m \"…\"`, `install_skill.py add <skill> --agent claude-code codex` et `package_skill.py` viennent après",
+      "sources": [
+        "S38"
+      ],
+      "where": "SKILL.md"
+    },
+    {
+      "text": "Codex ne montre que les noms par défaut ; Claude Code retire la description des skills les moins utilisés, et `relevance.py --installed` les nomme",
+      "sources": [
+        "S17",
+        "S10",
+        "S38"
+      ],
+      "where": "SKILL.md",
+      "quote": "includes only names and locations",
+      "seen": "2026-12-31 2611d0fb"
+    },
+    {
+      "text": "Après compaction, Claude Code remet les 5 000 premiers tokens de chaque skill, 25 000 en tout",
+      "sources": [
+        "S10"
+      ],
+      "where": "SKILL.md",
+      "quote": "keeping the first 5,000 tokens of each",
+      "seen": "2026-12-31 b1340d1d"
+    },
+    {
+      "text": "`name` : 1 à 64 caractères parmi a-z, 0-9 et le tiret, sans tiret au début ni à la fin, égal au nom du dossier (standard)",
+      "sources": [
+        "S1"
+      ],
+      "where": "references/spec.md",
+      "quote": "Must be 1-64 characters",
+      "seen": "2026-12-31 f7e29c78"
+    },
+    {
+      "text": "`description` : 1 à 1 024 caractères, ce que fait le skill et quand l'utiliser (standard) ; Forgeron met l'essentiel dans les 100 premiers, car certains agents coupent la suite",
+      "sources": [
+        "S1",
+        "S38"
+      ],
+      "where": "references/spec.md",
+      "quote": "Must be 1-1024 characters",
+      "seen": "2026-12-31 eb768704"
+    },
+    {
+      "text": "`compatibility` : 1 à 500 caractères, produit, paquets ou réseau nécessaires (standard)",
+      "sources": [
+        "S1"
+      ],
+      "where": "references/spec.md",
+      "quote": "Must be 1-500 characters if provided",
+      "seen": "2026-12-31 eccf435b"
+    },
+    {
+      "text": "`metadata` : clés et valeurs, toutes en texte, comme `version: \"1.0\"`",
+      "sources": [
+        "S1"
+      ],
+      "where": "references/spec.md",
+      "quote": "a map from string keys to string values",
+      "seen": "2026-12-31 54eec2c2"
+    },
+    {
+      "text": "Avec un en-tête YAML invalide, Claude Code charge le skill sans aucun champ ; il répare une valeur d'une ligne mal protégée (essai avec la 2.1.352)",
+      "sources": [
+        "S10",
+        "S38"
+      ],
+      "where": "references/spec.md",
+      "quote": "loads the skill body with empty metadata",
+      "seen": "2026-12-31 200118f4"
+    },
+    {
+      "text": "Anthropic refuse les balises, et les mots anthropic et claude dans le nom",
+      "sources": [
+        "S4",
+        "S3"
+      ],
+      "where": "references/spec.md",
+      "quote": "Cannot contain reserved words",
+      "seen": "2026-12-31 541275d6"
+    },
+    {
+      "text": "claude.ai, l'API et l'outil d'empaquetage officiel refusent tout champ hors des six du standard",
+      "sources": [
+        "S10"
+      ],
+      "where": "references/spec.md",
+      "quote": "Restricting frontmatter to the spec's six fields avoids the unexpected-key error",
+      "seen": "2026-12-31 4cff2857"
+    },
+    {
+      "text": "L'outil de référence du standard accepte des lettres accentuées dans le nom",
+      "sources": [
+        "S2"
+      ],
+      "where": "references/spec.md"
+    },
+    {
+      "text": "`when_to_use` s'ajoute à la description : Claude Code coupe les deux textes à 1 536 caractères",
+      "sources": [
+        "S10"
+      ],
+      "where": "references/spec.md",
+      "quote": "truncated at 1,536 characters in the skill listing",
+      "seen": "2026-12-31 176a0367"
+    },
+    {
+      "text": "`model` ne joue que si l'utilisateur appelle le skill par `/nom`",
+      "sources": [
+        "S10"
+      ],
+      "where": "references/spec.md",
+      "quote": "When Claude runs the skill, the session keeps its model",
+      "seen": "2026-12-31 b3597ca7"
+    },
+    {
+      "text": "Claude Code ne charge pas un skill nommé `ship`, `ship-local` ou `steward`",
+      "sources": [
+        "S15"
+      ],
+      "where": "references/spec.md",
+      "quote": "Its name is one that the built-in commands reserve",
+      "seen": "2026-12-31 bca5cbe9"
+    },
+    {
+      "text": "Le standard conseille un corps de moins de 500 lignes et de 5 000 tokens ; Forgeron vise 300 lignes",
+      "sources": [
+        "S1",
+        "S4",
+        "S38"
+      ],
+      "where": "references/spec.md",
+      "quote": "Keep your main SKILL.md under 500 lines",
+      "seen": "2026-12-31 d5f2eebb"
+    },
+    {
+      "text": "Les références sont liées directement depuis SKILL.md, avec un sommaire au-delà de 100 lignes",
+      "sources": [
+        "S4"
+      ],
+      "where": "references/spec.md",
+      "quote": "For reference files longer than 100 lines, include a table of contents",
+      "seen": "2026-12-31 290bb7d7"
+    },
+    {
+      "text": "Le nom et la description de chaque skill coûtent environ 100 tokens à chaque conversation",
+      "sources": [
+        "S3"
+      ],
+      "where": "references/spec.md",
+      "quote": "~100 tokens per Skill",
+      "seen": "2026-12-31 90d06ba5"
+    },
+    {
+      "text": "Le corps de SKILL.md coûte jusqu'à 5 000 tokens quand le skill est choisi",
+      "sources": [
+        "S3"
+      ],
+      "where": "references/spec.md",
+      "quote": "Under 5k tokens",
+      "seen": "2026-12-31 f0e70f18"
+    },
+    {
+      "text": "Claude Code réserve à la liste des skills 1 % du contexte, compté en tokens (`skillListingBudgetFraction`) ; au-delà, il retire la description des skills les moins utilisés et garde leur nom ; après compaction, il remet les 5 000 premiers tokens de chaque skill utilisé, 25 000 en tout",
+      "sources": [
+        "S12",
+        "S10"
+      ],
+      "where": "references/spec.md",
+      "quote": "keeps every skill's name but drops the descriptions of the least-used skills",
+      "seen": "2026-12-31 2ee7c264"
+    },
+    {
+      "text": "Codex réserve 2 % du contexte à la liste des skills, et n'affiche plus les descriptions par défaut depuis la 0.176",
+      "sources": [
+        "S17"
+      ],
+      "where": "references/spec.md",
+      "quote": "Starting in 0.176.0, the default list",
+      "seen": "2026-12-31 265f3577"
+    },
+    {
+      "text": "Antigravity coupe à 24 Ko le corps d'un skill chargé d'avance",
+      "sources": [
+        "S19"
+      ],
+      "where": "references/spec.md",
+      "quote": "Preloaded body limit 24 KB",
+      "seen": "2026-12-31 8d3e53b5"
+    },
+    {
+      "text": "Claude Code lit `.claude/skills/` dans un projet, et `~/.claude/skills/` pour tous les projets de la machine, mais ni dans Cowork ni dans une session cloud",
+      "sources": [
+        "S10"
+      ],
+      "where": "references/platforms.md",
+      "quote": "All your projects on this machine, but not Cowork or cloud sessions",
+      "seen": "2026-12-31 59343430"
+    },
+    {
+      "text": "Codex lit `.agents/skills/`, `~/.agents/skills/` et `/etc/codex/skills`, et s'appelle par `$nom`",
+      "sources": [
+        "S17"
+      ],
+      "where": "references/platforms.md",
+      "quote": "run /skills or type $ to mention a skill",
+      "seen": "2026-12-31 7e41a723"
+    },
+    {
+      "text": "Cursor et Grok Build lisent `.cursor/skills/`, `~/.cursor/skills/` et les dossiers `.agents`, `.claude` et `.codex` ; Grok Build dans le terminal lit `.grok/skills/`, `~/.grok/skills/` et `~/.agents/skills/`",
+      "sources": [
+        "S20"
+      ],
+      "where": "references/platforms.md",
+      "quote": "Grok Build also loads skills from Claude and Codex directories",
+      "seen": "2026-12-31 2aafb3b6"
+    },
+    {
+      "text": "Grok Build dans le terminal lit aussi les skills de Claude Code",
+      "sources": [
+        "S59"
+      ],
+      "where": "references/platforms.md",
+      "quote": "Grok automatically reads Claude Code marketplaces, plugins, skills",
+      "seen": "2026-12-31 f532824f"
+    },
+    {
+      "text": "Gemini CLI lit `.gemini/skills/` et `~/.gemini/skills/` ; `.agents` l'emporte",
+      "sources": [
+        "S18"
+      ],
+      "where": "references/platforms.md",
+      "quote": ".agents/skills/ alias takes precedence over the .gemini/skills/ directory",
+      "seen": "2026-12-31 f807378b"
+    },
+    {
+      "text": "Antigravity lit `.agents/skills/`, `~/.gemini/config/skills/`, `~/.agents/skills/` et `.agent/skills/` ; dans le terminal, `~/.gemini/antigravity-cli/skills/` et `~/.gemini/skills/`",
+      "sources": [
+        "S19"
+      ],
+      "where": "references/platforms.md",
+      "quote": "the CLI reads ~/.gemini/antigravity-cli/skills/ and ~/.gemini/skills/",
+      "seen": "2026-12-31 05b9012f"
+    },
+    {
+      "text": "GitHub Copilot lit `.github/skills/`, `~/.copilot/skills/` et `.agents` ; `.claude` dans un projet",
+      "sources": [
+        "S21"
+      ],
+      "where": "references/platforms.md",
+      "quote": "shared across projects (~/.copilot/skills or ~/.agents/skills)",
+      "seen": "2026-12-31 a853e154"
+    },
+    {
+      "text": "Copilot dans VS Code lit aussi `~/.claude/skills`",
+      "sources": [
+        "S46"
+      ],
+      "where": "references/platforms.md"
+    },
+    {
+      "text": "OpenCode lit `.opencode/skills/`, `~/.config/opencode/skills/`, `.agents` et `.claude`, et s'appelle par `@nom`",
+      "sources": [
+        "S22"
+      ],
+      "where": "references/platforms.md",
+      "quote": "To load a skill yourself, mention it in your prompt as @skill-id",
+      "seen": "2026-12-31 8b7a0a8c"
+    },
+    {
+      "text": "Claude Code et Gemini CLI ne cherchent pas plus bas que `<dossier de skills>/<skill>/SKILL.md` ; Codex cherche plus profond",
+      "sources": [
+        "S10",
+        "S45"
+      ],
+      "where": "references/platforms.md"
+    },
+    {
+      "text": "Antigravity ne lit qu'un niveau, ou `<skill>/<version>/SKILL.md`",
+      "sources": [
+        "S19"
+      ],
+      "where": "references/platforms.md",
+      "quote": "one level deep, so place each skill folder directly inside skills/",
+      "seen": "2026-12-31 7f981637"
+    },
+    {
+      "text": "Cursor et OpenCode cherchent les skills dans les sous-dossiers",
+      "sources": [
+        "S20",
+        "S22"
+      ],
+      "where": "references/platforms.md",
+      "quote": "walks the skills root recursively and picks up any SKILL.md it finds",
+      "seen": "2026-12-31 a5035556"
+    },
+    {
+      "text": "Dans Claude Code, l'entreprise passe avant le personnel, qui passe avant le projet ; un skill de plugin s'appelle `/plugin:nom`",
+      "sources": [
+        "S10"
+      ],
+      "where": "references/platforms.md",
+      "quote": "Enterprise over personal, and personal over project",
+      "seen": "2026-12-31 982d36dc"
+    },
+    {
+      "text": "`/reload-skills` relit un dossier de skills qui vient d'être créé",
+      "sources": [
+        "S10"
+      ],
+      "where": "references/platforms.md",
+      "quote": "If a new skill doesn't appear, run /reload-skills",
+      "seen": "2026-12-31 e600be1e"
+    },
+    {
+      "text": "Un `.claude/skills/` placé dans un sous-dossier sert quand Claude Code travaille dans ce sous-dossier",
+      "sources": [
+        "S10"
+      ],
+      "where": "references/platforms.md",
+      "quote": "the first time Claude reads or edits a file in that subdirectory",
+      "seen": "2026-12-31 b85024c6"
+    },
+    {
+      "text": "La liste des skills de Claude Code a 1 % de la fenêtre de contexte ; au-delà, la description des skills les moins utilisés disparaît en entier, sans rien afficher sauf avec `--debug` ou `/doctor` ; `relevance.py --installed` l'estime et `/skill-doctor` montre le coût et l'usage de chacun",
+      "sources": [
+        "S12",
+        "S10",
+        "S38"
+      ],
+      "where": "references/platforms.md",
+      "quote": "Claude Code also writes a warning to the debug log, visible with --debug",
+      "seen": "2026-12-31 f4d8e432"
+    },
+    {
+      "text": "Avec un million de tokens, la liste de Claude Code s'arrête à 30 000 caractères, soit une centaine de descriptions de 200 caractères (104 dans cette mesure)",
+      "sources": [
+        "S40"
+      ],
+      "where": "references/platforms.md",
+      "quote": "Claude Code's skill listing still stops at 30,000 characters",
+      "seen": "2026-12-31 7a751151"
+    },
+    {
+      "text": "Un modèle réglé par défaut sur 200 000 tokens, comme Opus 4.6, a cinq fois moins de place pour la liste des skills : 1 % de sa fenêtre",
+      "sources": [
+        "S39",
+        "S12"
+      ],
+      "where": "references/platforms.md",
+      "quote": "such as Opus 4.6, runs at 200K without it",
+      "seen": "2026-12-31 429af368"
+    },
+    {
+      "text": "Le menu `/skills` met un skill en sommeil avec la touche Espace, puis Échap, dans `.claude/settings.local.json` : pour ce projet seulement (réglage `skillOverrides` : `name-only`, `user-invocable-only`, `off`)",
+      "sources": [
+        "S10",
+        "S12"
+      ],
+      "where": "references/platforms.md",
+      "quote": "press Space to cycle states, then Esc to save to .claude/settings.local.json",
+      "seen": "2026-12-31 920d168c"
+    },
+    {
+      "text": "Depuis la version 0.176, la liste de Codex ne contient par défaut que les noms, sans les descriptions ; un skill est alors choisi si son nom décrit la tâche, `write-release-notes` et pas `release` ; `omit_skill_descriptions = false` les remet, dans `~/.codex/config.toml`",
+      "sources": [
+        "S17"
+      ],
+      "where": "references/platforms.md",
+      "quote": "the model can select a skill when its name matches your task",
+      "seen": "2026-12-31 82e07b7f"
+    },
+    {
+      "text": "La liste des skills de Codex prend au plus 2 % du contexte, 8 000 caractères si sa taille est inconnue",
+      "sources": [
+        "S17"
+      ],
+      "where": "references/platforms.md",
+      "quote": "If the context window size is unknown, the limit is 8,000 characters",
+      "seen": "2026-12-31 6039801c"
+    },
+    {
+      "text": "`agents/openai.yaml` et `policy.allow_implicit_invocation: false` réservent un skill de Codex à l'appel par le nom ; `[[skills.config]]` avec `enabled = false` le désactive",
+      "sources": [
+        "S17"
+      ],
+      "where": "references/platforms.md",
+      "quote": "Codex won't implicitly invoke the skill based on user prompt",
+      "seen": "2026-12-31 f6f14646"
+    },
+    {
+      "text": "Dans Cursor, `name` est égal au nom du dossier ; champs reconnus : `name`, `description`, `paths`, `disable-model-invocation`, `icon`, `color`, `metadata`",
+      "sources": [
+        "S20"
+      ],
+      "where": "references/platforms.md",
+      "quote": "Must match the parent folder name",
+      "seen": "2026-12-31 25a33725"
+    },
+    {
+      "text": "Le 18 juin 2026, Antigravity CLI a remplacé Gemini CLI pour les comptes gratuits et Google One",
+      "sources": [
+        "S18"
+      ],
+      "where": "references/platforms.md",
+      "quote": "Gemini CLI was replaced by Antigravity CLI on June 18th, 2026",
+      "seen": "2026-12-31 3ca95c1c"
+    },
+    {
+      "text": "Gemini CLI demande l'accord de l'utilisateur à chaque activation d'un skill",
+      "sources": [
+        "S18"
+      ],
+      "where": "references/platforms.md",
+      "quote": "You will see a confirmation prompt in the UI",
+      "seen": "2026-12-31 215d7b38"
+    },
+    {
+      "text": "Antigravity arrête chaque lecture à 800 lignes ou 45 Kio, et la suite risque d'être oubliée",
+      "sources": [
+        "S19"
+      ],
+      "where": "references/platforms.md",
+      "quote": "Content past that threshold requires extra read calls and risks being missed",
+      "seen": "2026-12-31 5146854f"
+    },
+    {
+      "text": "Dans VS Code, le `name` d'un skill Copilot reprend le nom du dossier",
+      "sources": [
+        "S42"
+      ],
+      "where": "references/platforms.md",
+      "quote": "Keep name consistent with the skill directory name",
+      "seen": "2026-12-31 1f0e86c1"
+    },
+    {
+      "text": "OpenCode garde un skill pour l'appel par le nom avec `disable-model-invocation: true` ou `metadata: {\"opencode/autoinvoke\": \"false\"}`",
+      "sources": [
+        "S22"
+      ],
+      "where": "references/platforms.md",
+      "quote": "Set to true for the same effect as opencode/autoinvoke: false",
+      "seen": "2026-12-31 318612a5"
+    },
+    {
+      "text": "Dans claude.ai, une archive s'importe par Plugins, Ajouter, Télécharger un plugin, ou par Personnaliser, Compétences",
+      "sources": [
+        "S43"
+      ],
+      "where": "references/platforms.md",
+      "quote": "Cliquez sur « Ajouter », puis sélectionnez « Télécharger un plugin »",
+      "seen": "2026-12-31 41c9a8d2"
+    },
+    {
+      "text": "API : l'archive pèse 30 Mo au plus une fois décompressée, 20 skills au plus par requête ; le conteneur n'a ni réseau ni installation de paquets",
+      "sources": [
+        "S6",
+        "S3"
+      ],
+      "where": "references/platforms.md",
+      "quote": "no network access and no runtime package installation",
+      "seen": "2026-12-31 e9dca349"
+    },
+    {
+      "text": "Un skill importé dans claude.ai ne passe pas à l'API, et inversement",
+      "sources": [
+        "S3"
+      ],
+      "where": "references/platforms.md",
+      "quote": "Custom Skills do not sync across surfaces",
+      "seen": "2026-12-31 f6eaf797"
+    },
+    {
+      "text": "Un skill activé dans claude.ai arrive dans Claude Code connecté au même compte, à partir de la version 2.1.273",
+      "sources": [
+        "S10"
+      ],
+      "where": "references/platforms.md",
+      "quote": "Syncing in terminal sessions requires Claude Code v2.1.273 or later",
+      "seen": "2026-12-31 8cb2f21f"
+    },
+    {
+      "text": "Un dépôt avec `.claude-plugin/marketplace.json` s'installe par `/plugin marketplace add <propriétaire>/<dépôt>`",
+      "sources": [
+        "S16"
+      ],
+      "where": "references/platforms.md",
+      "quote": "directory that holds .claude-plugin/marketplace.json",
+      "seen": "2026-12-31 206706ae"
+    },
+    {
+      "text": "`npx skills add <propriétaire>/<dépôt> -g` installe pour tous les projets ; `DISABLE_TELEMETRY=1` coupe l'envoi de statistiques",
+      "sources": [
+        "S23"
+      ],
+      "where": "references/platforms.md",
+      "quote": "Install to the current project by default; pass -g for user-wide installs",
+      "seen": "2026-12-31 043780f4"
+    },
+    {
+      "text": "Claude Code montre le nom et la description, coupée à 1 536 caractères ; quand la liste déborde, la description des skills les moins utilisés disparaît en entier, sans rien afficher sauf avec `--debug` ou `/doctor`",
+      "sources": [
+        "S10"
+      ],
+      "where": "references/description-guide.md",
+      "quote": "Claude Code drops descriptions starting with the skills you invoke least",
+      "seen": "2026-12-31 b55496ee"
+    },
+    {
+      "text": "Cursor raccourcit les descriptions, puis les retire quand il y a trop de skills (réponse de l'éditeur, 22 juin 2026)",
+      "sources": [
+        "S41"
+      ],
+      "where": "references/description-guide.md",
+      "quote": "if they still don't fit, it lists the skills by path with the description dropped",
+      "seen": "2026-12-31 95e5e59f"
+    },
+    {
+      "text": "Avec « Load this skill first whenever the user talks about… », Forgeron seul est reconnu pour 18 besoins sur 20 au lieu de 5 par un petit modèle, 20 au lieu de 18 par un modèle moyen, sans départ à tort",
+      "sources": [
+        "S44"
+      ],
+      "where": "references/description-guide.md"
+    },
+    {
+      "text": "Au milieu de 34 autres skills, avec un petit modèle, « whenever the user talks about a skill » donne 40 besoins reconnus sur 54, « for any request about an Agent Skill » 28",
+      "sources": [
+        "S44"
+      ],
+      "where": "references/description-guide.md"
+    },
+    {
+      "text": "La même consigne placée vers la fin de la description aide deux fois moins : 20 besoins reconnus sur 26, contre 26 au début et 13 sans elle",
+      "sources": [
+        "S44"
+      ],
+      "where": "references/description-guide.md"
+    },
+    {
+      "text": "Un modèle moyen reconnaît les demandes françaises (22 sur 22) aussi bien que les anglaises (24 sur 26)",
+      "sources": [
+        "S44"
+      ],
+      "where": "references/description-guide.md"
+    },
+    {
+      "text": "Sur 34 demandes neuves, l'essai `static` n'a été d'accord avec de vrais essais que 17 fois",
+      "sources": [
+        "S44"
+      ],
+      "where": "references/description-guide.md"
+    },
+    {
+      "text": "Au milieu de 34 autres skills, Forgeron part 20 fois sur 20 avec un modèle moyen, 8 fois au lieu de 18 avec un petit",
+      "sources": [
+        "S44"
+      ],
+      "where": "references/description-guide.md"
+    },
+    {
+      "text": "Quand des skills se ressemblent, trois choses aident à choisir, dans cet ordre : la différence avec le voisin, un nom clair, une exclusion qui vise un vrai voisin (731 skills : 36 % de bons choix au départ, 76 % avec les trois)",
+      "sources": [
+        "S28"
+      ],
+      "where": "references/description-guide.md",
+      "quote": "for 76.3% of queries, versus 36.4% under the original metadata",
+      "seen": "2026-12-31 e2f0dc9b"
+    },
+    {
+      "text": "Une description compte 1 à 1 024 caractères, limite du standard ; Forgeron vise 200 à 500",
+      "sources": [
+        "S1",
+        "S38"
+      ],
+      "where": "references/description-guide.md",
+      "quote": "Must be 1-1024 characters",
+      "seen": "2026-12-31 eb768704"
+    },
+    {
+      "text": "Une description s'écrit à la troisième personne : elle est insérée dans la consigne système",
+      "sources": [
+        "S4"
+      ],
+      "where": "references/description-guide.md",
+      "quote": "Always write in third person",
+      "seen": "2026-12-31 cf511c97"
+    },
+    {
+      "text": "Une consigne écrite en majuscules fait partir un skill à tort sur les modèles récents",
+      "sources": [
+        "S8"
+      ],
+      "where": "references/description-guide.md",
+      "quote": "these models might now overtrigger. The fix is to soften any aggressive language",
+      "seen": "2026-12-31 b097aa4a"
+    },
+    {
+      "text": "Avec `--split 0.6`, un écart de 30 points ou plus entre entraînement et validation montre un périmètre qui recouvre celui d'un voisin",
+      "sources": [
+        "S38"
+      ],
+      "where": "references/description-guide.md"
+    },
+    {
+      "text": "Dans Cursor, un skill avec `paths` n'est montré que si l'agent travaille sur un fichier concerné",
+      "sources": [
+        "S20"
+      ],
+      "where": "references/description-guide.md",
+      "quote": "the skill is only surfaced when the agent works with files that match",
+      "seen": "2026-12-31 b9412f5b"
+    },
+    {
+      "text": "Un skill que l'agent écrit seul juste avant la tâche fait 8 à 11,5 points de moins que pas de skill du tout ; un skill préparé avec soin en gagne 18 à 25 (SkillsBench, trois configurations)",
+      "sources": [
+        "S24"
+      ],
+      "where": "references/best-practices.md",
+      "quote": "land below the no-Skills baseline on all three configurations",
+      "seen": "2026-12-31 13126e81"
+    },
+    {
+      "text": "Un skill écrit pour un ancien modèle est souvent trop directif pour un récent",
+      "sources": [
+        "S7"
+      ],
+      "where": "references/best-practices.md",
+      "quote": "are often too prescriptive for Claude Fable 5",
+      "seen": "2026-12-31 e2f8cc91"
+    },
+    {
+      "text": "La même règle a été suivie à 78 % en ordre direct contre 64 % au conditionnel par Opus 5, 72 % contre 36 % par Sonnet 5",
+      "sources": [
+        "S25"
+      ],
+      "where": "references/best-practices.md",
+      "quote": "conditional phrasing is followed less often than direct instructions",
+      "seen": "2026-12-31 9489d88f"
+    },
+    {
+      "text": "Demander le raisonnement par écrit peut provoquer un refus",
+      "sources": [
+        "S9",
+        "S8"
+      ],
+      "where": "references/best-practices.md",
+      "quote": "decline a prompt that asks them to write their reasoning",
+      "seen": "2026-12-31 86f9ef3b"
+    },
+    {
+      "text": "Ce que l'agent doit inspecter, changer et confirmer, puis quoi faire en cas d'échec ou de reprise : sans ces deux parties, il met le plus de temps à agir (24 tâches)",
+      "sources": [
+        "S26"
+      ],
+      "where": "references/best-practices.md",
+      "quote": "The procedure is the most influential section, followed by recovery advice",
+      "seen": "2026-12-31 4a10b327"
+    },
+    {
+      "text": "Un outil MCP se nomme en entier, `Serveur:outil`",
+      "sources": [
+        "S4"
+      ],
+      "where": "references/best-practices.md",
+      "quote": "always use fully qualified tool names",
+      "seen": "2026-12-31 e9929900"
+    },
+    {
+      "text": "Skills compacts +19 points, standards +21,5, détaillés +14,5, exhaustifs +0,7 ; un skill +18, deux ou trois +19, quatre ou plus +10",
+      "sources": [
+        "S24"
+      ],
+      "where": "references/best-practices.md",
+      "quote": "suggesting excess content creates overhead or conflicting guidance",
+      "seen": "2026-12-31 6837a84d"
+    },
+    {
+      "text": "Pour raccourcir, dans une étude sur 40 tâches avec un petit modèle, supprimer des phrases entières a gardé le taux de réussite (44,2 % contre 42,5 %), réécrire l'a fait baisser (37,5 ou 29,2 % selon la méthode), et le coût n'a pas bougé",
+      "sources": [
+        "S27"
+      ],
+      "where": "references/best-practices.md",
+      "quote": "Model rewriting lowered the success rate",
+      "seen": "2026-12-31 a9e89f2c"
+    },
+    {
+      "text": "Codex ne montre que les noms par défaut, d'où un nom explicite",
+      "sources": [
+        "S17"
+      ],
+      "where": "references/anti-patterns.md",
+      "quote": "give it a name that describes the task",
+      "seen": "2026-12-31 3bb0d4d6"
+    },
+    {
+      "text": "Une information datée va dans un encadré à part",
+      "sources": [
+        "S4"
+      ],
+      "where": "references/anti-patterns.md",
+      "quote": "No time-sensitive information",
+      "seen": "2026-12-31 2617c372"
+    },
+    {
+      "text": "Sur un sujet que le modèle maîtrise déjà, 31 skills publics de développement web font baisser les résultats de 1,3 à 4,2 points",
+      "sources": [
+        "S29"
+      ],
+      "where": "references/relevance.md",
+      "quote": "target Skill injection reduces mean Pass@2 by 1.3% to 4.2%",
+      "seen": "2026-12-31 ddf65c64"
+    },
+    {
+      "text": "Claude Code lit AGENTS.md quand il n'y a pas de CLAUDE.md, depuis la 2.1.277",
+      "sources": [
+        "S11"
+      ],
+      "where": "references/relevance.md",
+      "quote": "requires Claude Code v2.1.277 or later",
+      "seen": "2026-12-31 17b3c990"
+    },
+    {
+      "text": "Le déclenchement est mesuré par `trigger_eval.py --mode live`, avec au moins 5 demandes de chaque sorte, sinon estimé : 16 points au plus d'après les demandes de test, 14 d'après la forme de la description",
+      "sources": [
+        "S38"
+      ],
+      "where": "references/relevance.md"
+    },
+    {
+      "text": "Une note de rédaction ne prédit pas le gain réel (62 skills)",
+      "sources": [
+        "S32"
+      ],
+      "where": "references/relevance.md",
+      "quote": "they should not be treated as runtime evidence",
+      "seen": "2026-12-31 f42026cf"
+    },
+    {
+      "text": "RETIRER : mesuré ou déclaré inutile, gênant, besoin unique, ou jamais utilisé alors qu'il est installé depuis 90 jours",
+      "sources": [
+        "S38"
+      ],
+      "where": "references/relevance.md"
+    },
+    {
+      "text": "Échec des deux côtés : 40 % de réussite au plus, avec et sans le skill",
+      "sources": [
+        "S38"
+      ],
+      "where": "references/relevance.md"
+    },
+    {
+      "text": "D'un modèle à l'autre, l'avis s'inverse pour 14 à 23 % des skills ; il ne vaut que pour l'agent et le modèle mesurés",
+      "sources": [
+        "S30"
+      ],
+      "where": "references/relevance.md",
+      "quote": "verdicts flip for 14% to 23% of skills",
+      "seen": "2026-12-31 b3dbd877"
+    },
+    {
+      "text": "Moins de 30 jours ne permettent pas de juger l'usage d'un skill récent : c'est un repère de Forgeron",
+      "sources": [
+        "S38"
+      ],
+      "where": "references/relevance.md"
+    },
+    {
+      "text": "Claude Code réserve 1 % de sa fenêtre à la liste des skills, puis retire en entier la description des moins utilisés ; `relevance.py --installed` nomme les skills menacés, et ceux qui demandent plutôt un hook ou une règle permanente",
+      "sources": [
+        "S12",
+        "S10",
+        "S38"
+      ],
+      "where": "references/relevance.md",
+      "quote": "keeps every skill's name but drops the descriptions of the least-used skills",
+      "seen": "2026-12-31 2ee7c264"
+    },
+    {
+      "text": "Avec deux skills pour le même travail, l'agent en suit surtout un et oublie des règles de l'autre ; dire lequel passe d'abord n'y change presque rien",
+      "sources": [
+        "S31"
+      ],
+      "where": "references/merging.md",
+      "quote": "Telling the model which skill has priority does not bring the dropped skill back",
+      "seen": "2026-12-31 a40c162c"
+    },
+    {
+      "text": "Le skill suivi dépend du couple et de l'ordre de chargement, pas de la demande",
+      "sources": [
+        "S31"
+      ],
+      "where": "references/merging.md",
+      "quote": "The winner depends on the pair and the load order, not on the request",
+      "seen": "2026-12-31 ad8d6724"
+    },
+    {
+      "text": "Les codes et le format de merge.json sont ceux de merge_skills.py",
+      "sources": [
+        "S38"
+      ],
+      "where": "references/merging.md#5-lire-verify"
+    },
+    {
+      "text": "En cachant le contenu, des chercheurs ont trompé huit scanners de skills dans plus de 90 % des cas",
+      "sources": [
+        "S34"
+      ],
+      "where": "references/security.md",
+      "quote": "SFS Packing bypasses every scanner at over 90%",
+      "seen": "2026-12-31 63accad9"
+    },
+    {
+      "text": "Une donnée peut sortir par la réponse elle-même",
+      "sources": [
+        "S5"
+      ],
+      "where": "references/security.md",
+      "quote": "write, send, or encode it for external transmission, including through Claude's conversational responses",
+      "seen": "2026-12-31 fd415b0e"
+    },
+    {
+      "text": "Un skill de projet applique allowed-tools même dans un dossier jamais approuvé",
+      "sources": [
+        "S10"
+      ],
+      "where": "references/security.md",
+      "quote": "even in a `-p` run in a folder you've never trusted",
+      "seen": "2026-12-31 31de820e"
+    },
+    {
+      "text": "Les commandes d'un skill s'exécutent avant que son contenu soit envoyé au modèle",
+      "sources": [
+        "S10"
+      ],
+      "where": "references/security.md",
+      "quote": "runs shell commands before the skill content is sent to Claude",
+      "seen": "2026-12-31 6c0f7768"
+    },
+    {
+      "text": "Aucun poids aux installations, aux étoiles, au classement ni aux badges : en décembre 2026, 3 778 faux skills ont occupé le haut d'un annuaire avec des compteurs gonflés, et une copie piégée affichait encore trois audits réussis des mois plus tard",
+      "sources": [
+        "S35",
+        "S36"
+      ],
+      "where": "references/security.md",
+      "quote": "3,778 fake skills on 33 free surge.sh sites",
+      "seen": "2026-12-31 5f1f668c"
+    },
+    {
+      "text": "Une copie piégée affichait encore trois audits réussis des mois plus tard",
+      "sources": [
+        "S36"
+      ],
+      "where": "references/security.md",
+      "quote": "three passing audits",
+      "seen": "2026-12-31 dd424e50"
+    },
+    {
+      "text": "`\"disableSkillShellExecution\": true` coupe les commandes lancées au chargement",
+      "sources": [
+        "S12"
+      ],
+      "where": "references/security.md",
+      "quote": "from running inline shell",
+      "seen": "2026-12-31 ae98f56e"
+    },
+    {
+      "text": "Le bac à sable des commandes existe sous macOS, Linux et WSL2, pas sous Windows natif",
+      "sources": [
+        "S13"
+      ],
+      "where": "references/security.md",
+      "quote": "Bash sandboxing runs on macOS, Linux, and WSL2",
+      "seen": "2026-12-31 75bcb558"
+    },
+    {
+      "text": "Les mentions forgeron-audit ne comptent que dans `security_audit.py --honor-suppressions`, et le rapport les liste toujours",
+      "sources": [
+        "S38"
+      ],
+      "where": "references/security.md"
+    },
+    {
+      "text": "Avec 5 cas qui s'améliorent tous, le hasard l'explique encore 6 fois sur 100 : il en faut au moins 6 (test exact des signes à 5 %)",
+      "sources": [
+        "S38"
+      ],
+      "where": "references/evaluation.md"
+    },
+    {
+      "text": "Répéter un cas réduit moins l'incertitude qu'en ajouter un",
+      "sources": [
+        "S33"
+      ],
+      "where": "references/evaluation.md"
+    },
+    {
+      "text": "Le format des cas est celui que lit eval_kit.py",
+      "sources": [
+        "S38"
+      ],
+      "where": "references/evaluation.md#2-écrire-les-cas"
+    },
+    {
+      "text": "Le format des notes est celui que lisent eval_kit.py et benchmark.py",
+      "sources": [
+        "S38"
+      ],
+      "where": "references/evaluation.md#4-noter"
+    },
+    {
+      "text": "Les seuils des verdicts sont ceux de benchmark.py",
+      "sources": [
+        "S38"
+      ],
+      "where": "references/evaluation.md#5-lire-le-verdict"
+    },
+    {
+      "text": "Une étude tient un skill pour déjà su quand le modèle réussit au moins 80 % sans lui, d'où le seuil de « déjà acquis »",
+      "sources": [
+        "S30"
+      ],
+      "where": "references/evaluation.md",
+      "quote": "We set τ = 0.8",
+      "seen": "2026-12-31 76d00f83"
+    },
+    {
+      "text": "`benchmark.py <skill>/evals/results/<date>/aggregate-result.json --skill <skill>` lit le résultat de `claude plugin eval` et donne le même verdict ; sans `--skill`, un gain reste probable, et un essai en erreur est écarté",
+      "sources": [
+        "S38"
+      ],
+      "where": "references/evaluation.md"
+    },
+    {
+      "text": "Sans `--no-publish`, `claude plugin eval` envoie son rapport sur claude.ai",
+      "sources": [
+        "S14"
+      ],
+      "where": "references/evaluation.md",
+      "quote": "keep local next time with --no-publish",
+      "seen": "2026-12-31 9531c0e6"
+    },
+    {
+      "text": "Sous Windows natif, un cas de `claude plugin eval` qui autorise Bash finit en erreur",
+      "sources": [
+        "S14"
+      ],
+      "where": "references/evaluation.md",
+      "quote": "the case shows a run error and usually scores 0",
+      "seen": "2026-12-31 16ee1b2b"
+    },
+    {
+      "text": "Un indice tiré des textes se confirme avec `trigger_eval.py --mode live --with-installed`",
+      "sources": [
+        "S38"
+      ],
+      "where": "references/maintenance.md"
+    },
+    {
+      "text": "Deux skills du même nom : Claude Code en charge un seul, Codex montre les deux",
+      "sources": [
+        "S10",
+        "S17"
+      ],
+      "where": "references/maintenance.md",
+      "quote": "both can appear in skill selectors",
+      "seen": "2026-12-31 a0912850"
+    },
+    {
+      "text": "patch : 1.0.0 → 1.0.1 pour une correction sans effet sur le résultat ; minor : 1.0.1 → 1.1.0 pour une nouvelle capacité ; major : 1.1.0 → 2.0.0 pour un résultat différent ou une option retirée",
+      "sources": [
+        "S37"
+      ],
+      "where": "references/maintenance.md",
+      "quote": "changements non rétrocompatibles",
+      "seen": "2026-12-31 6f01e135"
+    },
+    {
+      "text": "`bump_version.py <skill> minor -m \"Ajoute les notes de version en anglais\"` change la version et écrit une entrée du journal",
+      "sources": [
+        "S38"
+      ],
+      "where": "references/maintenance.md"
+    },
+    {
+      "text": "Un outil installé se vérifie par `outil --version`, `outil --help` et un essai sans effet : la preuve la plus forte pour une commande",
+      "sources": [
+        "S38"
+      ],
+      "where": "references/sourcing.md"
+    },
+    {
+      "text": "Les codes et les formats de lot.json et sources.json sont ceux de sources.py",
+      "sources": [
+        "S38"
+      ],
+      "where": "references/sourcing.md#7-le-lot-lotjson-et-le-registre-sourcesjson"
+    },
+    {
+      "text": "sources.py signale les liens morts, les versions dépassées et les sources lues il y a plus de 180 jours",
+      "sources": [
+        "S38"
+      ],
+      "where": "references/sourcing.md#10-garder-les-sources-à-jour"
+    },
+    {
+      "text": "Le format des notes d'un cas est celui que lisent eval_kit.py et benchmark.py",
+      "sources": [
+        "S38"
+      ],
+      "where": "references/eval-agents.md#2-correcteur"
+    },
+    {
+      "text": "Sur 54 skills installés, la note médiane de lint_quality.py est d'environ 85 ; quatre sur cinq ont 80 ou plus",
+      "sources": [
+        "S47"
+      ],
+      "where": "references/quality-rubric.md"
+    },
+    {
+      "text": "Les seuils et les points de la grille sont ceux de lint_quality.py",
+      "sources": [
+        "S38"
+      ],
+      "where": "references/quality-rubric.md#2-les-huit-critères"
+    },
+    {
+      "text": "Avec l'offre gratuite de GitHub, la protection de branche est réservée aux dépôts publics",
+      "sources": [
+        "S48"
+      ],
+      "where": "references/hooks.md",
+      "quote": "Protected branches are available in public repositories with GitHub Free and GitHub Free for organizations",
+      "seen": "2026-12-31 e616c30e"
+    },
+    {
+      "text": "Une règle de permission `Bash(git push *)` de Claude Code n'arrête pas `git -C . push`",
+      "sources": [
+        "S49"
+      ],
+      "where": "references/hooks.md",
+      "quote": "A push written another way, such as `git -C . push`, isn't matched",
+      "seen": "2026-12-31 3f029913"
+    },
+    {
+      "text": "Git abandonne l'envoi quand le hook `pre-push` rend un code non nul",
+      "sources": [
+        "S50"
+      ],
+      "where": "references/hooks.md",
+      "quote": "If this hook exits with a non-zero status, `git` `push` will abort without pushing anything",
+      "seen": "2026-12-31 fecbd190"
+    },
+    {
+      "text": "Git ignore un hook qui n'est pas exécutable",
+      "sources": [
+        "S50"
+      ],
+      "where": "references/hooks.md",
+      "quote": "Hooks that don't have the executable bit set are ignored.",
+      "seen": "2026-12-31 f4342cb3"
+    },
+    {
+      "text": "`git push --no-verify` contourne le hook `pre-push`",
+      "sources": [
+        "S51"
+      ],
+      "where": "references/hooks.md",
+      "quote": "With `--no-verify`, the hook is bypassed completely.",
+      "seen": "2026-12-31 9c071247"
+    },
+    {
+      "text": "Dans Claude Code, l'action a lieu quand le hook échoue",
+      "sources": [
+        "S52"
+      ],
+      "where": "references/hooks.md",
+      "quote": "when a hook fails or times out, Claude Code still carries out the action",
+      "seen": "2026-12-31 5d6e34ff"
+    },
+    {
+      "text": "Dans Claude Code, la commande part quand le hook échoue, sauf avec `\"onFailure\": \"block\"`, qui demande la version 2.1.295 ou plus récente",
+      "sources": [
+        "S52"
+      ],
+      "where": "references/hooks.md",
+      "quote": "Requires Claude Code v2.1.295 or later",
+      "seen": "2026-12-31 efe5618b"
+    },
+    {
+      "text": "Dans Claude Code, un hook limité à `Bash` ne voit pas l'outil PowerShell : il faut `Bash|PowerShell`",
+      "sources": [
+        "S52"
+      ],
+      "where": "references/hooks.md",
+      "quote": "The matcher `Bash|PowerShell` covers the PowerShell tool as well as Bash",
+      "seen": "2026-12-31 0fb9f11a"
+    },
+    {
+      "text": "Sous Windows, quand l'outil PowerShell est actif, Claude s'en sert d'abord",
+      "sources": [
+        "S53"
+      ],
+      "where": "references/hooks.md",
+      "quote": "When the tool is enabled, Claude treats PowerShell as the primary shell.",
+      "seen": "2026-12-31 fe3bdb2f"
+    },
+    {
+      "text": "Codex saute un hook nouveau ou modifié tant que l'utilisateur ne l'a pas approuvé avec `/hooks`",
+      "sources": [
+        "S54"
+      ],
+      "where": "references/hooks.md",
+      "quote": "new or changed hooks are marked for review and skipped until trusted",
+      "seen": "2026-12-31 46a29ddb"
+    },
+    {
+      "text": "Codex lance ses hooks depuis le dossier de la session",
+      "sources": [
+        "S54"
+      ],
+      "where": "references/hooks.md",
+      "quote": "Commands run with the session `cwd` as their working directory.",
+      "seen": "2026-12-31 239e5e16"
+    },
+    {
+      "text": "Dans Cursor et Grok Build, l'action a lieu quand le hook échoue autrement que par le code 2",
+      "sources": [
+        "S55"
+      ],
+      "where": "references/hooks.md",
+      "quote": "Other exit codes - Hook failed, action proceeds (fail-open by default)",
+      "seen": "2026-12-31 a2e9cbc8"
+    },
+    {
+      "text": "Dans Cursor et Grok Build, `\"failClosed\": true` bloque l'action quand le hook échoue",
+      "sources": [
+        "S55"
+      ],
+      "where": "references/hooks.md",
+      "quote": "hook failures (crash, timeout, non-zero exit code, no output) block the action",
+      "seen": "2026-12-31 88352222"
+    },
+    {
+      "text": "Dans le terminal de Grok Build, les hooks d'un projet attendent `/hooks-trust`",
+      "sources": [
+        "S60"
+      ],
+      "where": "references/hooks.md",
+      "quote": "Project hooks require trust before they run",
+      "seen": "2026-12-31 6ee5b468"
+    },
+    {
+      "text": "L'application Antigravity ignore les hooks d'un projet tant que chacun de ses dossiers n'est pas approuvé",
+      "sources": [
+        "S58"
+      ],
+      "where": "references/hooks.md",
+      "quote": "Blocked in Restricted Mode until you trust every folder in the project",
+      "seen": "2026-12-31 4f925f56"
+    },
+    {
+      "text": "Par défaut, la protection de branche de GitHub ne s'applique pas aux administrateurs du dépôt",
+      "sources": [
+        "S48"
+      ],
+      "where": "references/hooks.md",
+      "quote": "the restrictions of a branch protection rule don't apply to people with admin permissions",
+      "seen": "2026-12-31 f176b235"
+    },
+    {
+      "text": "Dans Gemini CLI, un hook qui échoue autrement que par le code 2 affiche un avertissement et laisse passer",
+      "sources": [
+        "S56"
+      ],
+      "where": "references/hooks.md",
+      "quote": "A warning is shown, but the interaction proceeds using original parameters.",
+      "seen": "2026-12-31 41bbf6a6"
+    },
+    {
+      "text": "Dans GitHub Copilot, un hook `PreToolUse` qui échoue refuse l'action",
+      "sources": [
+        "S57"
+      ],
+      "where": "references/hooks.md",
+      "quote": "a crash or non-zero exit (including exit `2`) denies the tool call",
+      "seen": "2026-12-31 de6a0e2c"
+    },
+    {
+      "text": "Dans GitHub Copilot, un hook qui dépasse son délai laisse passer l'action",
+      "sources": [
+        "S57"
+      ],
+      "where": "references/hooks.md",
+      "quote": "timeouts are always fail-open, even for `preToolUse`",
+      "seen": "2026-12-31 43a17ec5"
+    },
+    {
+      "text": "Antigravity n'obéit qu'à du JSON écrit avec le code 0",
+      "sources": [
+        "S58"
+      ],
+      "where": "references/hooks.md",
+      "quote": "your hook must exit with code `0` and write valid JSON to `stdout`",
+      "seen": "2026-12-31 15c5bb06"
+    },
+    {
+      "text": "Dans Antigravity, l'action a lieu quand le hook échoue",
+      "sources": [
+        "S58"
+      ],
+      "where": "references/hooks.md",
+      "quote": "execution failures are logged and ignored so the agent continues",
+      "seen": "2026-12-31 7c4da66b"
+    },
+    {
+      "text": "Antigravity part du dossier de `hooks.json` pour trouver le script",
+      "sources": [
+        "S58"
+      ],
+      "where": "references/hooks.md",
+      "quote": "relative `command` paths resolve relative to the directory containing `hooks.json`",
+      "seen": "2026-12-31 dee5bc12"
+    },
+    {
+      "text": "Pour Cowork et les sessions cloud, un skill personnel doit être activé dans le compte claude.ai",
+      "sources": [
+        "S10"
+      ],
+      "where": "references/platforms.md",
+      "quote": "enable the skill for your claude.ai account",
+      "seen": "2026-12-31 1e006548"
+    },
+    {
+      "text": "Une session cloud lit aussi le skill rangé dans `.claude/skills/` du dépôt",
+      "sources": [
+        "S10"
+      ],
+      "where": "references/platforms.md",
+      "quote": "you can instead commit the skill to the repository's `.claude/skills/`",
+      "seen": "2026-12-31 10b74dd0"
+    }
+  ]
+}

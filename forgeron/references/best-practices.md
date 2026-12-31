@@ -1,102 +1,111 @@
-# Bonnes pratiques consolidées
+# Écrire le corps d'un skill
 
-Sources : Anthropic (best practices, Claude Code, Enterprise), agentskills.io, superpowers `writing-skills`, Schmid, Arize/SkillsBench, Destefanis. Ce qui contredit la doc officielle a été arbitré en sa faveur.
+Règles tirées des guides d'Anthropic et d'agentskills.io, complétées par des études récentes. Ces études sont souvent petites : prends leurs chiffres comme des indices. En cas de désaccord, la documentation officielle l'emporte.
 
 ## Sommaire
 1. Matière première
 2. Ce qu'on écrit, ce qu'on coupe
 3. Degrés de liberté
-4. Choisir la forme d'une consigne selon l'échec
-5. Structure et divulgation progressive
-6. Workflows, checklists, boucles de rétroaction
+4. Donner la bonne forme à une consigne
+5. Répartir entre SKILL.md et les fichiers
+6. Étapes, contrôles, exemples
 7. Scripts
-8. Langue et multilinguisme
-9. Taille et nombre de skills
+8. Langue
+9. Taille
 
 ## 1. Matière première
-- Pars d'une **tâche réelle** menée avec l'agent, puis extrais : étapes gagnantes, corrections, formats, contexte fourni.
-- Ou synthétise des **artefacts du projet** : runbooks, guides de style, commentaires de revue, incidents, schémas d'API. Ce matériau spécifique bat n'importe quel article générique.
-- Le modèle rédige, l'expert et les evals décident. Les skills générés sans expertise font en moyenne **8 à 11 points de moins** que pas de skill (SkillsBench).
+
+- Pars d'une **tâche réelle** menée avec l'agent, puis extrais : étapes qui ont marché, corrections, formats, contexte fourni.
+- Ou des **documents du projet** : procédures, guides de style, commentaires de revue, incidents, schémas. Ils valent mieux que n'importe quel article général.
+- L'agent rédige, l'expert et les essais décident. Un skill que l'agent écrit seul juste avant la tâche fait 8 à 11,5 points de **moins** que pas de skill du tout ; un skill préparé avec soin en gagne 18 à 25 ([SkillsBench](https://arxiv.org/html/2602.12670v4), trois configurations). Les causes relevées : skill jamais ouvert, temps perdu à l'écrire, contenu faux dit avec assurance.
 
 ## 2. Ce qu'on écrit, ce qu'on coupe
+
 - **Test de chaque phrase** : « l'agent se tromperait-il sans elle ? » Sinon, coupe.
-- **Écris** : conventions du projet, pièges, valeurs par défaut, API ou outils précis, format de sortie, critères de réussite.
+- **Écris** : conventions du projet, pièges, valeurs par défaut, outils précis, format de sortie, critères de réussite.
 - **Coupe** : ce qu'est un PDF, comment marche HTTP, les généralités (« gère les erreurs correctement »).
-- **Pièges** : une section dédiée dans SKILL.md (pas en référence) ; chaque correction faite à l'agent y entre.
-- **Méthode, pas réponse** : enseigne à traiter une classe de problèmes, pas la solution d'un cas.
-- **Un défaut, pas un menu** : « Utilise pdfplumber. Pour un PDF scanné, pdf2image + pytesseract. »
-- **Explique le pourquoi** des règles qui comptent : « Utilise le modèle X ; Y est retiré et renvoie des erreurs. » Le modèle généralise mieux.
-- **Directives plutôt qu'informations** : « Utilise toujours `interactions.create()` » plutôt que « l'API Interactions est recommandée ».
-- **Terminologie constante** : un seul mot par notion.
-- **Rien de daté** dans le flux principal ; l'historique va dans une section « anciens usages ».
+- **Pièges** : une section à part dans SKILL.md. Chaque correction faite à l'agent y entre.
+- **Méthode, pas réponse** : enseigne à traiter une famille de demandes, pas la solution d'un cas.
+- **Un défaut, pas un menu** : « Utilise pdfplumber. Pour un PDF scanné, pdf2image et pytesseract. »
+- **Un seul mot par notion**, du début à la fin.
+- **Rien de daté** dans le flux principal : l'ancien usage va dans un encadré à part.
 
 ## 3. Degrés de liberté
 
-Règle chaque partie du skill séparément, selon sa fragilité.
+Règle chaque partie séparément, selon sa fragilité.
 
 | Liberté | Quand | Forme |
 |---|---|---|
-| Haute | plusieurs approches valides, dépend du contexte | objectifs + contraintes + critères de réussite |
-| Moyenne | un motif préféré, variations acceptables | pseudo-code, gabarit, script paramétré |
-| Basse | opération fragile, ordre imposé, cohérence critique | commande exacte : « Lance exactement `python3 scripts/migrate.py --verify --backup`, sans changer d'option » |
+| Haute | plusieurs approches valables | objectif, contraintes, critères de réussite |
+| Moyenne | une façon préférée, des variations acceptables | gabarit, pseudo-code, script à options |
+| Basse | opération fragile, ordre imposé | commande exacte : « Lance exactement `python3 <dossier du skill>/scripts/migrate.py --verify --backup` » |
 
-Une suite « Étape 1, Étape 2… » pour une tâche que l'agent sait mener ôte sa capacité d'adaptation : donne l'objectif et les contraintes. Si l'ordre exact compte vraiment, c'est un **script**.
+Un skill écrit pour un ancien modèle est souvent trop directif pour un récent, et fait baisser la qualité ([Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5)). Pour une tâche que l'agent sait mener, donne l'objectif et les contraintes, pas « Étape 1, Étape 2… ». Si l'ordre exact compte vraiment, écris un **script**.
 
-## 4. Choisir la forme d'une consigne selon l'échec
+## 4. Donner la bonne forme à une consigne
 
-Observe d'abord l'échec sans skill, puis choisis la forme (superpowers) :
+Observe l'échec sans le skill, puis choisis :
 
 | Échec observé | Forme qui marche | Forme qui échoue |
 |---|---|---|
-| L'agent connaît la règle mais la viole sous pression (délai, « c'est simple ») | Interdiction nette + tableau « excuse → réalité » + signaux d'alerte | Conseil mou (« privilégie… ») |
-| Bonne intention, mauvaise forme de sortie | Recette positive : ce que la sortie **est**, ses parties, dans l'ordre | Liste de « ne fais pas » |
-| Oublie un élément | Champ **obligatoire** dans le gabarit à remplir | Rappel en prose |
-| Le comportement dépend d'une situation | Condition sur un fait observable (« si `CHANGELOG.md` existe, … ») | Règle générale + exceptions |
+| La règle est connue, mais violée sous pression (« c'est urgent », « c'est simple ») | interdiction nette, puis tableau « excuse → réalité » | conseil mou (« privilégie… ») |
+| Le résultat n'a pas la bonne forme | recette : ce que la sortie **est**, ses parties, dans l'ordre | liste de « ne fais pas » |
+| Un élément est oublié | champ **obligatoire** dans le gabarit à remplir | rappel en prose |
+| Une action protégée part trop tôt | **barrière** sur sa propre ligne : ce qui doit être vrai, comment le vérifier, quoi faire sinon | « sauf si… » en fin de phrase |
+| Le parcours bifurque vraiment | condition sur un fait observable : « si `CHANGELOG.md` existe, … » | règle générale suivie d'exceptions |
 
-Pièges de formulation :
-- Une clause de nuance (« sauf si c'est important ») rouvre la négociation : exprime l'exception comme une condition à part.
-- Les interdits aggravent les problèmes de **forme** : décris plutôt la forme attendue.
-- MAJUSCULES et MUST en série : réserve-les aux vraies règles de discipline ; ailleurs, explique le pourquoi.
-- Teste la formulation : 5 essais ou plus, toujours avec un **témoin sans consigne**. Si le témoin ne commet pas l'erreur, n'écris pas la consigne.
+Exemple de barrière :
+```markdown
+**Avant d'envoyer** : le total du devis est égal à celui du tableau (`python3 <dossier du skill>/scripts/check_total.py`). Sinon, arrête-toi et montre l'écart.
+```
 
-## 5. Structure et divulgation progressive
-- SKILL.md = sommaire opérationnel : flux principal, défauts, pièges, exemples courts, liens.
-- Un fichier de référence **par domaine ou variante** (`references/aws.md`, `references/gcp.md`) : l'agent ne lit que le bon.
-- Dis **quand** lire chaque fichier : « Lis `references/api-errors.md` si l'API renvoie un code différent de 200. »
-- Liens **directs** depuis SKILL.md ; aucune chaîne A → B → C.
-- Table des matières en tête de toute référence de plus de 100 lignes ; pour un très gros fichier, donne des motifs `grep` dans SKILL.md.
-- Dis si un script doit être **exécuté** (cas courant) ou **lu** comme référence.
-- Une information vit à un seul endroit : SKILL.md **ou** une référence.
-- Les consignes critiques vont **en haut** de SKILL.md (troncature après compaction) et s'écrivent comme règles permanentes (« après chaque modification, lance les tests ») : Claude Code ne relit pas le fichier.
+Formulation :
+- **L'action d'abord.** « Ajoute un test à chaque fonction modifiée », pas « Si tu modifies une fonction, ajoute un test ». La même règle a été suivie à 78 % en ordre direct contre 64 % au conditionnel par Opus 5, 72 % contre 36 % par Sonnet 5 ([étude](https://arxiv.org/html/2611.04367v1) sur une seule règle).
+- **La raison ensuite**, en quelques mots, quand elle aide à décider dans un cas non prévu : « Utilise `httpx` : `requests` bloquerait la boucle d'événements. »
+- **« Fais Y à chaque X »**, plutôt que « ne fais jamais X sans Y ».
+- **« Jamais » et « toujours »** pour un vrai invariant seulement : les modèles récents les appliquent à la lettre. Ailleurs, donne l'action et sa portée : « demande l'accord avant de supprimer un fichier ; lire et créer n'en demandent pas ».
+- **Deux règles qui se croisent** : écris laquelle l'emporte.
+- **Aucune demande de raisonnement écrit** (balise `<thinking>`, champ `reasoning`) : c'est une cause connue de refus chez les modèles Claude récents. Demande une explication courte ou les preuves.
+- **Teste la phrase** : 5 essais, et un témoin sans la consigne. Si le témoin ne commet pas l'erreur, la consigne est inutile.
 
-## 6. Workflows, checklists, boucles de rétroaction
-- Workflow de plus de 4 étapes ou avec points de contrôle : **checklist copiable** que l'agent recopie et coche.
-- **Boucle** : faire → valider (script, checklist ou référence) → corriger → revalider ; « n'avance que si la validation passe ».
-- **Plan → validation → exécution** pour les opérations en lot ou destructives : l'agent écrit un plan structuré (`changes.json`), un script le vérifie contre la source de vérité, puis on exécute.
-- Messages de validation **précis** : « Champ `signature_date` introuvable. Champs disponibles : customer_name, order_total, signature_date_signed. »
-- Workflow conditionnel : « Création ? → section A. Modification ? → section B. »
-- Gabarit de sortie : strict (« utilise exactement cette structure ») ou souple (« structure par défaut, adapte ») selon le besoin.
-- Exemples entrée → sortie : 2 ou 3 suffisent pour fixer un style ; un excellent exemple vaut mieux que plusieurs moyens.
+## 5. Répartir entre SKILL.md et les fichiers
+
+- **Dans SKILL.md** : flux principal, choix par défaut, pièges, barrières, et toute valeur exigée (seuils, noms de champs, format de sortie). Les règles critiques vont en haut : après compaction, Claude Code ne garde que le début.
+- **Dans `references/`** : ce qui ne sert que dans un cas, un fichier par sujet ou variante (`aws.md`, `gcp.md`). Dis **quand** le lire : « Lis `references/api-errors.md` si l'API répond autre chose que 200. »
+- Liens **directs** depuis SKILL.md, jamais A → B → C. Sommaire en tête de tout fichier de plus de 100 lignes ; motif de recherche (`grep`) pour un très gros fichier.
+- Dis si un script doit être **lancé** (cas courant) ou **lu**.
+- Une information vit à un seul endroit.
+- Écris des règles permanentes (« après chaque modification, lance les tests ») : le fichier n'est pas relu à chaque étape.
+- Une liste courte par défaut ; un tableau pour croiser deux dimensions.
+
+## 6. Étapes, contrôles, exemples
+
+- **Plus de 4 étapes** : une checklist que l'agent recopie et coche. Ce qu'il doit inspecter, changer et confirmer, puis **quoi faire en cas d'échec ou de reprise** : sans ces deux parties, l'agent met le plus de temps à agir ([étude](https://arxiv.org/html/2612.12725v1), 24 tâches). Écris la seconde pour relancer l'action (« essaie la correction la plus probable »), pas pour faire analyser l'erreur.
+- **Boucle** : faire → vérifier → corriger → revérifier. Donne la commande qui exerce vraiment le résultat, ce qui ne compte pas comme vérification (un contrôle de syntaxe seul, une commande qui n'a pas démarré), et quoi dire si aucun contrôle n'est possible.
+- **Opération en lot ou destructrice** : l'agent écrit un plan (`changes.json`), un script le compare à la source de vérité, puis on exécute.
+- **Messages d'erreur précis** : « Champ `signature_date` introuvable. Champs disponibles : customer_name, order_total. »
+- **Exemples** : un pour fixer un format ou un ton, aucun pour ce que l'agent fait déjà bien. L'agent suit l'exemple plus que les règles : il doit toutes les respecter. Tiré d'un cas réel, change les noms, les clients et les montants.
 
 ## 7. Scripts
-- Écris un script quand : l'opération est déterministe, fragile, ou quand chaque essai réécrit le même code (signal repéré dans les traces d'evals).
-- **Résous, ne délègue pas** : gère les erreurs dans le script.
-- **Aucune invite interactive** : tout passe par arguments, variables d'environnement ou stdin.
-- `--help` court avec exemples ; erreurs qui disent quoi faire ; **JSON sur stdout**, diagnostics sur stderr ; **codes de sortie distincts** documentés ; `--dry-run` pour ce qui écrit ou supprime ; idempotence ; sortie de taille prévisible (`--limit`, `--output`).
-- Pas de constante magique : commente chaque valeur.
-- Dépendances déclarées (PEP 723 ou `compatibility`) et versions épinglées ; ne suppose jamais qu'un paquet est installé.
-- Appelle-les via l'interpréteur (`python3 scripts/x.py`).
-- MCP : nom complet `Serveur:outil`.
 
-## 8. Langue et multilinguisme
-- Corps : **une seule langue**, celle des utilisateurs. Ne mélange pas les langues dans les consignes.
-- Description : mots déclencheurs de **chaque** langue des utilisateurs (« Use when… Also for French requests: … »). Garde la phrase principale en anglais si le skill doit vivre parmi des skills anglophones ; sinon, rédige tout dans la langue d'usage.
-- Termes techniques : garde la forme que les utilisateurs tapent (« pull request », « commit »), même dans un texte français.
-- Evals de déclenchement : requêtes dans chaque langue, avec fautes et registres familiers.
+Écris-en un quand l'opération est fragile, toujours la même, ou réécrite à chaque essai.
+- Gère les erreurs dans le script, avec un message qui dit quoi faire.
+- Aucune question au clavier : arguments, variables d'environnement ou entrée standard.
+- `--help` avec exemples ; JSON sur la sortie standard, diagnostics sur la sortie d'erreur ; codes de sortie documentés ; `--dry-run` pour ce qui écrit ou supprime ; sortie de taille prévisible.
+- Dépendances déclarées (`compatibility` ou bloc PEP 723), versions épinglées.
+- Appel depuis le dossier du projet, par l'interpréteur et avec le chemin complet : le script est dans le dossier du skill, pas dans le projet où l'agent travaille. Écris-le dans le skill, et ajoute : « essaie `python`, puis `py -3`, si `python3 --version` échoue » (fréquent sous Windows).
+- Avant de livrer, lance chaque script deux fois : sur un exemple réel, puis sur une erreur (fichier absent, valeur fausse). Regarde le résultat, le message et le code de sortie. Aucun contrôle de Forgeron ne le fait à ta place.
+- Outil MCP : nom complet, `Serveur:outil`.
 
-## 9. Taille et nombre de skills
-- Compact ou standard bat exhaustif : **+19 à +21,5 points** contre **+0,7** pour une documentation exhaustive (SkillsBench).
-- 1 à 3 skills pertinents chargés à la fois donnent les meilleurs résultats ; au-delà, le gain baisse.
-- Une unité de travail cohérente par skill : trop étroit, plusieurs skills se chargent et se contredisent ; trop large, la description devient floue.
-- Commence étroit, fusionne plus tard **si** les evals du skill fusionné égalent les originaux.
-- Retire un skill dont les evals passent aussi bien sans lui.
+## 8. Langue
+
+- Corps dans **une seule langue**, celle des utilisateurs. Description avec les mots de chaque langue qu'ils emploient.
+- Dis la langue du résultat si elle peut différer : « réponds dans la langue de la demande ».
+- Garde les termes que les gens tapent (« pull request », « commit »).
+
+## 9. Taille
+
+- Court bat complet : +19 à +21,5 points pour les skills compacts ou standards, +14,5 pour les détaillés, +0,7 pour les exhaustifs (SkillsBench ; 5 tâches seulement pour ces derniers).
+- De 1 à 3 skills utiles à la fois : +18 à +19 points. À partir de 4 : +10.
+- Une unité de travail cohérente par skill. Trop étroit, plusieurs se chargent et se contredisent ; trop large, la description devient floue.
+- **Pour raccourcir, supprime des phrases entières** et ne reformule pas celles qui restent, puis contrôle avec `merge_skills.py verify <nouveau> --from <ancien>`. Dans une [étude](https://arxiv.org/abs/2607.03048) sur 40 tâches, avec un petit modèle, supprimer a gardé le taux de réussite (44,2 % contre 42,5 %), réécrire l'a fait baisser (37,5 ou 29,2 % selon la méthode). Le coût, lui, n'a pas bougé : raccourcis pour la clarté, pas pour la facture.

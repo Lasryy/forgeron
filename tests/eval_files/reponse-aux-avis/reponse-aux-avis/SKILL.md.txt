@@ -1,0 +1,491 @@
+---
+name: reponse-aux-avis
+description: Rédige les réponses publiques de Cycles Vantelle aux avis clients (fiches magasin Repéris, Verdikto, site marchand, Bazarion). À utiliser dès qu'on demande de répondre à un avis, à une note ou à un commentaire public sur un magasin, un vélo ou l'atelier. Ne pas utiliser pour les réclamations reçues par e-mail ou par téléphone, qui suivent la procédure SAV.
+---
+
+# Répondre aux avis clients
+
+Ce document explique comment répondre aux avis que les clients laissent en ligne sur nos quatorze
+magasins et sur le site marchand. Maëlle (relation client) l'a commencé au moment de l'ouverture de
+Pontbrève. Théo y a ajouté ce qui concerne l'atelier, Inès la partie juridique et Bastien ce qui
+touche au site et aux plateformes. On le complète quand un cas nouveau se présente.
+
+Lisez-le en entier avant de répondre à votre premier avis. Ensuite, gardez la liste de la fin sous la
+main : elle reprend ce qu'on oublie le plus souvent.
+
+## C'est quoi, un avis en ligne ?
+
+Un avis en ligne est un commentaire qu'un client publie sur Internet pour raconter ce qu'il a vécu
+chez nous. Il est presque toujours accompagné d'une note, de une à cinq étoiles. Une étoile veut dire
+que le client est très mécontent, cinq étoiles qu'il est ravi, et entre les deux il y a toutes les
+nuances. L'avis à trois étoiles est souvent celui d'un client partagé : content du vélo mais déçu de
+l'accueil, ou l'inverse.
+
+Un avis est public. Il est lu par son auteur, bien sûr, mais surtout par des gens qui ne nous
+connaissent pas encore. Quand quelqu'un cherche un magasin de vélos près de chez lui, il regarde la
+note, lit deux ou trois commentaires récents et se fait une idée en moins d'une minute. Notre réponse
+s'adresse donc à deux publics à la fois : la personne qui a écrit, et toutes celles qui passeront
+après elle.
+
+On distingue en général les avis positifs, où le client remercie, les avis négatifs, où il se plaint,
+et les avis mitigés, où il fait un peu des deux. Chacun appelle une réponse différente, et c'est tout
+l'objet de ce document.
+
+## Pourquoi on répond
+
+Répondre, c'est montrer qu'on écoute. Un client mécontent à qui l'on répond correctement revient plus
+souvent qu'un client mécontent qu'on ignore : tous les commerçants le savent, et on le vérifie en
+magasin chaque mois. C'est aussi une question de respect. Quelqu'un a pris dix minutes pour nous
+écrire, on peut bien lui en rendre cinq. Et puis une fiche où personne ne répond, c'est comme un
+magasin où personne ne dit bonjour.
+
+Cela ne veut pas dire qu'on répond à tout. Un avis sans texte ne reçoit pas de réponse, que ce soit
+une étoile ou cinq. Il n'y a qu'une note, donc rien à quoi répondre, et une file de « merci pour vos
+étoiles » donne l'impression d'avoir affaire à un robot.
+
+Quand on a repris les fiches de Morvanges et de Saint-Orvin, on a trouvé des dizaines d'avis restés
+sans réponse, certains vieux de deux ans. Solène s'était mise à tout rattraper, jusqu'à ce qu'une
+cliente lui réponde qu'elle avait déménagé et que le vélo était vendu depuis longtemps. Depuis, on
+ne répond pas aux avis publiés il y a plus de trois mois : cela remonte de vieilles histoires en haut
+de la fiche sans aider personne. Mieux vaut garder ce temps pour les clients de la semaine, qui
+attendent encore quelque chose de nous.
+
+## D'où viennent ces règles
+
+Au début, personne n'était chargé des avis. Les responsables de magasin répondaient quand ils y
+pensaient, chacun à sa façon. À Arzelles on tutoyait tout le monde, à Luzières on collait la même
+phrase sous chaque avis, à Saint-Orvin on ne répondait pas du tout. Un client qui fréquentait deux de
+nos magasins l'a très bien résumé dans un avis à deux étoiles : « on dirait deux enseignes qui ne se
+parlent pas ».
+
+La première charte, en 2022, tenait sur une page. Elle demandait d'être poli, de répondre sous
+72 heures et d'offrir un bon de 20 € en cas de retard à l'atelier. Les deux chiffres ont été revus
+depuis : le délai était trop long, et les bons partaient pour un oui ou pour un non. On trouve encore
+cette charte punaisée dans certains bureaux. Si vous tombez dessus, jetez-la.
+
+L'année suivante, un client d'Arzelles est arrivé avec trois bons d'achat à déduire d'un vélo
+électrique déjà remisé, qu'on a fini par vendre à perte. On en a parlé pendant un mois. C'est depuis
+cette affaire que les bons d'achat ne sont pas utilisables sur les vélos électriques, et qu'on ne
+fait qu'un geste par client sur douze mois. Beaucoup de règles de ce document ont une histoire de ce
+genre derrière elles : elles paraissent tatillonnes, mais chacune a coûté quelque chose à quelqu'un.
+
+## Les délais
+
+Un avis négatif laissé une semaine sans réponse fait plus de dégâts qu'une réponse moyenne publiée le
+lendemain. On va donc plus vite sur les mauvaises notes que sur les bonnes.
+
+| Note du client | Réponse publiée sous |
+| --- | --- |
+| 1 ou 2 étoiles | 24 heures |
+| 3 étoiles | 48 heures |
+| 4 ou 5 étoiles | 5 jours |
+
+Autrement dit : 24 heures quand ça va mal, 48 heures quand c'est mitigé, 5 jours quand tout va bien.
+
+On nous demande souvent ce qui se passe le week-end. Les magasins sont fermés le dimanche et le
+lundi, et personne n'a envie de parler dérailleur un dimanche matin depuis son canapé. Les délais de
+réponse ne courent donc que du mardi au samedi : pour un avis à une étoile posté le samedi à
+18 heures, la réponse est attendue le mardi à 18 heures. Depuis que c'est écrit noir sur blanc, les
+messages du dimanche soir dans le groupe des responsables ont disparu.
+
+En pratique, le plus long n'est pas d'écrire, c'est d'obtenir l'explication du magasin. On pose la
+question, le responsable est en livraison, puis en rendez-vous, puis en congé. Si le magasin n'a
+toujours rien dit à l'échéance, on publie quand même une réponse d'attente, qui dit simplement qu'on
+vérifie ce qui s'est passé, et on complète dès qu'on sait. Un client à qui l'on dit « on regarde »
+patiente très bien ; un client à qui l'on ne dit rien écrit un deuxième avis.
+
+Un mot sur la relecture. Du temps de la charte, tout passait par Maëlle, qui se retrouvait le mardi
+matin avec quarante réponses en attente et un café froid. On a gardé la relecture là où elle sert :
+la réponse à un avis à une étoile est relue par la relation client avant d'être publiée, les autres
+partent directement. Ce n'est pas un contrôle, c'est un deuxième regard, et il a déjà évité quelques
+phrases qu'on aurait regrettées.
+
+## Le ton
+
+Tout le monde sait être poli, et pourtant c'est la première chose qui se perd quand un avis nous
+paraît injuste. La politesse n'est pas de la faiblesse : elle désamorce, elle laisse au client la
+possibilité de changer d'avis sans perdre la face, et elle rassure ceux qui lisent. Un client en
+colère a presque toujours une raison de l'être, même s'il l'exprime mal. Mettez-vous à sa place : il
+avait prévu une sortie en famille, et son vélo était encore accroché au pied d'atelier.
+
+Quelques repères, que vous connaissez sûrement déjà :
+
+- rester courtois, y compris avec les gens qui ne le sont pas ;
+- remercier le client d'avoir pris le temps d'écrire ;
+- reconnaître le problème avant de l'expliquer ;
+- éviter le jargon, tout le monde ne sait pas ce qu'est un jeu de direction ;
+- se relire, parce qu'une faute d'orthographe fait tout de suite négligé.
+
+On vouvoie toujours, même quand le client nous tutoie. Un client écrit « salut les gars », on répond
+« salut », et la personne qui lit derrière trouve qu'on manque de sérieux. Dire « vous » n'empêche
+pas d'être chaleureux : au comptoir, on le fait toute la journée.
+
+Pas d'émojis dans les réponses, sur aucun canal, smileys au clavier compris. Ils s'affichent mal sur
+certaines plateformes, et un pouce levé sous le récit d'une chute nous a valu une capture d'écran qui
+circule encore.
+
+La ponctuation compte autant que les mots. Théo est tombé un jour sur une réponse de cinq lignes qui
+comptait sept points d'exclamation ; lue à voix haute, elle faisait penser à un animateur de
+supermarché. On n'en met aucun dans les réponses aux avis de 1 à 3 étoiles, parce qu'ils sonnent faux
+auprès de quelqu'un qui se plaint. Sous un avis content, ils passent mieux. On a tous relu un jour un
+message écrit trop vite en se demandant pourquoi il avait l'air de crier.
+
+Il y a aussi le moment où l'on publie. Une réponse envoyée à 23 heures fait penser à quelqu'un qui
+rumine, une réponse à 5 heures du matin à une machine. Entre 20 heures et 8 heures, on ne publie
+rien : ce qui est écrit le soir attend le lendemain matin. C'est souvent une bonne chose, d'ailleurs,
+parce qu'on enlève au réveil la phrase de trop.
+
+La véloroute passe devant le magasin de Saint-Orvin, et chaque été on y répare les vélos de gens
+venus de partout. Leurs avis arrivent dans toutes les langues. On répond dans la langue du client
+quand il écrit en anglais, en allemand ou en néerlandais ; pour les autres langues étrangères, on
+répond en anglais. L'an dernier, quelqu'un avait passé un avis tchèque dans un traducteur et répondu
+en tchèque, et personne ici n'a su dire si le résultat voulait dire quelque chose.
+
+En résumé : on dit « vous », on laisse les émojis de côté, et on reste poli même quand on a très envie
+de ne pas l'être.
+
+## Le bonjour et la signature
+
+La première ligne donne le ton de tout le reste. On commence par « Bonjour » suivi du prénom affiché
+à côté de l'avis, par exemple « Bonjour Nadège, ». Beaucoup de gens utilisent un pseudo, et on a eu
+pendant quelques semaines des « Bonjour VTTiste_du_dimanche » et des « Bonjour xx_83 » qui amusaient
+tout le monde sauf eux. Quand le nom affiché n'est pas un prénom, on écrit « Bonjour » tout court.
+Personne ne s'en est jamais plaint.
+
+À la fin, on signe du prénom de la personne qui répond, suivi de « Cycles Vantelle » et de la ville
+du magasin, par exemple « Maëlle, Cycles Vantelle Morvanges ». Avant, on signait « L'équipe », et
+plusieurs clients nous ont dit qu'ils avaient l'impression de parler à un mur.
+
+Sur le site marchand, c'est un peu différent. Les réponses y sont préparées à trois, et du temps où
+Bastien signait de son prénom, des clients appelaient le standard en demandant à lui parler, à lui et
+à personne d'autre. Là-bas, on signe donc « Le service client Cycles Vantelle », sans prénom. Cela
+paraît plus froid, mais sur un avis produit les gens cherchent surtout une information.
+
+Dans le corps de la réponse, on ne nomme jamais un collègue, même si le client l'a fait. Un avis
+reste en ligne des années, et celui qui a eu une mauvaise journée n'a pas à voir son prénom traîner
+sur une page publique. Seule exception : quand un avis à 4 ou 5 étoiles remercie quelqu'un par son
+prénom, on le reprend dans la réponse. Karim a encadré la sienne.
+
+## La longueur
+
+Une réponse trop courte a l'air expédiée, une réponse trop longue a l'air coupable. Entre les deux,
+il y a la bonne taille, celle qui se lit sur un téléphone sans faire défiler l'écran.
+
+- Avis de 1 à 3 étoiles : entre 60 et 120 mots.
+- Avis de 4 ou 5 étoiles : 40 mots au maximum. Le client est content, il n'attend pas une lettre.
+
+Ces limites viennent de l'observation, pas d'une théorie. On a repris une cinquantaine de réponses,
+on les a fait lire à des amis qui n'y connaissent rien en vélo, et on a noté à quel moment ils
+décrochaient.
+
+## Ce que la réponse doit contenir
+
+Une bonne réponse ne se contente pas d'être aimable : elle donne au client un moyen de nous joindre,
+et à nous un moyen de le retrouver. Sans cela, on échange des politesses et rien n'avance.
+
+Toute réponse à un avis de 1 à 3 étoiles contient donc l'adresse avis@cycles-vantelle.invalid. C'est
+la seule boîte relevée tous les jours. On a longtemps donné le numéro du standard, mais les clients
+attendaient dix minutes, tombaient sur quelqu'un qui n'était pas au courant, et revenaient ajouter
+une ligne à leur avis.
+
+Elle contient aussi le numéro de dossier, qui permet à n'importe quel collègue de reprendre l'échange
+sans tout faire répéter au client. Voici l'ordre que tout le monde suit de 1 à 3 étoiles :
+
+```text
+Bonjour [prénom],
+
+[excuses]
+[ce qui s'est passé]
+[ce qu'on fait maintenant]
+Vous pouvez nous écrire à avis@cycles-vantelle.invalid en rappelant le dossier AV-[six chiffres].
+
+[prénom], Cycles Vantelle [ville]
+```
+
+L'ordre est le même pour tous, les mots sont ceux de chacun. Si deux réponses de la même semaine se
+ressemblent au point qu'on pourrait les échanger, c'est qu'il manque quelque chose de personnel dans
+les deux.
+
+### Garanties et recours (Inès)
+
+Il arrive fréquemment qu'un client écrive que son vélo « n'est plus garanti ». C'est rarement exact,
+et c'est l'occasion d'être précis plutôt que rassurant. Dès lors que la réponse évoque une garantie,
+elle mentionne en premier la garantie légale de conformité, qui est de deux ans, et seulement ensuite
+la garantie Vantelle. L'ordre n'est pas un détail : on nous a déjà reproché de présenter comme un
+cadeau ce que la loi impose à tout vendeur.
+
+Les vélos reconditionnés sont un cas à part. Leur facture est établie par l'atelier et ne précise pas
+toujours ce qui est couvert, de sorte que chacun annonçait une durée de son cru. Or la garantie
+Vantelle d'un vélo reconditionné est de 18 mois. Les promesses plus généreuses faites par le passé
+ont dû être honorées, et la direction du réseau s'en souvient.
+
+Il convient enfin de penser à la suite. La plupart des clients s'arrêtent après notre première
+réponse, mais certains la contestent, parfois à juste titre. Notre deuxième réponse indique alors que
+le client peut saisir le médiateur de la consommation, sur mediateur-cycles.invalid. Cela ne nous
+affaiblit pas : un client qui connaît ses recours écrit en général moins fort.
+
+## Les gestes commerciaux
+
+Un geste commercial, c'est ce qu'on offre à un client pour accompagner des excuses : un bon d'achat,
+une révision, une remise. Ce n'est pas un dû, et ce n'est pas non plus une façon d'acheter le silence
+de quelqu'un. Il vient après l'explication, il ne la remplace pas.
+
+### Le barème
+
+| Situation | Geste |
+| --- | --- |
+| Vélo rendu par l'atelier plus de 3 jours après la date promise | Bon d'achat de 15 € (1) |
+| Vélo rendu par l'atelier plus de 10 jours après la date promise | Révision Essentielle offerte (valeur 59 €) |
+| Vélo neuf livré avec un défaut esthétique | Remise de 8 % sur le prix du vélo, plafonnée à 120 € |
+
+(1) Valable 90 jours à partir de l'envoi de l'e-mail.
+
+### Qui donne son accord
+
+La personne qui répond accorde seule un geste jusqu'à 30 €. Au-dessus de 30 €, il faut l'accord du
+responsable du magasin, et au-dessus de 100 €, celui de la direction du réseau, c'est-à-dire Solène.
+Une remise promise puis refusée, c'est arrivé une fois, et on a eu l'air de manquer à notre parole.
+
+### Quand on n'en fait pas
+
+On ne fait qu'un geste par client sur douze mois. C'est la règle qu'on nous demande le plus souvent
+d'oublier, en général pour quelqu'un de très sympathique.
+
+L'an dernier, une personne a obtenu une révision gratuite pour un vélo acheté chez un concurrent.
+Elle avait trouvé les mots, on était débordés, et l'atelier n'a découvert l'histoire qu'en cherchant
+la fiche du vélo. Donc aucun geste tant qu'on n'a pas retrouvé l'achat ou la réparation dans Guidon,
+le logiciel des magasins. Cela prend deux minutes avec un nom et une date approximative, et c'est
+toujours moins long que d'expliquer à l'atelier d'où sort ce vélo.
+
+Restent les gens qui trouvent nos vélos trop chers. On peut les comprendre, un vélo de ville coûte
+aujourd'hui le prix d'un scooter. Un avis qui ne se plaint que du prix n'ouvre droit à aucun geste,
+même bien tourné, même drôle. Les clients qui ont comparé savent ce qu'il y a derrière le tarif, et
+les autres le découvriront à la première réparation.
+
+### Comment on en parle
+
+Jamais en public. La réponse publiée ne dit ni qu'un geste est prévu, ni lequel, ni combien : elle
+annonce qu'on écrit au client, et c'est l'e-mail qui fait la proposition. Le jour où un bon apparaît
+sous un avis, dix personnes se souviennent que leur vélo aussi a eu du retard.
+
+## Quand il faut passer la main
+
+(Théo) Certains avis ne sont pas pour nous. Répondre trop vite y fait plus de mal que de bien, et ce
+n'est pas se défausser que de laisser parler ceux qui savent ce qu'on peut dire. J'ai écrit cette
+partie après l'histoire de la fourche de Luzières. Ceux qui étaient là savent pourquoi.
+
+| Ce que raconte l'avis | On transmet à | Délai |
+| --- | --- | --- |
+| Une chute ou une blessure | securite@cycles-vantelle.invalid | 2 heures |
+| Un avocat, une plainte, une association de consommateurs | juridique@cycles-vantelle.invalid | le jour même |
+| Une faute grave reprochée à un salarié (vol, propos discriminatoires) | rh@cycles-vantelle.invalid | le jour même |
+
+Dans ces trois cas, on ne publie rien avant leur feu vert, même si le délai de réponse est dépassé.
+C'est frustrant quand on a le texte sous les yeux, je sais. Mais une phrase maladroite à ce moment-là
+peut nous suivre pendant des années.
+
+Il y a aussi les avis où personne n'est blessé, mais où quelqu'un aurait pu l'être : un frein qui ne
+répond plus, un cadre fissuré, une fourche qui a du jeu, une batterie qui chauffe. Là, la première
+phrase de la réponse, avant même les excuses, demande au client de ne plus utiliser le vélo tant que
+l'atelier ne l'a pas vu. Et on le dit franchement. « Nous vous suggérons, par précaution », personne
+ne le lit jusqu'au bout.
+
+Les batteries méritent un mot à part. Pour presque tous les retours, notre procédure prévoit un colis
+prépayé, et le réflexe est de le proposer dès la réponse. Une batterie ne voyage jamais par colis, on
+ne demande donc pas au client de l'envoyer, qu'elle chauffe, qu'elle gonfle ou qu'elle ne charge
+plus. Abîmée, elle peut prendre feu dans le camion. Un confrère de la région l'a appris à ses dépens :
+l'entrepôt du transporteur y est passé, et la facture a suivi.
+
+## Ce qu'on n'écrit pas
+
+Certaines phrases viennent toutes seules sous les doigts. On les a lues cent fois ailleurs, elles ont
+l'air professionnelles, et c'est bien le problème : elles pourraient figurer sous n'importe quel avis
+de n'importe quelle enseigne.
+
+- « Cher client », « Chère cliente » : personne ne parle comme ça au comptoir.
+- « N'hésitez pas à… » : il n'a pas hésité, la preuve, il a écrit.
+- « C'est un cas isolé » : peut-être, mais pour lui c'est le seul vélo qu'il a.
+
+Et puis il y a la tentation de désigner un coupable. Quand une chaîne casse au bout de deux semaines,
+l'atelier sait très bien d'où elle vient, et ça démange de l'écrire. On ne met pas en cause un
+fournisseur et on ne le nomme pas, même quand la panne vient de chez lui : le client a acheté son
+vélo chez nous, pas chez eux. Solène ajoute qu'elle doit encore négocier avec ces gens-là au
+printemps.
+
+Dernier point, qui ne se discute pas : on ne demande jamais à un client de modifier ou de retirer
+son avis, ni gentiment, ni en échange de quoi que ce soit. S'il le fait de lui-même, tant mieux.
+
+## Les avis bizarres et les échanges sans fin
+
+De temps en temps, un avis ne ressemble à rien de connu. Le client parle d'un rayon ski, d'un parking
+qu'on n'a pas, d'un vendeur en costume. On en a reçu six en une nuit sur Verdikto, tous écrits de la
+même main. La tentation est grande de dénoncer la supercherie devant tout le monde. On n'écrit jamais
+en public qu'un avis est faux, même quand on en est sûr : on dit qu'on ne retrouve pas ce passage
+dans nos magasins, et on propose à la personne de nous écrire. Une fois, c'était un vrai client qui
+s'était simplement trompé d'enseigne, et on a été bien contents de ne pas l'avoir traité de menteur.
+
+A l'inverse, certains clients bien réels ont du temps devant eux. Ils répondent à notre réponse, puis
+à la suivante, et la conversation descend sur trois écrans pendant que les passants comptent les
+points. On s'en tient à deux réponses publiques par avis ; ensuite, tout se passe par e-mail. Avoir
+le dernier mot n'a jamais fait vendre un vélo.
+
+## Quand un magasin vient d'ouvrir
+
+A Courtenelle, l'an dernier, la fiche est restée un mois entier avec sept notes sans un mot, et sans
+un mot de nous non plus. Vu de l'extérieur, on aurait dit un magasin déjà fermé. Une adresse neuve
+n'a pas encore d'histoire en ligne, ni d'habitués pour prendre sa défense, et le moindre signe de
+vie compte. Dans les six mois qui suivent l'ouverture, on répond donc aussi aux avis sans texte ; un
+simple merci fait l'affaire. Après, on revient au fonctionnement habituel.
+
+## Exemples commentés
+
+Ces exemples sont tirés de vrais échanges, avec les prénoms changés. Ils montrent l'esprit, pas la
+lettre.
+
+### Exemple 1 : cinq étoiles
+
+> Nadège, 5 étoiles : « Super accueil, Karim a passé une demi-heure à régler ma selle. Je vais enfin
+> au travail à vélo tous les matins. »
+
+Réponse publiée :
+
+> Bonjour Nadège, merci pour ce message ! Karim est ravi de savoir que vous roulez tous les matins.
+> Passez nous voir au printemps pour un petit réglage de selle.
+> Maëlle, Cycles Vantelle Morvanges
+
+C'est court, c'est personnel, et Karim peut être cité puisque l'avis est positif et que la cliente
+l'a nommé.
+
+### Exemple 2 : deux étoiles, retard à l'atelier
+
+> Thierry, 2 étoiles : « Vélo promis le mardi, récupéré le samedi. Personne ne m'a prévenu. Le
+> travail est bien fait, mais quel manque de sérieux. »
+
+Ce qu'on a failli publier :
+
+> Cher client, nous sommes navrés de ce petit contretemps, qui reste un cas isolé. Pour nous faire
+> pardonner, un bon d'achat de 15 € vous attend en magasin. N'hésitez pas à revenir vers nous.
+> L'équipe
+
+« Cher client », « cas isolé », « N'hésitez pas », un bon annoncé devant tout le monde et une
+signature anonyme : il ne manquait presque rien. Ce qui est parti :
+
+> Bonjour Thierry,
+>
+> Toutes nos excuses pour ces quatre jours d'attente, et surtout pour le silence qui les a
+> accompagnés. La réparation a pris plus de temps que prévu, et nous aurions dû vous appeler le jour
+> même au lieu de vous laisser le découvrir au comptoir. L'atelier de Luzières prévient désormais par
+> message dès qu'une date change. Nous vous écrivons aujourd'hui pour en reparler avec vous. Vous
+> pouvez aussi nous écrire à avis@cycles-vantelle.invalid en rappelant le dossier AV-204518.
+>
+> Jeanne, Cycles Vantelle Luzières
+
+Le bon de 15 € était dans l'e-mail, pas dans la réponse.
+
+### Exemple 3 : une étoile, un frein qui lâche
+
+> Roxane, 1 étoile : « Le frein avant du Passereau de mon fils ne freine plus après trois semaines.
+> Vendre ça pour un enfant, c'est honteux. »
+
+Réponse publiée :
+
+> Bonjour Roxane,
+>
+> N'utilisez plus ce vélo tant que notre atelier ne l'a pas contrôlé. Nous vous présentons toutes nos
+> excuses : un frein qui lâche au bout de trois semaines n'est pas acceptable, encore moins sur un
+> vélo d'enfant. L'atelier de Pontbrève vous attend sans rendez-vous et regardera le frein devant
+> vous. Le vélo est couvert par la garantie légale de conformité de deux ans, à laquelle s'ajoute la
+> garantie Vantelle. Vous pouvez nous écrire à avis@cycles-vantelle.invalid en rappelant le dossier
+> AV-204733.
+>
+> Samir, Cycles Vantelle Pontbrève
+
+La consigne passe avant les excuses, et la garantie légale avant la nôtre.
+
+### Exemple 4 : trois étoiles, une longue attente
+
+> Farid, 3 étoiles : « Très content de l'Ardelle. Moins content des vingt minutes passées à attendre,
+> un samedi, que quelqu'un lève les yeux. »
+
+Réponse publiée :
+
+> Bonjour Farid,
+>
+> Toutes nos excuses pour ces vingt minutes. Le samedi après-midi, nous sommes souvent tous occupés en
+> même temps, et quelqu'un aurait dû au moins venir vous saluer et vous dire combien de temps cela
+> prendrait. Nous en avons reparlé en équipe dès le mardi. L'Ardelle demande un premier réglage après
+> quelques semaines : prenez rendez-vous, cela vous évitera d'attendre à nouveau. Vous pouvez nous
+> écrire à avis@cycles-vantelle.invalid en rappelant le dossier AV-204806.
+>
+> Maëlle, Cycles Vantelle Morvanges
+
+Pas de formule toute faite, pas de promesse en l'air. On dit ce qui s'est passé et ce qui a changé.
+
+## Canal par canal
+
+Section tenue par Bastien (dites-moi si quelque chose a bougé). Le fond ne change pas d'une plateforme à l'autre, mais chacune a ses manies.
+
+### Repéris (fiches magasin)
+
+Les deux tiers des avis arrivent là, parce que la fiche s'affiche dès qu'on tape "vélo" et le nom de la ville. Sur téléphone, Repéris ne montre que le début de la réponse et range le reste derrière un "lire la suite" que personne n'ouvre. Du coup, les excuses doivent tenir dans les 200 premiers caractères. On a passé des mois à soigner nos conclusions avant de s'apercevoir que trois personnes les avaient lues.
+
+### Verdikto
+
+Verdikto écrit aux clients quelques jours après l'achat, donc les avis y sont plus longs et plus posés. Il y a un formulaire pour signaler un avis frauduleux, et l'équipe derrière est plutôt réactive. Encore faut-il s'y prendre à temps : le signalement doit être déposé dans les 14 jours qui suivent la publication de l'avis. On l'a découvert avec l'affaire du rayon ski, le formulaire s'affichait toujours mais la demande a été classée sans suite.
+
+### Site marchand
+
+Ici les avis portent sur un produit, rarement sur un magasin. Le client veut savoir si la taille M convient à quelqu'un d'un mètre soixante-dix, ou si le panier se monte sans outil. Répondre à la question posée, c'est encore ce qui aide le plus l'acheteur suivant.
+
+### Bazarion
+
+La place de marché où l'on vend les accessoires et quelques vélos d'enfant. On y est depuis la rentrée 2024 et on s'y est fait remarquer tout de suite : deux réponses supprimées et un avertissement en une semaine, parce que leur règlement interdit toute coordonnée dans les messages publics. Sur Bazarion, on ne met donc pas l'adresse de contact, même de 1 à 3 étoiles ; à la place, on invite le client à nous écrire "par la messagerie de votre commande". Le numéro de dossier, lui, ne leur pose pas de problème.
+
+## Questions qu'on nous pose souvent
+
+**Le client me tutoie, je fais pareil ?** Non, on garde le « vous », même avec un habitué.
+
+**Il me demande en public ce qu'on compte lui offrir.** On répond qu'on lui écrit. Le geste et son
+montant restent dans le mail.
+
+**Un petit smiley, si l'avis est vraiment gentil ?** Non plus.
+
+**Il nomme le vendeur qui l'a mal reçu. Je le cite pour m'excuser ?** Non, même pour bien faire.
+
+**Le problème est réglé, je peux lui demander de retirer son avis ?** Non, jamais, même s'il a l'air
+content de la solution.
+
+**J'ai déjà fait un geste à cette cliente au printemps et elle a encore attendu.** Un seul geste sur
+douze mois. On s'excuse, on explique, et on s'arrête là.
+
+**Qui valide une remise de 110 € ?** La direction du réseau, puisqu'on dépasse 100 €.
+
+## Avant de publier
+
+- [ ] On est dans les temps : 24 h pour 1 ou 2 étoiles, 48 h pour 3 étoiles, 5 jours pour 4 ou 5.
+- [ ] « Bonjour » et le prénom au début, « vous » partout.
+- [ ] De 60 à 120 mots pour 1 à 3 étoiles, 40 mots au plus pour 4 ou 5.
+- [ ] De 1 à 3 étoiles : l'adresse de contact et le numéro de dossier y sont.
+- [ ] Pas d'émoji, pas de « Cher client », pas de « N'hésitez pas ».
+- [ ] Aucun geste annoncé, aucun collègue montré du doigt.
+- [ ] Ni blessure, ni avocat, ni accusation contre un salarié : sinon, on transmet et on attend.
+- [ ] Prénom, Cycles Vantelle et ville en signature.
+
+## Après la publication
+
+Chaque réponse est notée dans le fichier suivi-avis.csv. C'est un peu fastidieux, mais c'est grâce à
+lui qu'on a vu que la moitié des avis à une étoile parlaient de délais d'atelier, et qu'on a pu
+embaucher. La colonne statut n'accepte que trois valeurs, « publié », « en attente » et « transmis »,
+sinon le tableau de Maëlle ne compte plus rien.
+
+## Historique
+
+- mars 2022 : première charte, par Maëlle.
+- février 2023 : un seul geste par client sur douze mois.
+- juin 2023 : délai ramené de 72 à 24 heures pour les avis à 1 et 2 étoiles.
+- novembre 2023 : bon pour retard d'atelier ramené de 20 € à 15 €.
+- mars 2024 : partie sécurité, par Théo.
+- octobre 2024 : ajout de Bazarion, par Bastien.
+- janvier 2025 : accord de la direction du réseau au-dessus de 100 € (c'était 150 €).
+- avril 2025 : garanties et recours, par Inès.
+- septembre 2025 : exemples et questions fréquentes.

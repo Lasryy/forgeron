@@ -32,7 +32,7 @@ metadata:
 
 ## Principes
 1. **Clair avant tout** : une idée par phrase, phrases de 20 mots au plus. Nos clients lisent sur mobile, entre deux tâches.
-2. **Chaleureux, pas familier** : on vouvoie en français, on tutoie jamais ; pas d'emoji dans les e-mails.
+2. **Chaleureux, pas familier** : on vouvoie toujours en français ; pas d'emoji dans les e-mails.
 3. **Direct** : commence par ce que le lecteur doit savoir ou faire.
 4. **Concret** : chiffres, délais, noms d'écran plutôt qu'adjectifs.
 
@@ -43,7 +43,7 @@ Pour tout texte public, lis `references/glossary.md` et applique-le.
 |---|---|
 | « Nous avons le plaisir de vous informer que notre solution innovante permet désormais… » | « Vous pouvez maintenant exporter vos factures en PDF. » |
 | « Une erreur est survenue. » | « Le paiement n'est pas passé : votre carte a expiré. Mettez-la à jour dans Compte > Paiement. » |
-| « N'hésitez pas à nous contacter. » | « Une question ? Répondez à cet e-mail, on vous répond sous 24 h. » |
+| « N'hésitez pas à nous contacter. » | « Une question ? Répondez à cet e-mail, on vous répond sous 24 h ouvrées. » |
 
 ## Méthode
 Rédige, puis relis chaque phrase en te demandant : le lecteur sait-il quoi faire ensuite ? Si non, réécris.

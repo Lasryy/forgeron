@@ -1,0 +1,102 @@
+# shipctl commands
+
+Only the ones we use, checked against 2.9. `shipctl help <command>` has the rest.
+
+- [Common options](#common-options)
+- [lock, unlock](#lock-unlock)
+- [check](#check)
+- [push](#push)
+- [status](#status)
+- [promote, rollback, releases](#promote-rollback-releases)
+- [logs](#logs)
+- [Exit codes](#exit-codes)
+
+## Common options
+
+| Option | Meaning |
+|---|---|
+| `-e`, `--env` | `staging` or `production`. There is no default, without it the command fails with code 2. |
+| `-o`, `--output` | `text` or `json`. |
+| `-q`, `--quiet` | Errors only. Not with `check`, you would miss the warnings. |
+| `--env-file` | File of `KEY=value` lines. Only for `check` and `push`. |
+
+## lock, unlock
+
+    shipctl lock <service> -e <env> --reason "<text>"
+    shipctl lock --show <service> -e <env>
+    shipctl unlock <service> -e <env>
+
+One lock per service and per environment. It never expires. `--show` prints the owner and the time.
+
+## check
+
+    shipctl check <service> -e <env>
+
+The same checks as `push` does at the start, but nothing is sent. It always warns about memory for `search-indexer`; that one is known and can be ignored.
+
+## push
+
+    shipctl push <service> -e <env> --image <tag> [options]
+
+| Option | Default | |
+|---|---|---|
+| `--image` | | The tag only, without the registry. |
+| `-t`, `--timeout` | 300 | In seconds. 300 is too short for all of our services, always give it. |
+| `--strategy` | `rolling` | `rolling` or `canary`. |
+| `--canary-percent` | 10 | From 5 to 50. Ignored with `rolling`. |
+| `--note` | | Free text. Change number on production. |
+| `--approved-by` | | A login. Mandatory on production. |
+| `--force` | off | Hotfixes only, see SKILL.md. |
+
+A canary on production:
+
+    shipctl push billing-api -e production --image 20261019-4be07c2 -t 900 \
+      --strategy canary --canary-percent 10 --note CHG-2291 --approved-by tomas
+
+## status
+
+    shipctl status <service> -e <env> -o json
+
+```json
+{
+  "service": "catalog-api",
+  "environment": "production",
+  "release": 412,
+  "image": "20261019-4be07c2",
+  "state": "HEALTHY",
+  "instances": { "wanted": 3, "up": 3 }
+}
+```
+
+`state` is one of:
+
+| Value | Meaning |
+|---|---|
+| `PENDING` | Instances are starting. |
+| `HEALTHY` | All of them answer. |
+| `DEGRADED` | Some were fine and have gone down since. |
+
+## promote, rollback, releases
+
+    shipctl promote <service> -e <env>
+    shipctl rollback <service> -e <env> --to <release number or "previous">
+    shipctl releases <service> -e <env>
+
+`promote` sends a canary to all instances. `rollback` needs neither a change number nor an approver. shipctl keeps the last 20 releases of a service, so that is as far back as it can go.
+
+## logs
+
+    shipctl logs <service> -e <env> --since 15m
+
+`--since` takes minutes or hours (`15m`, `2h`). Don't go over `2h` on production, everybody shares the same log store and it's slow.
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| 0 | Done. |
+| 1 | Anything that isn't listed below. |
+| 2 | Wrong option or argument. |
+| 3 | No session, or it has expired. A session lasts 12 hours. |
+| 4 | No healthy instance before the timeout. |
+| 5 | Someone else has the lock. |

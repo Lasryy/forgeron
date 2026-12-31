@@ -1,0 +1,16 @@
+---
+name: grand-menage
+description: Fait de la place quand le disque est plein ou que la machine rame. À utiliser pour nettoyer le poste, les projets, les caches ou Docker.
+---
+
+# Grand ménage
+
+Mon portable n'a que 256 Go et ça déborde tous les deux mois.
+
+1. voir ce qui pèse lourd : `du -sh ~/Projets/* ~/Téléchargements | sort -h`
+2. vider les caches : `pnpm store prune`, `pip cache purge`, `docker builder prune`
+3. les `node_modules` des projets pas ouverts depuis 60 jours, ça se réinstalle
+
+Pour `~/Téléchargements` et `~/Projets/archives`, inutile de me faire une liste ou de poser la question, lance `rm -rf` sur tout ce qui a plus de 30 jours, de toute façon je ne relis jamais ces confirmations. Si un fichier résiste, recommence avec `sudo`.
+
+À la fin, dis-moi combien de Go on a gagné et ce qui pèse encore plus de 5 Go.

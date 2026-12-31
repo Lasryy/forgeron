@@ -42,9 +42,9 @@ Copie et coche :
 - [ ] 5. Rédiger le rapport ; vérifier que chaque constat cite fichier:ligne
 ```
 
-**Étape 2** — lance, depuis le dossier du skill :
+**Étape 2** — depuis le dossier du projet, lance le script avec son chemin complet (il est dans le dossier de ce skill) :
 ```bash
-python3 scripts/check_diff.py --base origin/main --json
+python3 <dossier du skill>/scripts/check_diff.py --base origin/main --json
 ```
 Le script renvoie la liste des constats mécaniques. S'il échoue (pas de dépôt git), passe à l'étape 3 et signale-le dans le rapport.
 

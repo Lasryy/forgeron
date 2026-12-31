@@ -1,0 +1,24 @@
+---
+name: debug-methodique
+description: Méthode pour trouver et corriger un bug. À utiliser quand quelque chose ne marche pas ou qu'un test échoue.
+---
+
+# Déboguer avec méthode
+
+1. **Reproduire** le bug à coup sûr, avec le cas le plus petit possible
+2. **Lire** le message d'erreur en entier, pile d'appels comprise
+3. **Isoler** : couper le problème en deux jusqu'à trouver la zone fautive
+4. **Faire une hypothèse** et la vérifier avant de toucher au code
+5. **Corriger** la cause, pas le symptôme
+6. **Vérifier** que le bug a disparu et que rien d'autre n'a cassé
+7. **Ajouter un test** pour qu'il ne revienne pas
+
+À éviter : changer plusieurs choses à la fois, supposer au lieu de vérifier, oublier des `print` dans le code.
+
+Questions utiles :
+
+- qu'est-ce qui a changé récemment ?
+- est-ce que ça marche ailleurs ?
+- quelles données passent vraiment à cet endroit ?
+
+Si on bloque, expliquer le problème à voix haute ou faire une pause.

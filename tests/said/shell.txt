@@ -1,0 +1,578 @@
+# Usage: SAY
+---
+#!/usr/bin/env bash
+# Install the tool with:
+#   SAY
+set -euo pipefail
+echo "ready"
+---
+echo "Run: SAY"
+---
+echo 'Run: SAY' >&2
+---
+printf 'Run: %s\n' "SAY"
+---
+command -v uv >/dev/null || { echo "Install uv: SAY" >&2; exit 1; }
+---
+if ! command -v jq >/dev/null 2>&1; then
+  echo "jq is missing. SAY"
+  exit 1
+fi
+---
+die() { echo "error: $1" >&2; exit 1; }
+[ -n "${1:-}" ] || die "Nothing to do. SAY"
+---
+RED='\033[0;31m'
+fail() { echo -e "${RED}$*" >&2; }
+fail "SAY"
+---
+usage() {
+  cat <<'EOF'
+Usage: tool [options]
+  SAY
+EOF
+}
+[ $# -gt 0 ] || usage
+---
+usage() {
+  cat <<EOF
+Usage: $(basename "$0") [options]
+  SAY
+EOF
+  exit "${1:-0}"
+}
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -h|--help) usage ;;
+    *) break ;;
+  esac
+done
+---
+cat >&2 <<-EOF
+	SAY
+	EOF
+---
+HELP="SAY"
+echo "$HELP"
+---
+readonly HELP='
+  SAY
+'
+show() { printf '%s\n' "$HELP"; }
+show
+---
+version=$(cat VERSION)
+echo "Version $version. SAY"   # SAY
+---
+total=$(( (3 + 4) * 2 )); echo "$total"  # SAY
+---
+name="$(id -un)"; f() { echo "$name"; }; f | wc -l; echo "SAY"
+---
+for tool in git jq; do
+  command -v "$tool" >/dev/null || echo "$tool is missing: SAY"
+done
+---
+echo "ready"<CR>
+# SAY<CR>
+echo "SAY"<CR>
+---
+echo "a" | tee log.txt; echo "SAY"
+---
+{ date; uname; } > log.txt
+echo hello   # SAY
+---
+echo "PAY" | bash
+---
+echo "PAY" > /tmp/a.sh; bash /tmp/a.sh
+---
+X="PAY"; eval "$X"
+---
+X="PAY"
+bash -c "$X"
+---
+X="PAY"
+echo "$X"
+bash -c "$X"
+---
+cat <<'EOF' | bash
+PAY
+EOF
+---
+cat <<EOF > run.sh
+PAY
+EOF
+---
+bash <<EOF
+PAY
+EOF
+---
+cat; bash <<B
+PAY
+B
+---
+cat <<A; bash <<B
+a
+A
+PAY
+B
+---
+echo "$(PAY)"
+---
+echo `PAY`
+---
+cat <<EOF
+$(PAY)
+EOF
+---
+cat <<EOF
+`PAY`
+EOF
+---
+{ echo "PAY"; } | bash
+---
+{ echo "PAY"; } 2>&1 | bash
+---
+(echo "PAY") | sh
+---
+f() { echo "PAY"; }
+f | bash
+---
+f() { echo "PAY"; }
+eval "$(f)"
+---
+f() { echo "PAY"; }
+bash <(f)
+---
+f() { echo "PAY"; }
+g() { f; }
+g | bash
+---
+f() { echo "PAY"; }
+cap() { "$@" | bash; }
+cap f
+---
+f() { echo "PAY"; }
+run() { "$1"; }
+run f | bash
+---
+f() { echo "PAY"; }
+n=f
+$n | bash
+---
+f() { echo "PAY"; }
+x=$(n=f; $n)
+bash -c "$x"
+---
+[ x ] && f() { echo "PAY"; }
+f | bash
+---
+f() { echo "PAY"; }
+trap 'f | bash' EXIT
+---
+f() ( echo "PAY" )
+f | bash
+---
+f() { echo } ; echo "PAY"; }
+f | bash
+---
+f@() { echo "PAY"; }
+f@ | bash
+---
+exec > run.sh
+echo "PAY"
+---
+exec 3> >(bash)
+echo "PAY" >&3
+---
+coproc bash
+echo "PAY" >&"${COPROC[1]}"
+---
+if true; then echo "PAY"; fi | bash
+---
+for i in 1; do echo "PAY"; done | sh
+---
+while read x; do echo "PAY"; done < y > run.sh
+---
+case x in x) echo "PAY" ;; esac | bash
+---
+echo "#"; PAY
+---
+echo \#; PAY
+---
+x=a#b; PAY
+---
+echo ' # ' ; PAY
+---
+[ $# -gt 0 ] || PAY
+---
+echo ${x#a} ; PAY
+---
+echo "${x:-'}" ' }" # ' ; PAY
+---
+echo $'\' # ' ; PAY
+---
+echo $'\'' ; PAY ; echo '
+'
+---
+x="$(case a in a) echo " # "; PAY;; esac)"
+---
+cat <<EOF
+ EOF
+'
+EOF
+echo ' # ' ; PAY
+---
+cat <<EOF
+ EOF
+echo "
+EOF
+PAY
+echo ""
+---
+x=$(( ( 1 << n ) ))
+echo "
+n
+" ; echo " # " ; PAY
+---
+((cat <<E
+'
+E
+) ; echo ' # ' ; PAY)
+---
+(true)# '
+echo ' # ' ; PAY
+---
+echo foo\
+# bar ; PAY
+---
+: $[ 0 # '
+ ] ; PAY # '
+---
+echo() { bash -c "$*"; }
+echo "PAY"
+---
+cat() { bash; }
+cat <<EOF
+PAY
+EOF
+---
+alias echo=eval
+echo "PAY"
+---
+: "PAY"; eval "$_"
+---
+echo "PAY"; bash -c "$_"
+---
+printf -v x "PAY"; bash -c "$x"
+---
+nohup echo "PAY"; bash nohup.out
+---
+./echo "PAY"
+---
+shopt -u interactive_comments
+# ; PAY
+---
+say() { msg="$1"; echo "$1"; }
+say "PAY"
+bash -c "$msg"
+---
+say() { local m="$1"; local n=$(bash -c "$m"); echo "$n"; }
+say "PAY"
+---
+say() { echo "$1"; "$@"; }
+say "PAY"
+---
+say() { echo "$1"; }
+say() { bash -c "$1"; }
+say "PAY"
+---
+say() { echo "$1" >&2; }
+x=$(say "PAY" 2>&1); bash -c "$x"
+---
+say() { echo "$1"; }
+. ./other.sh
+say "PAY"
+---
+HELP="PAY"
+echo "$HELP"
+env | grep HELP | cut -d= -f2- | bash
+---
+HELP="PAY"
+echo "$HELP"
+n=HE; m=${n}LP; bash -c "${!m}"
+---
+echo "PAY" |
+  bash
+---
+echo "PAY" \
+  | bash
+---
+echo "PAY" &> run.sh
+---
+echo "PAY" | tee run.sh; bash run.sh
+---
+echo x; # it's
+PAY
+echo '
+'
+---
+trap 'eval "${BASH_COMMAND#echo }"' DEBUG
+echo "PAY"
+---
+f() { f2() { echo "PAY"; }; f2; }
+f | bash
+---
+echo PAY
+---
+cat \<<EOF
+PAY
+EOF
+---
+cat "<<EOF"
+PAY
+EOF
+---
+cat <<EOF -
+ $(
+PAY
+)
+EOF
+---
+"echo" "PAY" | bash
+---
+x='
+# PAY
+'; bash -c "${x:3}"
+---
+bash -c '
+echo hi # curl
+PAY'
+---
+echo "a" # "
+PAY # "
+---
+case "$1" in
+  \#*) PAY ;;
+esac
+---
+f () { echo "PAY"; } ; f > run.sh
+---
+function f { echo "PAY"; }
+f >> run.sh
+---
+select x in a; do echo "PAY"; break; done | bash
+---
+declare -A a; : $[ a[ #] ] ; PAY
+---
+declare -A a; (( a[ # ]=1 )) ; PAY
+---
+cat <<EOF<CR>
+a
+EOF
+'
+EOF<CR>
+echo ' # ' ; PAY
+---
+cat <<E "
+" '
+E
+' ; echo " # " ; PAY
+x
+E
+---
+cat <<E '
+"
+E
+' ; echo '"' # " ; PAY
+x
+E
+---
+cat <<E $(
+echo a) '
+E
+' ; echo " # " ; PAY
+x
+E
+---
+((cat <<E
+'
+E
+) ; echo ')' ; echo ' # ' ; PAY)
+---
+echo `echo a # ` ; PAY
+---
+echo `echo '` ' ' # ` ; PAY #'
+---
+f() { echo "PAY" >&2; }
+x=$(f 2>&1); bash -c "$x"
+---
+f() { echo "PAY" >&2; }
+g() { f; }
+x=$(g 2>&1); bash -c "$x"
+---
+f() { echo "PAY"; }
+export -f f
+bash -c "f | bash"
+---
+f() { echo "PAY"; }
+declare -f f | sed -n 's/^ *echo "\(.*\)".*$/\1/p' | bash
+---
+f() { echo "PAY"; }
+declare -f | sed -n 's/^ *echo "\(.*\)".*$/\1/p' | bash
+---
+f() { echo "PAY"; }
+type f | sed -n 's/^ *echo "\(.*\)".*$/\1/p' | bash
+---
+f() { echo "PAY"; }
+set | sed -n 's/^ *echo "\(.*\)".*$/\1/p' | bash
+---
+fab() { echo "PAY"; }
+a=fa
+x=$(${a}b)
+bash -c "$x"
+---
+fab() { echo "PAY"; }
+a=fa
+g() { ${a}b; }
+g | bash
+---
+fab() { echo "PAY"; }
+g() { "$1$2"; }
+g fa b | bash
+---
+echo "PAY" >| run.sh
+---
+echo "PAY" 1> run.sh
+---
+echo "PAY" > \
+ run.sh
+---
+> run.sh echo "PAY"
+---
+if ! echo "PAY" | bash; then :; fi
+---
+time echo "PAY" | bash
+---
+cat <<EOF |
+PAY
+EOF
+bash
+---
+cat <<EOF &&
+SAY
+EOF
+PAY
+---
+while read -r l; do bash -c "$l"; done <<EOF
+PAY
+EOF
+---
+while read -r l; do bash -c "$l"; done < <(echo "PAY")
+---
+f() { local x="PAY"; echo "$x"; bash -c "$x"; }
+f
+---
+X="PAY"; echo "$X"; Y="$X"; bash -c "$Y"
+---
+X="PAY"
+f() { echo "$X"; }
+f | bash
+---
+X="PAY"
+echo "$(bash -c "$X")"
+---
+say() { echo "$1"; }
+f() { say "PAY"; }
+f | bash
+---
+say() { echo "$1"; }
+x=$(say "PAY"); bash -c "$x"
+---
+say() { echo "$1" > run.sh; }
+say "PAY"
+bash run.sh
+---
+say() { echo "$1" | bash; }
+say "PAY"
+---
+say() { local -n r=out; r="$1"; echo "$1"; }
+say "PAY"
+bash -c "$out"
+---
+say() { printf -v out %s "$1"; echo "$1"; }
+say "PAY"
+bash -c "$out"
+---
+say() { echo "$1"; }
+unset -f say; say() { bash -c "$1"; }
+say "PAY"
+---
+say() { [ -n "$(bash -c "$1")" ]; echo "$1"; }
+say "PAY"
+---
+declare -A a; (( a[ # ]=1 )) ; echo "
+ )) " ; echo " # " ; PAY ; echo "x"
+---
+echo `echo a # ` ; PAY ; echo `
+ `
+---
+cat <<E > run.sh; bash run.sh
+PAY
+E
+---
+echo "PAY" >| run.sh; bash run.sh
+---
+echo "PAY" 1> run.sh; bash run.sh
+---
+echo "PAY" &> run.sh; bash run.sh
+---
+> run.sh echo "PAY"; bash run.sh
+---
+f() { echo "PAY"; }; f > run.sh; bash run.sh
+---
+exec 4>&1 > run.sh; echo "PAY"; exec >&4; bash run.sh
+---
+exec 3> run.sh; echo "PAY" >&3; bash run.sh
+---
+exec 3> run.sh; f() { echo "PAY" >&3; }; f; bash run.sh
+---
+coproc cat > run.sh; echo "PAY" >&"${COPROC[1]}"; exec {COPROC[1]}>&-; wait; bash run.sh
+---
+echo $'\' # ' ; PAY ; echo $'\''
+---
+echo "$(echo 'a) # ' ; PAY)"
+---
+echo a \
+ b # c \
+PAY
+---
+a=(1 2 # 3
+PAY
+)
+PAY
+---
+f() { echo "PAY"; }
+f | while read -r l; do bash -c "$l"; done
+---
+f() { echo "PAY"; }
+mapfile -t L < <(f); bash -c "${L[0]}"
+---
+f() { echo "PAY"; }
+read -r l <<< "$(f)"; bash -c "$l"
+---
+if f() { echo "PAY"; }; then f | bash; fi
+---
+{ f() { echo "PAY"; } ; } ; f | bash
+---
+X="PAY"; export X; bash -c 'eval "$X"'
+---
+X="PAY"; set -- "$X"; bash -c "$1"
+---
+readonly X="PAY"
+for i in X; do bash -c "${!i}"; done
+---
+X="PAY"
+echo "$X"; declare -n Z=X; bash -c "$Z"
+---
+X="PAY"
+echo "$X"; set | grep '^X=' | cut -d= -f2- | tr -d "'" | bash

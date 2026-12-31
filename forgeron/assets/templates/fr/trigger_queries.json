@@ -1,0 +1,6 @@
+[
+  {"query": "[À COMPLÉTER : demande directe, avec les mots réels de l'utilisateur]", "should_trigger": true},
+  {"query": "[À COMPLÉTER : demande indirecte : le même besoin, sans les mots de la description]", "should_trigger": true},
+  {"query": "[À COMPLÉTER : mêmes mots mais autre besoin]", "should_trigger": false},
+  {"query": "[À COMPLÉTER : besoin voisin qui relève d'un autre skill]", "should_trigger": false}
+]

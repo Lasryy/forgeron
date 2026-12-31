@@ -1,0 +1,6 @@
+[
+  {"query": "prépare les notes de version de la 2.4 à partir des PR", "should_trigger": true},
+  {"query": "qu'est-ce qui change dans la prochaine release ? fais-moi un texte pour les clients", "should_trigger": true},
+  {"query": "mets à jour CHANGELOG.md pour les devs", "should_trigger": false},
+  {"query": "écris un message de commit pour ce diff", "should_trigger": false}
+]

@@ -1,0 +1,32 @@
+{
+  "skill_name": "{{name}}",
+  "evals": [
+    {
+      "id": "cas-nominal",
+      "prompt": "[À COMPLÉTER : demande réaliste, avec contexte, noms de fichiers et ton familier]",
+      "expected_output": "[À COMPLÉTER : le résultat réussi, décrit concrètement]",
+      "files": [],
+      "assertions": [
+        "[À COMPLÉTER : affirmation vérifiable, vraie seulement si le résultat est bon ; nomme le fichier produit, s'il y en a un]"
+      ]
+    },
+    {
+      "id": "cas-variante",
+      "prompt": "[À COMPLÉTER : autre formulation, autre entrée ou autre langue]",
+      "expected_output": "[À COMPLÉTER : le résultat attendu]",
+      "files": [],
+      "assertions": [
+        "[À COMPLÉTER : affirmation vérifiable, vraie seulement si le résultat est bon ; nomme le fichier produit, s'il y en a un]"
+      ]
+    },
+    {
+      "id": "cas-limite",
+      "prompt": "[À COMPLÉTER : entrée vide, invalide ou ambiguë]",
+      "expected_output": "[À COMPLÉTER : le comportement attendu, par exemple un message clair]",
+      "files": [],
+      "assertions": [
+        "[À COMPLÉTER : affirmation vérifiable, vraie seulement si le résultat est bon ; nomme le fichier produit, s'il y en a un]"
+      ]
+    }
+  ]
+}

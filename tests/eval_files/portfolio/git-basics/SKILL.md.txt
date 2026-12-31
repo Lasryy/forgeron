@@ -1,0 +1,11 @@
+---
+name: git-basics
+description: Explique les commandes git de base. À utiliser quand l'utilisateur parle de git.
+---
+# Git
+
+- `git status` montre l'état du dépôt.
+- `git add` ajoute des fichiers à l'index.
+- `git commit -m` crée un commit.
+- `git push` envoie les commits.
+Écris des messages de commit clairs.

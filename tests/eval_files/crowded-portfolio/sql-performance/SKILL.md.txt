@@ -1,0 +1,22 @@
+---
+name: sql-performance
+description: Make SQL queries faster. Use when a query is slow or when writing SQL.
+---
+
+# SQL performance
+
+Always start from the execution plan (`EXPLAIN ANALYZE`).
+
+1. Index the columns used in WHERE, JOIN and ORDER BY
+2. Select only the columns you need, not `SELECT *`
+3. Avoid functions on indexed columns in WHERE
+4. Watch for N+1 queries coming from the ORM
+5. Paginate with a key rather than a large OFFSET
+6. Prefer EXISTS to IN for large subqueries
+7. Keep statistics up to date with `ANALYZE`
+
+In a composite index the order of the columns matters.
+
+Too many indexes slow down writes, drop the ones nobody uses.
+
+Measure before and after. If the plan did not change, it was not an optimisation.

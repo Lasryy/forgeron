@@ -1,0 +1,173 @@
+---
+name: gestion-incident
+description: >-
+  Conduire un incident de production, de la première alerte au compte rendu : gravité, rôles,
+  canal dédié, messages internes et publics, clôture, chronologie. À utiliser dès qu'un service
+  de production est en panne ou dégradé, ou quand on demande un compte rendu d'incident, une
+  chronologie ou un message pour la page de statut.
+license: MIT
+metadata:
+  version: "2.3.1"
+---
+
+# Gestion d'un incident de production
+
+Ce document dit comment l'équipe exploitation conduit un incident, de la première alerte au compte rendu.
+Il a été écrit pour la journée, puis complété chaque fois qu'une nuit a montré qu'il manquait quelque chose.
+
+On n'y trouve pas les gestes techniques (relancer un service, vider un cache, nettoyer un disque).
+Ils changent trop souvent et chaque équipe tient les siens.
+Ici, on répond à trois questions : qui fait quoi, dans quel ordre, et qu'est-ce qu'on écrit.
+
+## Quand s'en servir
+
+- Un service visible des clients est en panne, lent, ou renvoie des erreurs.
+- Une alerte vient de sonner et on ne sait pas encore si c'est grave.
+- Quelqu'un demande une chronologie, un compte rendu ou un message pour la page de statut.
+
+Pour préparer une mise en production ou demander un accès, ce n'est pas le bon document.
+
+## Les mots qu'on emploie
+
+- **Vigie** : l'outil qui surveille la production et envoie les alertes.
+- **RI** : le responsable d'incident, celui qui conduit.
+- **Niveau 1** : la personne qui a pris l'alerte.
+- **Niveau 2** : le spécialiste du service touché (panier, paiement, livraison, base).
+- **S1, S2, S3** : la gravité, de la plus forte à la plus légère.
+- **Journal de bord** : la liste datée de ce qu'on a vu et de ce qu'on a fait.
+
+## Les rôles
+
+| Rôle | Ce qu'il fait | À retenir |
+|---|---|---|
+| RI | Conduit, répartit le travail, répond au reste de l'entreprise | Lui seul décide d'un retour arrière de version |
+| Opérateur | Cherche et exécute | Colle chaque commande dans le canal avant de la lancer |
+| Scribe | Tient le journal de bord, prépare les messages | Pose les questions bêtes, elles débloquent souvent |
+
+Le RI ne tape aucune commande en production.
+Dès qu'il se met à chercher la panne lui-même, plus personne ne regarde l'heure ni les clients.
+
+En S1, les trois rôles sont tenus par trois personnes différentes, quitte à réveiller quelqu'un.
+En S2, le RI peut aussi faire le scribe.
+
+## 1. Déclarer
+
+1. L'alerte est acquittée dans les 5 minutes qui suivent sa réception, même sans la moindre idée de la cause.
+2. On prend le numéro suivant, de la forme `INC-AAAA-NNN` (par exemple `INC-2026-041`).
+3. Toute S1 ou S2 a son propre canal, nommé `#inc-AAAAMMJJ-service` (par exemple `#inc-20260312-panier`).
+4. On annonce l'ouverture. Où, et avec quels mots : `references/communication.md`.
+
+Une S3 n'a pas de canal dédié : un ticket suffit.
+
+Le numéro ressert dans les messages, dans le compte rendu et dans les discussions avec les autres équipes.
+Le prendre tout de suite évite d'avoir à parler de « la panne de mardi ».
+
+## 2. Qualifier
+
+La grille complète est dans `references/niveaux-gravite.md`, avec les seuils et les cas particuliers.
+
+Entre deux niveaux, on prend toujours le plus grave.
+On peut monter d'un niveau à tout moment, mais on ne redescend jamais pendant la première heure :
+les accalmies du début ont déjà trompé tout le monde.
+
+La gravité n'est pas un jugement sur l'équipe.
+Elle sert à savoir qui on réveille et ce qu'on dit aux clients.
+
+## 3. Rétablir
+
+C'est la partie où l'on fait le plus de dégâts en voulant aider.
+Presque chaque ligne ci-dessous vient d'une nuit qui s'est mal terminée.
+
+- Un seul changement à la fois, puis 3 minutes d'observation avant le suivant.
+- Avant tout redémarrage, on exporte les 30 dernières minutes de journaux du service. Après, elles sont perdues.
+- `pg-commandes-1`, la base primaire, ne se redémarre jamais sans l'accord du DBA d'astreinte.
+- La file `commandes-entrantes` ne se purge jamais, même quand elle déborde.
+- Toute écriture à la main en base de production se fait à deux : l'un tape la requête, l'autre la relit avant l'exécution.
+
+> **Ajouté en septembre.**
+> Dès qu'une S1 ou une S2 est ouverte, les mises en production sont gelées jusqu'à la clôture.
+> La seule exception est le correctif de l'incident lui-même ; sa demande de fusion porte l'étiquette `correctif-incident`.
+
+Le but est que les commandes repassent.
+Comprendre à fond, c'est le travail du compte rendu.
+
+## 4. Escalader
+
+Sur une S1 ou une S2, au bout de 15 minutes sans piste sérieuse, on appelle le niveau 2 du service touché.
+Réveiller quelqu'un pour rien coûte une excuse le lendemain ; s'entêter coûte des commandes.
+
+Quand la personne ne décroche pas, on rappelle une seule fois, 5 minutes plus tard, puis on passe à son suppléant.
+
+Pour une S1 de nuit, la directrice technique est prévenue par SMS, jamais par un appel.
+C'est elle qui l'a demandé : elle préfère décider elle-même si elle se lève.
+
+## 5. Si ça ressemble à une intrusion
+
+Des connexions venues d'ailleurs, un compte administrateur que personne n'a créé, des fichiers devenus illisibles : ce n'est plus une panne ordinaire.
+
+La machine suspecte est isolée du réseau, mais on ne l'éteint pas et on ne la redémarre pas : ce qu'elle a en mémoire servira à l'enquête.
+On n'en parle que dans le canal privé `#cellule-secu`, parce que beaucoup de monde lit les canaux d'incident.
+Si des données personnelles ont pu sortir, la déléguée à la protection des données est prévenue dans les 4 heures, même en pleine nuit.
+
+## 6. Tenir dans la durée
+
+Un incident long se perd rarement sur la technique. Il se perd sur la fatigue et sur les trous dans le journal.
+
+- Toutes les heures du journal de bord sont écrites en UTC.
+- Personne ne garde son rôle plus de 4 heures d'affilée. Au-delà, on se fait relever, même si la fin paraît proche.
+- Le rythme des points de situation est dans `references/communication.md`.
+
+## 7. Clore
+
+L'incident n'est clos qu'après 45 minutes consécutives de mesures normales.
+Un service qui vient de revenir n'est pas encore un service réparé.
+
+Si le même symptôme revient dans les 24 heures qui suivent la clôture, on rouvre le même numéro au lieu d'en prendre un nouveau.
+
+Le canal, lui, reste ouvert quelque temps.[^canal]
+
+[^canal]: Il est archivé 30 jours après la clôture, pas avant : le compte rendu s'appuie dessus.
+
+## 8. Raconter
+
+Quand écrire le compte rendu, où le ranger et ce qu'on refuse d'y lire : `references/compte-rendu.md`.
+La trame à remplir est `assets/modele-compte-rendu.md`.
+
+La chronologie se construit à partir de l'export des événements (messages du canal, alertes, mises en production) :
+
+```bash
+python scripts/chronologie.py evenements.json > chronologie.md
+```
+
+Le script trie, met les heures en UTC et sort un tableau prêt à coller.
+Il ne devine rien : ce que personne n'a noté n'y sera pas.
+
+## À quoi ça ressemble quand ça se passe bien
+
+Nuit du 12 mars, panier en erreur, heures UTC :
+
+| Heure | Qui | Quoi |
+|---|---|---|
+| 03:12 | Vigie | panier : 8 % de commandes en échec |
+| 03:15 | niveau 1 | acquitte, prend `INC-2026-041`, annonce une S2 |
+| 03:19 | niveau 1 | ouvre `#inc-20260312-panier` |
+| 03:24 | opérateur | exporte les journaux, relance le panier |
+| 03:27 | opérateur | la courbe descend, il ne touche plus à rien |
+| 03:32 | scribe | point de situation, encore quelques échecs |
+| 03:36 | RI | plus aucun échec, on commence à compter |
+| 04:21 | RI | clôture |
+
+## Dans ce dossier
+
+- `references/niveaux-gravite.md` : la grille et ses exceptions.
+- `references/communication.md` : où annoncer, à quel rythme, avec quels mots.
+- `references/compte-rendu.md` : les règles du compte rendu.
+- `scripts/chronologie.py` : de l'export au tableau.
+- `assets/modele-compte-rendu.md` : la trame.
+
+## Versions
+
+- 2.3.1 : l'exemple de nuit remplace l'ancien, qui datait d'avant les trois niveaux.
+- 2.3.0 : la grille tient compte de la fin d'année.
+- 2.2.0 : partie intrusion, relue par la sécurité.
+- 2.0.0 : trois niveaux de gravité au lieu de quatre.

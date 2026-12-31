@@ -1,0 +1,15 @@
+---
+description: Écrire une migration SQL pour la boutique
+globs: db/migrations/**
+alwaysApply: false
+---
+
+# Migrations SQL
+
+- Une migration par changement, nommée `AAAAMMJJHHMM_verbe_objet.sql`.
+- Chaque migration a son fichier inverse `…_down.sql`, testé avec `pnpm db:roundtrip`.
+- Sur `orders` (40 millions de lignes), ajoute une colonne sans valeur par défaut, puis remplis-la par lots de 10 000.
+- Un index se crée avec `CREATE INDEX CONCURRENTLY`, dans une migration à part.
+- Une colonne supprimée reste ignorée par le code pendant une version complète avant de disparaître.
+
+Exemple : `202611051430_ajoute_pays_livraison.sql` ajoute `shipping_country`, sans valeur par défaut.

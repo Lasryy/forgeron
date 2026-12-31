@@ -1,0 +1,44 @@
+# Niveaux de gravité
+
+La gravité mesure ce que vivent les clients.
+Elle ne dit rien de la difficulté de la panne, ni de l'heure, ni du nombre de personnes réveillées.
+
+Page relue en octobre avec le support, qui trouvait l'ancienne trop vague.
+
+## La grille
+
+| Niveau | Ce que vit le client | Commandes en échec |
+|---|---|---|
+| S1 | Commander ou payer ne marche plus pour beaucoup de monde | 25 % ou plus |
+| S2 | La plupart des commandes passent, pas toutes | de 5 % à 25 % |
+| S3 | C'est lent, une photo manque, un libellé est faux | en dessous |
+
+Les pourcentages se lisent sur une fenêtre glissante de 5 minutes.
+Une pointe isolée ne dit rien ; une courbe qui s'installe, si.
+
+Une fonction entière en panne (recherche, suivi de livraison, compte client) est au moins une S2, même si toutes les commandes passent.
+
+## Ce qui fait monter
+
+Une S2 ouverte depuis plus de 2 heures devient une S1, même si rien ne s'aggrave : à ce stade, la durée coûte autant que l'ampleur.
+
+Une fuite de données personnelles est toujours une S1, qu'elle touche trois clients ou trente mille.
+
+Du 20 novembre au 31 décembre, toute S2 se traite comme une S1.
+C'est la période des paniers de fête, et une soirée perdue ne se rattrape pas.
+
+## Ce qui ne monte pas
+
+Une panne de la préproduction ne dépasse jamais S3, même si toute une équipe est à l'arrêt.
+C'est pénible, mais aucun client ne s'en aperçoit.
+
+## Quelques cas déjà discutés
+
+| Situation | Niveau | Pourquoi |
+|---|---|---|
+| Un paiement sur deux refusé | S1 | largement au-dessus du seuil |
+| Recherche muette, commandes normales | S2 | une fonction entière manque |
+| Suivi de livraison en panne depuis trois heures | S1 | c'était une S2, elle a vieilli |
+| Photos absentes sur la page des fromages | S3 | gênant, rien de plus |
+| Fichier de clients envoyé au mauvais partenaire | S1 | données personnelles |
+| Préproduction arrêtée la veille d'une mise en production | S3 | aucun client dessus |

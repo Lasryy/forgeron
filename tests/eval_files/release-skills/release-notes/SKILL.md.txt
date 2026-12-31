@@ -1,0 +1,51 @@
+---
+name: release-notes
+description: >-
+  Rédige les notes de version d'un produit à partir des PR fusionnées entre deux
+  tags. À utiliser quand l'utilisateur prépare une sortie, demande des release
+  notes, des notes de version ou « ce qui change » dans une version. Pas pour les
+  messages de commit.
+license: MIT
+allowed-tools: Read Bash(git log:*)
+metadata:
+  version: "1.3.0"
+  author: equipe-produit
+---
+
+# Notes de version
+
+Produit une section datée, lisible par les clients, à partir de l'historique git.
+
+## Workflow
+
+```
+- [ ] 1. Trouver le dernier tag : git describe --tags --abbrev=0
+- [ ] 2. Lister les PR fusionnées depuis ce tag avec scripts/collect.py
+- [ ] 3. Écarter les PR étiquetées `internal`
+- [ ] 4. Regrouper et rédiger avec assets/template.md
+- [ ] 5. Vérifier que chaque entrée cite son numéro de PR, corriger, revérifier
+```
+
+## Règles
+
+- Regroupe les entrées par type : Ajouts, Corrections, Changements.
+- Place les ruptures de compatibilité en tête, précédées de « ⚠ ».
+- Écris chaque entrée du point de vue de l'utilisateur, pas du développeur.
+- Une entrée tient en 80 caractères au maximum.
+- Écris les dates au format ISO : 2026-12-30.
+- N'inclus jamais une PR étiquetée `internal`.
+- Cite le numéro de PR à la fin de chaque entrée, entre parenthèses : (#482).
+- Le ton est neutre : aucun superlatif (« incroyable », « révolutionnaire »).
+
+## Pièges
+
+- `git log --merges` rate les PR fusionnées en squash : utilise `scripts/collect.py`.
+- Le tag `v2.0.0-rc1` n'est pas une version publiée : ignore les suffixes `-rc` et `-beta`.
+- Une PR annulée par un revert ne doit apparaître ni en ajout ni en correction.
+
+## Exemple
+
+**Entrée** : PR #482 « refactor(auth): move token refresh to interceptor, fixes logout bug »
+**Sortie** : `- Vous n'êtes plus déconnecté après 30 minutes d'inactivité. (#482)`
+
+Le format détaillé est dans [references/format.md](references/format.md) : lis-le avant de rédiger une version majeure.

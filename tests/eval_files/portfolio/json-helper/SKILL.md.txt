@@ -1,0 +1,12 @@
+---
+name: json-helper
+description: Helps with JSON files. Use when the user works with JSON.
+---
+# JSON helper
+
+JSON (JavaScript Object Notation) is a lightweight data format. It uses objects and arrays.
+
+- Always check that the JSON is valid.
+- Use two-space indentation.
+- Handle errors appropriately.
+- Follow best practices.

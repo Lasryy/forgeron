@@ -1,0 +1,16 @@
+---
+name: migration-sql
+description: Écrire une migration de base pour Batelier. À utiliser pour tout changement de schéma, colonne, index ou table.
+---
+
+# Migrations de Batelier
+
+Le fichier s'appelle `AAAAMMJJ_HHMM_verbe_objet.sql`, par exemple `20260312_0940_ajoute_couchages.sql`. Une seule table par fichier.
+
+Première ligne : `SET lock_timeout = '2s';`. Le 19 février on a bloqué les réservations 6 minutes faute de l'avoir mise.
+
+- index : `CREATE INDEX CONCURRENTLY`, seul dans son fichier, avec `-- hors transaction` tout en haut
+- colonne obligatoire : d'abord facultative, remplie par lots de 5 000, puis `NOT NULL` dans la migration d'après
+- montants en centimes (`integer`), dates de séjour en `date`, pas en `timestamp`
+
+`mouvements` et `positions_gps` dépassent les 2 millions de lignes. On n'y touche qu'entre 2 h et 4 h du matin, et pas la nuit du vendredi au samedi.

@@ -1,0 +1,12 @@
+## {version} ({date})
+
+### API
+- {entree} ({ticket}, #{pr})
+
+### Web
+
+### Mobile
+
+### Infra
+
+Merci à {contributeurs}

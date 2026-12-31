@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# etat-nuit.sh : photographie la production, à coller en haut de la fiche de nuit.
+#
+# Usage : bash scripts/etat-nuit.sh             tous les services
+#         bash scripts/etat-nuit.sh paiement    un seul
+set -u
+
+SERVICES=("$@")
+if [ ${#SERVICES[@]} -eq 0 ]; then
+  SERVICES=(panier paiement catalogue livraison comptes)
+fi
+
+if ! command -v vigie >/dev/null 2>&1; then
+  echo "La commande vigie est introuvable. Ce script se lance depuis rebond-nuit." >&2
+  exit 1
+fi
+
+echo "État de la production, $(date -u +'%d/%m %H:%M') UTC"
+echo
+echo "| Service | État | Échecs |"
+echo "|---|---|---|"
+for service in "${SERVICES[@]}"; do
+  etat=$(vigie etat "$service" --champ etat 2>/dev/null || echo "?")
+  echecs=$(vigie etat "$service" --champ echecs 2>/dev/null || echo "?")
+  echo "| $service | $etat | $echecs |"
+done
+echo
+
+# Entre 2 h et 2 h 40 (heure de Paris) la sauvegarde ralentit la base : c'est normal,
+# on n'ouvre pas d'incident pour une base lente pendant ce créneau.
+latence=$(vigie etat base --champ latence 2>/dev/null || echo "?")
+echo "Temps de réponse de la base : $latence"
+echo
+
+echo "Alertes encore ouvertes :"
+vigie alertes --ouvertes 2>/dev/null || echo "- (Vigie ne répond pas)"

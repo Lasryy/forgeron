@@ -1,0 +1,27 @@
+---
+name: numero-dossier
+description: Format et clé de contrôle des numéros de dossier Halebrune. À utiliser dès qu'on génère, valide, affiche ou recherche un numéro de dossier, dans Batelier, dans Amarre ou dans un test.
+---
+
+# Numéros de dossier
+
+Exemple : `HB-AV-2614-0372-T`
+
+| Morceau | Sens |
+|---|---|
+| `HB` | fixe |
+| `AV` | bassin de départ : `AV` Avaloire, `TB` Trois-Biefs, `ME` Merlande |
+| `2614` | année sur deux chiffres, puis semaine ISO du départ (pas celle de la réservation) |
+| `0372` | compteur par bassin, repart à `0001` chaque 1er janvier |
+| `T` | clé de contrôle |
+
+La clé se calcule avec `scripts/cle.py`, ne la réécris pas. Son alphabet n'a ni I, ni L, ni O : les équipes de quai recopient les numéros au stylo.
+
+## Cas particuliers
+
+- Un séjour déplacé garde son numéro, même si la semaine ne correspond plus.
+- Les dossiers repris de l'ancien logiciel s'écrivent `HB-RAV-...` et n'ont pas de clé. On les accepte tels quels, on ne leur en fabrique pas une.
+- En base on stocke sans les tirets (`HBAV26140372T`), à l'écran toujours avec.
+- La recherche accepte les minuscules et les espaces, et refuse moins de 6 caractères.
+
+Ne jamais se servir du compteur pour des statistiques de ventes, les paniers abandonnés en consomment aussi.

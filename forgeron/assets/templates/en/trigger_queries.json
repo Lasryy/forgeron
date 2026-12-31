@@ -1,0 +1,6 @@
+[
+  {"query": "[TO COMPLETE: direct request, in the user's real words]", "should_trigger": true},
+  {"query": "[TO COMPLETE: indirect request: the same need, without the words of the description]", "should_trigger": true},
+  {"query": "[TO COMPLETE: same words but another need]", "should_trigger": false},
+  {"query": "[TO COMPLETE: neighbouring need that belongs to another skill]", "should_trigger": false}
+]

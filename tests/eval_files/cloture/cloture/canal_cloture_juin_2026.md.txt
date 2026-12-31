@@ -1,0 +1,47 @@
+# canal cloture, export du 15/06/2026
+
+## jeudi 11 juin
+
+**Octave, 09:12**
+question bête. la facture Baltreck en dollars, pour mai je l'ai convertie au taux moyen comme c'est marqué dans la v2, et Maëlle me dit que c'est faux
+
+**Solène, 09:19**
+Elle a raison. On convertit au cours du dernier jour ouvré du mois, plus au taux moyen. L'auditeur nous l'a demandé ce printemps et on n'a pas corrigé la v2.
+
+**Octave, 09:20**
+donc le 29 pour mai
+
+**Solène, 09:20**
+Oui.
+
+**Karim, 09:34**
+pendant qu'on y est, les 10 % pour commenter les écarts au budget c'est fini aussi
+
+**Karim, 09:36**
+en avril le transport a dépassé de 2 600 €, ça faisait 9 %, donc personne n'a rien écrit et Maëlle l'a découvert en comité. maintenant on commente dès qu'on dépasse 5 % ET 2 000 €. il faut les deux, sinon on va finir par commenter les stylos
+
+**Jade, 09:38**
+les stylos sont très surveillés
+
+**Nils, 09:51**
+je mets le script à jour ce midi
+
+## vendredi 12 juin
+
+**Jade, 14:02**
+Solène tu peux me rouvrir mai ? j'ai une facture Tarvoise saisie deux fois
+
+**Solène, 14:10**
+La TVA de mai est partie ?
+
+**Jade, 14:11**
+oui hier matin
+
+**Solène, 14:13**
+Alors non. Une fois la TVA du mois déposée je ne rouvre plus la période, la correction se passe sur le mois suivant. Contre-passe-la en juin.
+
+**Jade, 14:14**
+ok
+
+**Octave, 16:40**
+qui a pris le chargeur de la salle de réunion

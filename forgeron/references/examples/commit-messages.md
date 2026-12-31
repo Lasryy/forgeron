@@ -19,7 +19,7 @@ description: >-
   subject line and a body that explains why. Use when the user asks for a
   commit message, wants to commit, or asks to describe staged changes. Also
   for French requests: message de commit, commiter, décrire les changements.
-  Not for writing PR descriptions or changelogs.
+  Not for release notes or changelogs (see drafting-release-notes).
 license: MIT
 metadata:
   version: "1.2.0"

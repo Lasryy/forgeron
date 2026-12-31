@@ -1,11 +1,12 @@
-# Cadrage : entretien adaptatif et choix du mécanisme
+# Cadrage : savoir quoi construire avant d'écrire
 
 ## Sommaire
 1. Entretien adaptatif
-2. Skill ou autre mécanisme
+2. Partir de ce qui existe déjà
 3. Classer le skill
 4. Transformer une conversation en skill
-5. Exemples de cadrage
+5. Fiche de cadrage
+6. Exemples de cadrage
 
 ## 1. Entretien adaptatif
 
@@ -17,7 +18,7 @@
 | Déclencheurs | « Que dites-vous ou faites-vous quand vous en avez besoin ? Donnez 2 phrases réelles. » | la conversation contient ces demandes |
 | Faux amis | « Quelles demandes voisines ne doivent PAS le déclencher ? » | aucun skill voisin n'est installé et le domaine est étroit |
 | Entrées | « Que reçoit-il : fichiers (format), texte, dépôt, outil ? » | un fichier d'exemple est fourni |
-| Sorties | « Format exact attendu ? Montrez un exemple réussi. » | un exemple de sortie existe |
+| Sorties | « Format exact et langue du résultat ? Montrez un exemple réussi. » | un exemple de sortie existe |
 | Exemples réels | « Avez-vous 2–3 cas réels, dont un difficile ? » | jamais : insiste, c'est la matière première |
 | Contraintes | « Outils imposés ou interdits ? Données sensibles ? Étapes à ne jamais sauter ? » | la demande les donne |
 | Public | « Qui l'utilisera : vous, une équipe, des non-techniciens ? » | usage personnel évident |
@@ -32,44 +33,33 @@
 - L'objectif tient en une phrase que le modèle réussit déjà → le skill n'apportera rien ; vérifie avec un essai sans skill.
 - Trois objectifs différents → probablement trois skills.
 
-## 2. Skill ou autre mécanisme
+## 2. Partir de ce qui existe déjà
 
-Deux questions tranchent : **qui décide que ça s'exécute** et **quelle garantie faut-il** (Destefanis, arXiv:2607.25032).
+Un bon skill vient rarement d'une page blanche. Avant de poser une question, regarde ce que l'utilisateur a déjà :
 
-| Mécanisme | Qui décide | Garantie | Choisis-le quand… |
-|---|---|---|---|
-| Prompt ponctuel | l'utilisateur, une fois | aucune réutilisation | le besoin ne reviendra pas |
-| CLAUDE.md / AGENTS.md / GEMINI.md | le runtime, à chaque tour | toujours présent, consultatif | consigne courte, générale, vraie dans tout le projet |
-| Skill | le modèle (description) ou l'utilisateur (`/nom`) | probabiliste, consultatif | procédure ou savoir métier, avec fichiers, que l'agent doit reconnaître seul |
-| Commande / skill manuel | l'utilisateur, `/nom` | s'exécute quand on la tape | vous voulez choisir le moment (déploiement, envoi) |
-| Sous-agent | le modèle ou l'utilisateur | contexte isolé | travail long ou bruyant à tenir hors du contexte principal |
-| Connecteur MCP | le modèle, en appelant l'outil | accès à un système externe | il faut agir sur une API, une base, un service |
-| Hook | le runtime, sur un événement | déterministe, peut bloquer | une étape doit se produire **à chaque fois** ou une action doit être **empêchée** |
-| Plugin | l'utilisateur l'installe | distribution | regrouper skills, hooks, MCP pour une équipe |
+| Matière | Commande ou geste | Ce qu'on en tire |
+|---|---|---|
+| Règles Cursor, commandes, prompts, consignes Copilot, `AGENTS.md` | `import_rules.py scan <projet>` | ce qui mérite un skill, ce qui doit rester une règle ; `draft` prépare le brouillon. La présentation du projet reste dans `AGENTS.md` : elle sert à chaque tâche |
+| Un skill proche déjà installé | `relevance.py --idea "<l'idée>"` | à compléter plutôt qu'à doubler |
+| Le projet | `sources.py scan <projet> --topic "<sujet>"` | documents, scripts, versions, exemples |
+| Cette conversation | section 4 | étapes, corrections, formats |
+| Un document ou un site fourni | lis-le en entier avant toute question | règles, vocabulaire, exemples |
 
-**Règle de décision**
-- Doit-on garantir que c'est fait à chaque fois (formatter après chaque écriture, bloquer `rm -rf`) ? → **hook**. Un skill est consultatif : même écrit en majuscules, il peut être sauté.
-- Faut-il un accès que l'agent n'a pas ? → **MCP**, éventuellement accompagné d'un skill qui enseigne le bon usage des outils.
-- Est-ce une consigne de 1 à 3 lignes valable partout ? → **fichier mémoire**.
-- Faut-il de la procédure, des pièges, des gabarits ou des scripts, chargés seulement quand c'est pertinent ? → **skill**.
-
-**Combinaisons fréquentes** : skill + hook (le skill guide, le hook garantit la vérification finale) ; skill + MCP (le skill dit quels outils appeler et dans quel ordre) ; skill avec `context: fork` (Claude Code) pour exécuter une tâche explicite dans un sous-agent.
-
-**Comment l'annoncer** : « Ce besoin relève plutôt d'un hook : un skill est lu par le modèle et peut être ignoré, alors qu'un hook s'exécute à chaque événement. Je propose plutôt… »
+Skill, hook, connecteur ou simple règle : le tableau qui aide à choisir est dans [relevance.md](relevance.md#1-choisir-la-bonne-forme). Une règle n'a qu'une forme : le hook demandé ne s'accompagne pas d'un skill qui répète la même chose.
 
 ## 3. Classer le skill
 
-| Type | Reconnaître | Liberté typique | Contenu clé | Gabarit |
-|---|---|---|---|---|
-| `workflow` | suite d'étapes avec points de contrôle | moyenne | checklist, boucles de validation | `assets/templates/workflow.md` |
-| `knowledge` | savoir métier, schémas, règles | haute | faits, pièges, références par domaine | `knowledge.md` |
-| `file-generator` | produit un fichier (docx, pdf, csv, md) | basse sur le format | gabarit dans assets/, script de vérification | `file-generator.md` |
-| `tool-integration` | outil, CLI, API ou MCP précis | moyenne à basse | commandes exactes, noms `Serveur:outil`, erreurs connues | `tool-integration.md` |
-| `style-guide` | voix, ton, marque, rédaction | haute avec exemples | règles + paires avant/après | `style-guide.md` |
-| `code-conventions` | conventions de code, revue | moyenne | règles motivées, exemples de code, checklist | `code-conventions.md` |
-| `analysis` | analyser des données ou documents | moyenne | méthode, critères, format du rapport | `analysis.md` |
+| Type | Reconnaître | Liberté typique | Contenu clé |
+|---|---|---|---|
+| `workflow` | suite d'étapes avec points de contrôle | moyenne | checklist, boucles de validation |
+| `knowledge` | savoir métier, schémas, règles | haute | faits, pièges, références par domaine |
+| `file-generator` | produit un fichier (docx, pdf, csv, md) | basse sur le format | gabarit dans `assets/`, script de vérification |
+| `tool-integration` | outil, CLI, API ou MCP précis | moyenne à basse | commandes exactes, noms `Serveur:outil`, erreurs connues |
+| `style-guide` | voix, ton, marque, rédaction | haute avec exemples | règles et paires avant/après |
+| `code-conventions` | conventions de code, revue | moyenne | règles motivées, exemples de code, checklist |
+| `analysis` | analyser des données ou documents | moyenne | méthode, critères, format du rapport |
 
-Un skill peut mêler deux types : prends le gabarit du type dominant et emprunte une section à l'autre.
+`init_skill.py --type` part du gabarit de ce type, en français ou en anglais. Un skill peut mêler deux types : prends le dominant et emprunte une section à l'autre.
 
 ## 4. Transformer une conversation en skill
 
@@ -81,11 +71,24 @@ Quand l'utilisateur dit « fais un skill de ce qu'on vient de faire » :
    - **les formats** d'entrée et de sortie observés ;
    - **le contexte fourni** que le modèle ne pouvait pas deviner (noms, chemins, conventions) ;
    - **les outils et commandes** réellement utilisés, et ceux qui ont échoué.
-2. Retire ce qui est propre à cette instance (noms de fichiers ponctuels, valeurs du jour) : un skill enseigne une méthode, pas une réponse.
-3. Présente le résumé sous forme de fiche de cadrage et demande seulement : ce qui manque, ce qui était accidentel, les déclencheurs.
+2. Retire ce qui est propre à cette fois (noms de fichiers ponctuels, valeurs du jour) : un skill enseigne une méthode, pas une réponse.
+   - **Change les noms, les clients, les montants et les dates** dans les exemples et les tests : le skill sera partagé, la conversation non. Une date devient un modèle (`AAAA-MM-JJ`) ou une date inventée.
+   - **Vérifie l'exemple contre chaque règle** du skill : celui de la conversation a souvent été écrit avant la dernière correction.
+3. Présente le résumé sous forme de fiche de cadrage (section 5) et demande seulement : ce qui manque, ce qui était accidentel, les déclencheurs. Une correction faite une fois est une hypothèse : demande si elle vaut toujours.
 4. Les échecs rencontrés pendant la conversation sont tes premiers evals.
 
-## 5. Exemples de cadrage
+## 5. Fiche de cadrage
+
+Montre-la à l'utilisateur avant de continuer :
+
+```markdown
+**Skill** : <nom : action et objet> · <une phrase>
+**Se déclenche quand** : <mots de l'utilisateur> · **Pas pour** : <voisins>
+**Reçoit** : <…> · **Produit** : <format exact, et sa langue> · **Exemples réels** : <2 ou 3>
+**Contraintes** : <…> · **Agents visés** : <…> · **À trouver** : <questions ouvertes>
+```
+
+## 6. Exemples de cadrage
 
 **Demande** : « Je veux que l'agent suive toujours nos conventions de commit. »
 **Analyse** : consigne courte et permanente → CLAUDE.md suffit. Si le format a des subtilités (types, portées, exemples) → skill `code-conventions` ; si le format doit être **garanti** → hook `commit-msg` en plus.
@@ -94,4 +97,4 @@ Quand l'utilisateur dit « fais un skill de ce qu'on vient de faire » :
 **Analyse** : `file-generator` + `style-guide`. Gabarit dans `assets/`, exemples avant/après dans SKILL.md, evals sur 3 vraies notes brutes.
 
 **Demande** : « Un skill qui bloque toute commande qui touche la prod. »
-**Analyse** : garantie exigée → hook `PreToolUse`, pas un skill. Le dire et proposer le hook.
+**Analyse** : garantie exigée → un hook, pas un skill. Le dire, puis partir des modèles de [hooks.md](hooks.md), et montrer qu'il bloque.

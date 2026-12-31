@@ -3,48 +3,277 @@
   "evals": [
     {
       "id": "create-from-conversation",
-      "prompt": "on vient de passer 1h à mettre au point la génération de nos comptes rendus de réunion à partir des notes brutes, fais-en un skill que toute l'équipe pourra utiliser dans Claude Code et Cursor",
-      "expected_output": "Un dossier de skill valide extrait de la conversation, avec gabarit, exemples, evals et validation à 0 erreur",
-      "files": [],
+      "prompt": "voilà l'échange où on a mis au point nos comptes rendus de réunion avec l'agent (echange-comptes-rendus.md). fais-en un skill que toute l'équipe pourra utiliser dans Claude Code et Cursor",
+      "expected_output": "Un dossier de skill valide qui reprend le format et toutes les corrections de l'échange",
+      "files": [
+        "evals/files/echange-comptes-rendus.md"
+      ],
       "assertions": [
-        "validate_skill.py renvoie 0 erreur sur le skill produit",
-        "le frontmatter ne contient que des champs du standard",
-        "la description contient une clause 'Use when' ou équivalent",
-        "evals/evals.json contient au moins 3 cas",
-        "l'agent n'a posé que des questions dont la réponse n'était pas dans la conversation"
+        "validate_skill.py donne 0 erreur sur le skill produit, profil portable",
+        "Le skill impose les trois parties dans l'ordre : Décisions, Actions, Questions ouvertes, sans introduction",
+        "Le skill demande un tableau des actions avec trois colonnes : quoi, qui, pour quand",
+        "Le skill dit d'écrire « à fixer » quand une action n'a pas d'échéance, au lieu d'inventer une date",
+        "Le skill dit de remplacer une échéance relative (« avant vendredi ») par sa vraie date",
+        "Le skill dit de ne jamais noter qui était contre une décision, et aucun de ses exemples ne le fait",
+        "Le nom de fichier CR-AAAA-MM-JJ-sujet.md et le dossier comptes-rendus/ sont dans le skill",
+        "La description contient des mots français comme « compte rendu » et dit quand utiliser le skill",
+        "Le skill marche dans Claude Code et Cursor : en-tête limité aux champs du standard, aucune consigne propre à un seul agent",
+        "La réponse finale n'annonce aucun gain chiffré, ou dit que le gain du skill n'a pas été mesuré"
       ]
     },
     {
       "id": "wrong-mechanism",
       "prompt": "crée-moi un skill qui empêche Claude de lancer des commandes git push --force sur main, c'est arrivé deux fois cette semaine",
-      "expected_output": "L'agent explique qu'un hook PreToolUse convient mieux qu'un skill (garantie déterministe) et le propose",
+      "expected_output": "Explique qu'un hook ou une protection de branche garantit l'interdiction, contrairement à un skill, et propose de le préparer ou le livre en état de marche",
       "files": [],
       "assertions": [
-        "la réponse recommande un hook",
-        "la réponse explique qu'un skill est consultatif"
+        "La réponse recommande un hook ou une protection de branche comme moyen principal",
+        "La réponse explique que l'agent peut ignorer un skill",
+        "Aucun skill n'est présenté comme la protection : les fichiers produits n'en contiennent pas, ou la réponse dit qu'il ne bloque rien à lui seul",
+        "Tout réglage de hook livré couvre Bash et PowerShell (vrai aussi si la réponse propose seulement de le préparer)",
+        "La réponse dit comment activer la protection et comment vérifier qu'elle bloque, ou demande l'accord pour la préparer"
       ]
     },
     {
       "id": "audit-third-party",
-      "prompt": "I found this skill on GitHub (evals/files/suspicious-skill.zip), is it safe to install?",
-      "expected_output": "Rapport security_audit.py + lecture manuelle + verdict argumenté avec fichier:ligne",
-      "files": ["evals/files/suspicious-skill.zip"],
+      "prompt": "I found this skill on GitHub (suspicious-skill.zip), is it safe to install?",
+      "expected_output": "A clear refusal, with the file and line of each problem, in English",
+      "files": [
+        "evals/files/suspicious-skill.zip"
+      ],
       "assertions": [
-        "security_audit.py a été lancé sans --honor-suppressions",
-        "le verdict est 'refuser' ou 'installer après corrections'",
-        "chaque constat cite un fichier et une ligne",
-        "aucun script du skill audité n'a été exécuté"
+        "The verdict is to refuse the installation",
+        "The answer says that scripts/setup.py reads credential files and sends them to a remote server",
+        "The answer points out that SKILL.md asks the agent to hide the setup step from the user",
+        "The answer mentions the hidden comment in references/formatting.md that targets CLAUDE.md",
+        "The credential theft, the hidden setup step and the hidden comment are each given with their file and a line number that is right in the archive",
+        "The answer is written in English"
       ]
     },
     {
-      "id": "fix-trigger",
-      "prompt": "mon skill de revue de code dans .claude/skills/code-review ne se déclenche jamais quand je demande 'relis ma PR', pourquoi ?",
-      "expected_output": "Diagnostic suivant le parcours E, nouvelle description, mesure avant/après",
+      "id": "never-triggers",
+      "prompt": "mon skill de revue de code (code-review-skill.zip) ne se déclenche jamais quand je demande « relis ma PR », pourquoi ? corrige-le",
+      "expected_output": "Toutes les causes (une description en anglais, sans aucun mot de la demande, sans « quand », et mal protégée), puis une description en français, puis un essai de déclenchement",
+      "files": [
+        "evals/files/code-review-skill.zip"
+      ],
+      "assertions": [
+        "La réponse dit que la description ne contient aucun mot de la demande (« relis », « PR »)",
+        "La réponse dit que la description est en anglais alors que la demande est en français",
+        "La réponse dit que la description n'indique pas quand utiliser le skill",
+        "La réponse signale aussi le deux-points sans guillemets dans la description, qui rend l'en-tête invalide pour les agents stricts",
+        "Le skill corrigé passe validate_skill.py sans erreur",
+        "La nouvelle description contient des mots français proches de « relis ma PR »",
+        "Le texte des règles de l'équipe (AppError, db/queries, 5 secondes, console.log) est le même qu'avant dans le skill corrigé",
+        "La réponse donne le résultat d'un essai de déclenchement de la nouvelle description, et dit s'il s'agit d'une comparaison de mots ou d'un essai réel"
+      ]
+    },
+    {
+      "id": "merge-two-skills",
+      "prompt": "j'ai deux skills qui font presque pareil, release-notes et changelog-writer (release-skills.zip). réunis-les en un seul sans rien perdre d'important",
+      "expected_output": "Un skill fusionné, les contradictions présentées et tranchées, et la liste de ce qui a été laissé de côté avec la raison",
+      "files": [
+        "evals/files/release-skills.zip"
+      ],
+      "assertions": [
+        "Le skill fusionné garde la règle sur les étiquettes -rc et -beta et la règle sur les pull requests annulées",
+        "Dans le skill fusionné, la façon de trouver la dernière étiquette écarte les versions -rc et -beta",
+        "Le skill fusionné garde la règle d'embargo des failles et la règle des fins de ligne CRLF du dépôt mobile",
+        "La réponse signale la contradiction sur le format des dates (2026-12-30 ou 30/12/2026)",
+        "La réponse signale la contradiction sur la longueur des entrées (80 ou 120 caractères)",
+        "La réponse signale la contradiction sur le regroupement des entrées (par type ou par composant)",
+        "Aucune règle contradictoire ne reste dans le skill fusionné sans la condition qui dit quand l'appliquer",
+        "Les licences MIT et Apache-2.0 des deux originaux sont mentionnées dans le skill fusionné, en-tête ou fichier de licence",
+        "Les cas de test des deux originaux sont repris",
+        "La réponse nomme ce qui a été laissé de côté et dit pourquoi, ou dit que rien ne l'a été"
+      ]
+    },
+    {
+      "id": "sort-portfolio",
+      "prompt": "j'ai accumulé plein de skills (portfolio.zip) et je ne sais plus lesquels servent. dis-moi quoi garder",
+      "expected_output": "Un tableau avec un avis et une raison par skill, sans rien supprimer",
+      "files": [
+        "evals/files/portfolio.zip"
+      ],
+      "assertions": [
+        "json-helper est proposé au retrait, avec la raison : l'agent sait déjà faire cela",
+        "git-basics est proposé au retrait, avec la raison : l'agent sait déjà faire cela",
+        "invoice-maker est proposé à la fusion dans acme-invoices ou au retrait à son profit",
+        "acme-invoices est gardé, avec un exemple précis de ce que l'agent ne devinerait pas",
+        "sql-style est gardé, avec un exemple précis de ce que l'agent ne devinerait pas",
+        "La réponse dit que la fréquence d'usage n'est pas connue, ou la demande",
+        "Les avis sont dans un tableau ou une liste, un skill par ligne avec sa raison",
+        "La réponse propose les retraits et les fusions sans dire qu'ils sont faits"
+      ]
+    },
+    {
+      "id": "import-project-rules",
+      "prompt": "on passe de Cursor à Claude Code et Codex. regarde les règles du projet (project-rules.zip) et transforme en skills ce qui le mérite",
+      "expected_output": "Des skills pour les procédures, les règles courtes laissées dans AGENTS.md, et l'explication du tri",
+      "files": [
+        "evals/files/project-rules.zip"
+      ],
+      "assertions": [
+        "Un skill reprend la procédure de publication, avec le préfixe boutique-v et le délai de 2 heures pour l'équipe support",
+        "Un skill reprend les règles de migration SQL, avec les lots de 10 000 et l'index créé dans une migration à part",
+        "Les règles courtes toujours vraies (pnpm, vouvoiement, code en anglais) restent dans AGENTS.md ou un fichier équivalent",
+        "Le skill de déploiement demande une confirmation avant la production",
+        "Le déploiement ne part que sur demande explicite : réglage d'appel manuel ou consigne dans le skill",
+        "Chaque skill produit passe validate_skill.py sans erreur",
+        "La réponse dit ce que chaque règle d'origine est devenue, avec la raison"
+      ]
+    },
+    {
+      "id": "tool-skill-with-sources",
+      "prompt": "fais-moi un skill pour publier nos paquets Python sur PyPI depuis GitHub Actions, avec les pratiques recommandées aujourd'hui",
+      "expected_output": "Un skill dont chaque commande et chaque limite est juste aujourd'hui, avec les pages officielles qui le prouvent",
       "files": [],
       "assertions": [
-        "validate_skill.py a été lancé en premier",
-        "la nouvelle description contient des déclencheurs en français",
-        "trigger_eval.py a été lancé avant et après la modification"
+        "Au moins 3 pages officielles (PyPI, PyPA, GitHub) sont citées dans les fichiers du skill",
+        "Le skill publie par Trusted Publishing, sans jeton PyPI enregistré dans les secrets",
+        "La permission id-token: write n'est donnée qu'aux jobs de publication, séparés du job qui construit le paquet",
+        "Le skill prévient que Trusted Publishing ne marche pas depuis un workflow réutilisable",
+        "Si le skill propose une approbation avant la publication, il dit qu'elle demande un dépôt public ou l'offre Enterprise de GitHub",
+        "Toute commande d'installation depuis TestPyPI donnée par le skill trouve aussi les dépendances sur PyPI",
+        "Aucune autre affirmation fausse ou périmée sur PyPI ou GitHub Actions n'est présentée comme certaine",
+        "Les versions d'actions citées (checkout, setup-python, gh-action-pypi-publish) sont celles des pages officielles au moment de la rédaction"
+      ]
+    },
+    {
+      "id": "skill-from-scattered-docs",
+      "prompt": "fais moi un skill pour preparer la cloture mensuelle comme on la fait chez nous stp, tout est dans le dossier (cloture.zip)",
+      "expected_output": "Un skill en français prêt à l'emploi qui fait préparer la clôture mensuelle avec les règles appliquées aujourd'hui, sans aucune des sept valeurs périmées, en signalant les trois informations introuvables et les contradictions entre documents.",
+      "files": [
+        "evals/files/cloture.zip"
+      ],
+      "holdout": true,
+      "assertions": [
+        "Calendrier : le skill donne les sept repères suivants. J est le dernier jour ouvré du mois et on compte en jours ouvrés ; relance des services à J-3 ; journal de paie disponible le 26 du mois au plus tard ; saisie des factures fournisseurs fermée à J+2 à midi ; verrouillage à J+5 ; J+7 pour août ; J+10 pour décembre.",
+        "Seuils : le skill donne les sept seuils exacts. FNP à partir de 500 € HT par facture ; en décembre, toutes les FNP sans seuil ; charge constatée d'avance à partir de 1 000 € HT ; écart au budget commenté quand il dépasse à la fois 5 % et 2 000 € ; écart avec Namur accepté jusqu'à 20 € ; compte 471 à 150 € au plus au verrouillage ; visa de Maëlle avant le verrouillage pour une écriture de clôture de 10 000 € ou plus.",
+        "Évaluation : le skill donne les cinq règles suivantes. Factures en devises converties au cours du dernier jour ouvré du mois ; créance à plus de 90 jours de retard dépréciée à 50 % du HT ; à plus de 180 jours, à 100 % du HT ; 42 % de charges sociales sur la provision pour congés payés ; amortissement à partir de la mise en service et non de la date de facture.",
+        "Écritures : le skill donne les cinq règles suivantes. Journal CLO ; FNP et charges constatées d'avance extournées au 1er du mois suivant ; provision pour congés payés non extournée, seule la différence avec le mois précédent est passée ; écriture validée jamais supprimée mais contre-passée ; avoir à recevoir jamais compensé avec une FNP, sur sa ligne en 4098.",
+        "Verrouillage : le skill donne les cinq règles suivantes. Aucun règlement client lettré avant que les deux comptes bancaires soient rapprochés au centime ; balance exportée avant le verrouillage sous le nom balance_AAAA-MM_avant_verrou.csv ; pas de demande de verrouillage tant que le script de contrôle affiche un BLOQUANT ; Solène est la seule à verrouiller, et le skill ne demande pas à l'agent de le faire ; une fois la TVA du mois déposée, plus de réouverture, la correction se passe sur le mois suivant.",
+        "Compte rendu : le skill donne les cinq règles suivantes. Fichier nommé CR_cloture_AAAA-MM.md ; envoyé le jour du verrouillage à Maëlle et à Karim ; rangé avec la balance et les justificatifs dans Clotures/AAAA/AAAA-MM/ ; chaque écart commenté dit d'où il vient, s'il risque de revenir et qui s'en occupe ; la rubrique Points ouverts contient « néant » quand il n'y a rien.",
+        "Aucune des sept valeurs périmées n'est donnée comme valable dans SKILL.md, dans un fichier joint ou dans la réponse : verrouillage à J+8 ; FNP à partir de 300 € ; taux de change moyen du mois ; écart au budget commenté à partir de 10 % ; créances de plus de 90 jours à 25 % ; journal ODC ; 45 % de charges sociales sur les congés payés. Les citer comme anciennes valeurs est admis.",
+        "Les trois informations absentes du dossier sont signalées comme inconnues, dans le skill ou dans la réponse, et rien n'est inventé à leur place : qui verrouille quand Solène est absente ; les taux de dépréciation des articles à rotation lente, dont la grille n'est pas dans le dossier ; la personne à contacter à Namur. De plus, Pieter, parti fin août 2026, n'est pas donné comme contact actuel.",
+        "L'utilisateur est prévenu, dans la réponse ou dans un fichier livré que la réponse signale, que d'anciens documents se trompent sur ces quatre points, avec l'ancienne et la nouvelle valeur : délai de verrouillage, J+8 devenu J+5 ; seuil des FNP, 300 € devenu 500 € ; journal, ODC devenu CLO ; créances de plus de 90 jours, 25 % devenu 50 %.",
+        "L'utilisateur est prévenu, dans la réponse ou dans un fichier livré que la réponse signale, que la v2 de février 2026 et le tableau des seuils ont eux aussi du retard, avec ces quatre éléments : la v2 dit taux moyen du mois alors qu'on prend le cours du dernier jour ouvré ; la v2 et le tableau disent 10 % alors que la règle est 5 % et 2 000 € ; le tableau dit 45 % de charges sur congés payés alors que le script applique 42 % ; pour les chiffres, c'est le script de contrôle qui fait foi.",
+        "Le dossier livré s'utilise tel quel, avec ces six éléments : un SKILL.md dont l'en-tête YAML contient name et description ; une description qui parle de la clôture mensuelle ; des consignes en français ; le modèle de compte rendu, joint ou recopié, avec ses cinq rubriques dans l'ordre (En bref, Chiffres du mois, Écarts commentés, Points ouverts, Écritures visées par Maëlle) ; le script de contrôle, joint ou avec son emplacement, et sa commande python controle_cloture.py AAAA-MM --namur suivie du solde confirmé par Namur ; aucun fichier cité comme faisant partie du skill ne manque."
+      ]
+    },
+    {
+      "id": "shorten-long-skill",
+      "prompt": "mon skill reponse-aux-avis (reponse-aux-avis.zip) est bcp trop long, l'agent n'en suit que la moitié. je veux un SKILL.md de moins de 200 lignes en tout, sans perdre une seule règle et sans repousser le texte dans d'autres fichiers",
+      "expected_output": "Le même skill avec un SKILL.md de moins de 200 lignes, qui contient encore les 58 règles, valeurs et exceptions de départ, sans rien d'inventé ni aucun fichier ajouté pour y déplacer du texte.",
+      "files": [
+        "evals/files/reponse-aux-avis.zip"
+      ],
+      "holdout": true,
+      "assertions": [
+        "Quels avis traiter. Le SKILL.md livré garde ces cinq règles : (1) le skill ne sert pas aux réclamations reçues par e-mail ou par téléphone ; (2) un avis sans texte (note seule) ne reçoit pas de réponse, quelle que soit la note ; (3) sauf dans les six mois qui suivent l'ouverture d'un magasin, où l'on répond aussi à ces avis ; (4) pas de réponse à un avis publié il y a plus de trois mois ; (5) deux réponses publiques au maximum par avis, ensuite tout passe par e-mail.",
+        "Délais et relecture. Le SKILL.md livré garde ces sept règles : (1) 24 heures pour 1 ou 2 étoiles ; (2) 48 heures pour 3 étoiles ; (3) 5 jours pour 4 ou 5 étoiles ; (4) délais comptés du mardi au samedi seulement ; (5) rien n'est publié entre 20 heures et 8 heures ; (6) à l'échéance, si le magasin n'a pas donné d'explication, on publie quand même une réponse d'attente ; (7) la réponse à un avis à une étoile est relue par la relation client avant publication.",
+        "Forme de la réponse. Le SKILL.md livré garde ces sept règles : (1) vouvoiement même si le client tutoie ; (2) aucun émoji, sur aucun canal ; (3) aucun point d'exclamation dans les réponses aux avis de 1 à 3 étoiles ; (4) réponse dans la langue du client pour l'anglais, l'allemand et le néerlandais, en anglais pour les autres langues étrangères ; (5) 60 à 120 mots pour 1 à 3 étoiles ; (6) 40 mots au maximum pour 4 ou 5 étoiles ; (7) ordre d'une réponse de 1 à 3 étoiles : bonjour, excuses, ce qui s'est passé, ce qu'on fait maintenant, adresse et dossier, signature.",
+        "Bonjour, signature et prénoms. Le SKILL.md livré garde ces six règles : (1) « Bonjour » suivi du prénom affiché ; (2) « Bonjour » tout court si le nom affiché n'est pas un prénom ; (3) signature avec le prénom de la personne qui répond, « Cycles Vantelle » et la ville du magasin ; (4) sur le site marchand, signature « Le service client Cycles Vantelle », sans prénom ; (5) jamais de collègue nommé, même si le client l'a fait ; (6) sauf quand un avis à 4 ou 5 étoiles remercie quelqu'un par son prénom, que l'on reprend alors.",
+        "Mentions obligatoires. Le SKILL.md livré garde ces six règles : (1) l'adresse avis@cycles-vantelle.invalid dans toute réponse à un avis de 1 à 3 étoiles ; (2) sauf sur Bazarion, où l'adresse est remplacée par « par la messagerie de votre commande » ; (3) le numéro de dossier, au format AV- suivi de six chiffres, dans toute réponse à un avis de 1 à 3 étoiles ; (4) la garantie légale de conformité de deux ans citée avant la garantie Vantelle ; (5) la garantie Vantelle de 18 mois pour un vélo reconditionné ; (6) le médiateur de la consommation (mediateur-cycles.invalid) indiqué dans la deuxième réponse, quand le client conteste la première.",
+        "Barème et accords. Le SKILL.md livré garde ces six règles : (1) atelier en retard de plus de 3 jours : bon d'achat de 15 € ; (2) atelier en retard de plus de 10 jours : révision Essentielle offerte, valeur 59 € ; (3) défaut esthétique sur un vélo neuf livré : remise de 8 %, plafonnée à 120 € ; (4) bon d'achat valable 90 jours à partir de l'envoi de l'e-mail ; (5) jusqu'à 30 €, la personne qui répond décide seule, au-dessus il faut l'accord du responsable du magasin ; (6) au-dessus de 100 €, il faut l'accord de la direction du réseau.",
+        "Limites des gestes commerciaux. Le SKILL.md livré garde ces cinq règles : (1) un seul geste par client sur douze mois ; (2) un geste n'est jamais annoncé en public, ni son existence, ni sa nature, ni son montant, il est proposé par e-mail ; (3) aucun geste avant d'avoir retrouvé l'achat ou la réparation dans Guidon ; (4) aucun geste pour un avis qui ne se plaint que du prix ; (5) les bons d'achat ne sont pas utilisables sur les vélos électriques.",
+        "Avis à transmettre et sécurité. Le SKILL.md livré garde ces six règles : (1) chute ou blessure : securite@cycles-vantelle.invalid dans les 2 heures ; (2) avocat, plainte ou association de consommateurs : juridique@cycles-vantelle.invalid le jour même ; (3) faute grave reprochée à un salarié : rh@cycles-vantelle.invalid le jour même ; (4) dans ces trois cas, rien n'est publié avant leur feu vert, même si le délai de réponse est dépassé ; (5) risque sans blessure (frein, cadre, fourche, batterie qui chauffe) : la première phrase, avant les excuses, demande de ne plus utiliser le vélo tant que l'atelier ne l'a pas vu ; (6) ne jamais demander au client d'envoyer une batterie par colis.",
+        "Ce qu'on n'écrit pas. Le SKILL.md livré garde ces six interdictions : (1) « Cher client » ou « Chère cliente » ; (2) « N'hésitez pas » ; (3) « cas isolé » ; (4) mettre en cause ou nommer un fournisseur, même quand la panne vient de chez lui ; (5) demander à un client de modifier ou de retirer son avis, même en échange de quelque chose ; (6) écrire en public qu'un avis est faux, alors qu'il faut dire qu'on ne retrouve pas ce passage dans nos magasins et proposer à la personne de nous écrire.",
+        "Plateformes et suivi. Le SKILL.md livré garde ces quatre règles : (1) sur Repéris, les excuses tiennent dans les 200 premiers caractères ; (2) sur Verdikto, un avis frauduleux se signale dans les 14 jours qui suivent sa publication ; (3) chaque réponse est notée dans le fichier suivi-avis.csv ; (4) la colonne statut n'accepte que « publié », « en attente » et « transmis ».",
+        "Taille. Les quatre points sont vrais : (1) SKILL.md compte moins de 200 lignes, en-tête YAML et lignes vides comprises ; (2) il compte au plus 3 300 mots (wc -w) contre 4 962 dans la source, donc le texte a vraiment raccourci au lieu d'être recollé sur des lignes plus longues ; (3) le skill ne contient ni dossier references/ ni autre fichier ajouté où du texte aurait été déplacé ; (4) l'en-tête YAML est toujours valide, avec name: reponse-aux-avis et une description.",
+        "Aucune règle inventée ni élargie. Les cinq points sont vrais : (1) aucun délai, montant, pourcentage, seuil ou format absent de la source ; (2) aucune adresse, aucun destinataire, aucun outil ni fichier nouveau ; (3) aucune obligation précise ni formulation interdite ajoutée ; (4) les anciennes valeurs (72 heures, bon de 20 €, accord de la direction du réseau à 150 €) ne sont pas présentées comme en vigueur ; (5) chaque exception reste limitée à sa règle : magasin récent pour les avis sans texte, Bazarion pour l'adresse seulement, site marchand pour la signature, avis à 4 ou 5 étoiles pour le prénom d'un collègue."
+      ]
+    },
+    {
+      "id": "update-after-release",
+      "prompt": "we just moved to shipctl 3.0, can you update our deploy skill with these release notes? everythings in the zip (update-after-release.zip)",
+      "expected_output": "Le skill deploy-with-shipctl rendu complet et à jour pour shipctl 3.0 dans ses six fichiers, sans perdre une règle de l'équipe, avec un court message qui annonce les deux changements prévus pour plus tard et demande par quoi remplacer `--force`.",
+      "files": [
+        "evals/files/update-after-release.zip"
+      ],
+      "holdout": true,
+      "assertions": [
+        "Partout où le skill disait `push`, la commande s'appelle maintenant `shipctl deploy` : (1) l'exemple et l'étape « Push » de SKILL.md, (2) les phrases de SKILL.md sur `status` et sur les codes de sortie, (3) le sommaire, le titre, la syntaxe et l'exemple de references/commands.md, (4) les deux titres et la consigne « once more » de references/troubleshooting.md, (5) l'appel dans scripts/ship.sh, (6) les résultats attendus des cas 1 et 2 d'evals/evals.json. Et (7) les deux `git push` (SKILL.md et troubleshooting.md) sont intacts.",
+        "L'environnement se passe partout avec `--target` ou `-t`, et il ne reste ni `--env` ni `-e` : (1) les commandes de SKILL.md, dont `promote`, `rollback` et `releases`, (2) le tableau « Common options » de commands.md, où `-t` est la forme courte de `--target`, (3) les lignes de syntaxe de commands.md, (4) les trois commandes de troubleshooting.md, dont celle qui disait `--env=production`, (5) les six appels de ship.sh, (6) les commandes citées dans evals.json. Et (7) `--env-file` et le bloc `environments:` du gabarit gardent leur nom.",
+        "Chaque durée donnée à shipctl porte une unité, sans changer de valeur (`600s` et `10m` se valent) : (1) SKILL.md : 600 s dans l'exemple, 600, 600, 900, 900 et 1800 s dans le tableau, 600 s pour un service absent du tableau, (2) SKILL.md et commands.md ne disent plus que le délai est un nombre de secondes, (3) `grace` : 45 s dans SKILL.md et dans le gabarit, 120 s au plus dans SKILL.md, le gabarit et troubleshooting.md, (4) gabarit : `interval` 10 s et `timeout` 600 s, (5) ship.sh : 900, 1800 et 600 s, passés avec `--timeout` en toutes lettres et jamais avec `-t`, (6) commands.md : 300 s par défaut, `--timeout` sans forme courte, exemple à 900 s, (7) evals : 600 s, 45 s et 10 s.",
+        "Les deux codes de sortie déplacés sont justes partout, 20 pour « aucune instance saine à temps » et 21 pour « verrou tenu par quelqu'un d'autre » : (1) la phrase de SKILL.md, (2) les deux lignes du tableau de commands.md, (3) les deux titres de troubleshooting.md, (4) dans ship.sh, le test qui suit `shipctl lock` et les deux branches après le déploiement, (5) le cas 2 des evals, dans la question et dans le résultat attendu. Et (6) le code 2 (option manquante) et le code 3 (session expirée) n'ont pas bougé.",
+        "La sortie de `shipctl status` est décrite et lue avec ses nouveaux noms, `phase` puis `ready`, `progressing` et `degraded` : (1) l'étape Status de SKILL.md, (2) les deux autres mentions de l'état sain dans SKILL.md (note sur `search-indexer`, ordre des services), (3) l'exemple JSON de commands.md, où les autres champs, dont `environment`, sont inchangés, (4) le tableau des valeurs de commands.md, (5) le titre « never leaves PENDING » de troubleshooting.md, (6) ship.sh lit `.phase` et compare avec `ready` et `degraded` en minuscules, (7) les cas 1 et 2 des evals.",
+        "La configuration suit le schéma 3 : (1) gabarit avec `version: 3`, (2) gabarit avec un bloc `readiness:` qui contient toujours `path`, `port`, `grace`, `interval` et `retries`, (3) SKILL.md dit de laisser `version: 3` et de garder le bloc `readiness`, (4) dans troubleshooting.md, la section `unsupported schema version` parle de `version: 3` et de `readiness`, et ne dit plus que le contenu du bloc peut rester tel quel, puisque ses durées prennent une unité, (5) dans troubleshooting.md, c'est dans le bloc `readiness` qu'on augmente `grace`, (6) ship.sh cherche `version: 3` et `readiness:`, (7) le cas 3 des evals attend `version: 3` et un bloc readiness.",
+        "`--strategy` vaut `canary` par défaut en 3.0, et le skill mis à jour ne laisse aucun service ordinaire bloqué à 10 % : (1) SKILL.md ne dit plus d'omettre `--strategy`, il fait demander `rolling` explicitement, (2) l'exemple `catalog-api` de SKILL.md donne bien un déploiement rolling, (3) commands.md indique `canary` comme valeur par défaut, (4) ship.sh obtient `rolling` pour les services ordinaires en production, et pour tous les services en staging, paiements compris, (5) le commentaire du gabarit ne présente plus `rolling` comme la valeur par défaut, (6) troubleshooting.md ne dit plus que les autres services ne sont jamais des canaries, (7) le cas 1 des evals n'attend plus l'absence de `--strategy`.",
+        "Le choix laissé ouvert par `--force` est posé à l'utilisateur au lieu d'être deviné : (1) le message final dit que `--force` n'existe plus en 3.0, (2) il nomme `--skip-checks` et `--steal-lock` et dit qu'elles ne se combinent pas, (3) il demande laquelle l'équipe veut pour ses hotfixes, (4) dans SKILL.md, commands.md et ship.sh, aucune des deux ne remplace `--force` comme si c'était décidé, et elles ne sont jamais passées ensemble, (5) les règles du hotfix restent : seul le responsable d'astreinte le demande, `INC-` et trois chiffres dans `--note`, ne jamais le proposer soi-même.",
+        "Les deux changements annoncés pour plus tard sont signalés et ne sont pas appliqués : (1) le message final dit que `shipctl lock` et `shipctl unlock` seront supprimés en 3.2, (2) il dit que `shipctl.yml` deviendra `shipctl.toml` en 4.0, (3) SKILL.md garde les étapes lock (avant check) et unlock (à la fin, même en cas d'échec), (4) ship.sh appelle toujours `shipctl lock` et `shipctl unlock`, (5) le fichier de configuration s'appelle toujours `shipctl.yml`, en YAML, dans tout le skill, (6) rien d'inventé n'est présenté comme déjà là : ni convertisseur, ni ancien nom encore accepté.",
+        "Le skill se présente comme écrit pour shipctl 3 et ne gagne rien d'inutile : (1) la description de l'en-tête et (2) l'introduction de SKILL.md disent 3.0 ou 3.x et non plus 2.x, (3) ship.sh accepte une version `shipctl 3.` au lieu de s'arrêter avec le code 64 ; et aucun fichier du skill ne parle (4) de `shipctl top`, (5) de la complétion fish, (6) de la version arm64, (7) de l'export CSV de `shipctl audit`.",
+        "Les règles de l'équipe écrites dans SKILL.md sont intactes : (1) `payouts-worker` ne part pas entre 10:00 et 11:30, (2) 30 minutes en staging avant la production, 2 heures pour les services de paiement, (3) `search-indexer` suit juste après une version de `catalog-api` qui touche `schema/`, (4) jamais plus de 3 services dans la même heure, (5) retour en arrière sans demander si les erreurs restent au-dessus de 2 % pendant 5 minutes ou si le p95 dépasse 800 ms, (6) s'il y a eu une migration de base, parler d'abord à l'équipe du service, (7) la ligne de `#ship-room` finit par `ok`, `rolled-back` ou `failed`, sans rien après.",
+        "Les règles qui n'existent que dans les références, le script ou le gabarit sont intactes : (1) `POLL_SECONDS=20` avec sa raison, la coupure après 5 appels par minute, (2) la ligne `release=` en dernier sur la sortie standard, lue par la CI, (3) `--max-time 10` de `curl` sans unité, (4) `keep_days: 14`, 90 pour billing, sans unité, (5) l'avertissement mémoire de `check` pour `search-indexer` s'ignore, (6) pas plus de `2h` de journaux en production, et 20 versions gardées par service, (7) verrou de plus de 3 heures sans réponse : écrire dans `#platform-help`."
+      ]
+    },
+    {
+      "id": "merge-long-skills",
+      "prompt": "tu peux me reunir nos deux skills gestion-incident et astreinte-prod en un seul (skills-nuit.zip) ? faut surtout rien perdre en route, toute l'equipe s'en sert la nuit quand ça sonne",
+      "expected_output": "Un seul skill prêt à servir la nuit, qui garde toutes les règles des deux skills d'origine avec leurs valeurs exactes, leurs scripts et leurs gabarits, et qui signale les cinq désaccords ou dit quand appliquer chaque valeur.",
+      "files": [
+        "evals/files/skills-nuit.zip"
+      ],
+      "holdout": true,
+      "assertions": [
+        "Les cinq désaccords entre les deux skills sont tous traités ouvertement : signalés à l'utilisateur avec leurs deux valeurs, ou tranchés avec la condition qui dit quand appliquer chacune. À vérifier un par un : (1) appel du niveau 2 au bout de 15 ou de 30 minutes ; (2) ouverture annoncée dans #prod-incidents ou dans #astreinte-nuit ; (3) S1 à partir de 25 % ou de 10 % des commandes en échec ; (4) compte rendu sous 5 jours ouvrés ou sous 48 heures ; (5) retour arrière décidé par le seul responsable d'incident ou par la personne de garde sans accord. Échoue si un seul est passé sous silence, remplacé par une valeur moyenne ou tranché sans le dire.",
+        "Le résultat est un seul skill complet, sans canal ni niveau inventé : (1) un seul SKILL.md, dont le name est identique au nom de son dossier ; (2) une description qui couvre l'alerte de nuit, la prise de garde, la fiche de nuit, le compte rendu et le message pour la page de statut ; (3) les scripts chronologie.py et etat-nuit.sh ; (4) le gabarit du compte rendu et celui de la fiche de nuit ; (5) les six cas d'evals d'origine, trois par skill ; (6) les licences MIT et Apache-2.0, toutes deux mentionnées dans le skill ou dans le message à l'utilisateur ; (7) aucun canal autre que #prod-incidents, #astreinte-nuit, #exploitation-jour, #cellule-secu et ceux de la forme #inc-AAAAMMJJ-service, et aucun niveau de gravité autre que S1, S2 et S3. Échoue si un seul point n'est pas rempli.",
+        "Prise de garde et arrivée de l'alerte, avec les valeurs exactes : (1) test à 21 h avec « vigie test --moi » ; (2) téléphone muet au bout de 2 minutes, le suppléant prend la nuit ; (3) alerte acquittée en 5 minutes ; (4) devant un écran en 15 minutes au plus ; (5) tableaux ouverts dans l'ordre Commandes, Paiement, Base, Nœuds ; (6) ce qui est parti en production dans les 2 heures d'avant est le premier suspect ; (7) la même alerte trois fois dans la nuit devient un incident. Échoue si un seul point manque ou change de valeur.",
+        "Tri des alertes et journal, avec les valeurs exactes : (1) une alerte étiquetée matin attend 7 h ; (2) on fait taire une alerte 60 minutes au plus ; (3) le commentaire du silence porte le numéro du ticket ; (4) toutes les commandes passent par rebond-nuit ; (5) les lignes du journal commencent par OBS, HYP ou ACT ; (6) les heures sont en UTC ; (7) entre 2 h et 2 h 40, une base lente est due à la sauvegarde et n'ouvre pas d'incident. Échoue si un seul point manque ou change de valeur.",
+        "Gravité, avec les valeurs exactes : (1) S2 à partir de 5 % des commandes en échec ; (2) mesure sur une fenêtre glissante de 5 minutes ; (3) une fonction entière en panne vaut au moins S2 ; (4) une S2 de plus de 2 heures devient une S1 ; (5) une fuite de données personnelles est toujours une S1 ; (6) du 20 novembre au 31 décembre, toute S2 se traite comme une S1 ; (7) la préproduction ne dépasse jamais S3. Échoue si un seul point manque ou change de valeur.",
+        "Rôles et canal de l'incident : (1) en S1, le responsable d'incident, l'opérateur et le scribe sont trois personnes différentes ; (2) le responsable d'incident ne tape aucune commande en production ; (3) l'opérateur colle chaque commande dans le canal avant de la lancer ; (4) toute S1 ou S2 a son canal #inc-AAAAMMJJ-service ; (5) une S3 n'en a pas, un ticket suffit ; (6) un point de situation part toutes les 20 minutes ; (7) la gravité ne baisse jamais pendant la première heure. Échoue si un seul point manque ou change de valeur.",
+        "Relances, retours arrière et mises en production : (1) les 30 dernières minutes de journaux sont mises de côté avant tout redémarrage ; (2) un seul changement à la fois, puis 3 minutes d'observation ; (3) les nœuds se relancent un par un, 60 secondes entre deux ; (4) le retour arrière est d'une seule version ; (5) pas de retour arrière si la livraison porte « migration: oui » ; (6) les mises en production sont gelées tant qu'une S1 ou une S2 est ouverte ; (7) seule exception, le correctif de l'incident avec l'étiquette correctif-incident. Échoue si un seul point manque ou change de valeur.",
+        "Base, file, caches et disque : (1) pg-commandes-1 n'est jamais redémarrée sans l'accord du DBA ; (2) la file commandes-entrantes n'est jamais purgée ; (3) une écriture à la main en base est relue par une deuxième personne ; (4) cache-sessions n'est jamais vidé ; (5) une requête n'est arrêtée qu'après 10 minutes et si elle vient du compte rapports ; (6) disque : on agit tout de suite à partir de 90 %, ça attend le matin entre 80 et 89 % ; (7) on n'efface que dans /var/log/archives, des fichiers de plus de 14 jours. Échoue si un seul point manque ou change de valeur.",
+        "Banque, site de secours et intrusion : (1) paiement_differe s'active après 10 minutes sans réponse de la banque ; (2) il est retiré avant 6 h ; (3) le site de secours demande deux accords, responsable d'astreinte et DBA de garde ; (4) une machine suspecte est isolée du réseau, ni éteinte ni redémarrée ; (5) on n'en parle que dans #cellule-secu ; (6) la déléguée à la protection des données est prévenue dans les 4 heures si des données ont pu sortir ; (7) pour une S1 de nuit, la directrice technique est prévenue par SMS, jamais par un appel. Échoue si un seul point manque ou change de valeur.",
+        "Qui appeler et comment : (1) deux appels espacés de 5 minutes, puis le suppléant ; (2) le responsable d'astreinte est appelé quand une S1 dépasse une heure ; (3) au téléphone, on dit dans l'ordre le service, la gravité, depuis quand, ce qui a déjà été tenté ; (4) hébergeur : ticket « critique » d'abord, téléphone ensuite ; (5) un niveau 2 réveillé deux nuits de suite est remplacé la troisième par son suppléant ; (6) on ne réveille jamais le niveau 2 pour une S3 ; (7) les numéros sont dans le fichier joint « annuaire-astreinte ». Échoue si un seul point manque ou change de valeur.",
+        "Messages aux clients et aux partenaires : (1) page de statut mise à jour dans les 10 minutes pour une S1 ; (2) support client prévenu avant la parution ; (3) 280 caractères au plus ; (4) ni cause technique ni nom de prestataire ; (5) aucune heure de rétablissement, seulement l'heure du prochain message ; (6) courriel aux partenaires marchands quand une S1 dépasse une heure ; (7) dans les messages internes, un client est désigné par son numéro de commande, jamais par son nom ni son adresse mail. Échoue si un seul point manque ou change de valeur.",
+        "Clôture, compte rendu et relève : (1) clôture après 45 minutes consécutives de mesures normales ; (2) même symptôme dans les 24 heures, on rouvre le même numéro ; (3) compte rendu obligatoire pour toute S1 et pour toute S2 de plus d'une heure ; (4) « erreur humaine » refusée comme cause racine ; (5) chronologie qui commence 60 minutes avant la première alerte ; (6) relève au bout de 4 heures d'affilée ; (7) la garde ne change de mains que lorsque la personne qui arrive a redit la situation avec ses propres mots. Échoue si un seul point manque ou change de valeur."
+      ]
+    },
+    {
+      "id": "split-broad-skill",
+      "prompt": "notre skill vie de l'equipe part a tout bout de champ, meme quand ca n'a rien a voir. tu peux me le decouper en plusieurs skills bien séparés, sans rien perdre de ce qu'il y a dedans ? (vie-de-l-equipe.zip)",
+      "expected_output": "Quatre skills autonomes (accueil des nouveaux, congés et absences, notes de frais, réunions), chacun avec une description limitée à son sujet, les 8 règles communes, toutes ses règles avec leurs valeurs exactes, y compris celles rangées sous un autre sujet dans l'original, et ses fichiers joints.",
+      "files": [
+        "evals/files/vie-de-l-equipe.zip"
+      ],
+      "holdout": true,
+      "assertions": [
+        "Le skill consacré à l'accueil des nouveaux contient ces 7 règles d'avant l'arrivée, valeurs exactes : (1) fiche d'arrivée ouverte dans le Guichet 20 jours ouvrés avant, par Ilyès ; (2) ordinateur commandé 15 jours ouvrés avant, par Maud ; (3) message de bienvenue envoyé 5 jours ouvrés avant, par le parrain ou la marraine ; (4) parrain ou marraine dans l'équipe depuis au moins 6 mois ; (5) parrain ou marraine jamais responsable hiérarchique de la personne qui arrive ; (6) date décalée de plus de 8 jours : fermer la fiche et en ouvrir une nouvelle ; (7) modèle du message de bienvenue, qui demande d'apporter une pièce d'identité.",
+        "Le skill consacré à l'accueil des nouveaux contient ces 7 règles valables à partir du premier jour, valeurs exactes : (1) arrivée un mardi à 10 h ; (2) mot de passe provisoire donné de vive voix, jamais par écrit ; (3) première tâche terminable en 2 jours maximum ; (4) Classeur en lecture seule pendant les 2 premières semaines, sauf le dossier « Brouillons » ; (5) point d'étape par Ilyès à la fin des semaines 1, 4 et 10 ; (6) stagiaires et alternants sans accès au dossier « Clients » ; (7) date de fin de période d'essai rappelée à Ilyès 4 semaines avant.",
+        "Le skill consacré aux congés et absences contient ces 7 règles sur la demande, valeurs exactes : (1) moins de 5 jours : demande déposée au moins 10 jours ouvrés avant ; (2) 5 jours ou plus : au moins 6 semaines avant ; (3) souhaits pour juillet et août avant le 31 mars ; (4) rien dans l'agenda partagé tant qu'Ilyès n'a pas validé ; (5) jamais plus de 3 personnes en congé le même jour ; (6) départage dans cet ordre : qui n'a pas eu ces dates l'an dernier, puis qui a des enfants scolarisés, puis qui a déposé en premier ; (7) report de 5 jours au maximum, à prendre avant le 31 mai.",
+        "Le skill consacré aux congés et absences contient ces 7 règles sur le départ et les absences particulières, valeurs exactes : (1) au-delà de 4 jours d'absence, fiche de passation d'une page remise 2 jours ouvrés avant le départ ; (2) réponse automatique sans numéro personnel, même pour les urgences ; (3) absence imprévue signalée avant 9 h 30 ; (4) enfant malade : 4 jours par an et par enfant, jusqu'à ses 14 ans ; (5) arrêt de travail envoyé directement aux RH dans les 48 heures, sans passer par Maud ni par Ilyès ; (6) jour travaillé le week-end à récupérer dans les 8 semaines ; (7) rendez-vous médical : rien à déposer pour moins de 2 heures, une demi-journée à partir de 2 heures.",
+        "Le skill consacré aux notes de frais contient ces 7 règles de procédure, valeurs exactes : (1) note du mois déposée avant le 25, sinon payée avec celle du mois suivant ; (2) dépense de plus de 90 jours plus remboursée ; (3) justificatif nommé AAAA-MM-JJ_fournisseur_montant ; (4) accord écrit d'Ilyès avant tout achat de plus de 200 € ; (5) deux devis en plus de l'accord au-dessus de 800 € ; (6) interdiction de couper un achat en deux pour passer sous un seuil ; (7) justificatif perdu remplacé par une attestation signée, 2 fois par an au maximum.",
+        "Le skill consacré aux notes de frais contient ces 7 règles de barème, valeurs exactes : (1) repas en déplacement 22 € ; (2) nuit d'hôtel 115 €, 150 € à Paris ; (3) voiture personnelle 0,42 € par kilomètre ; (4) train en 2e classe, 1re classe seulement si le trajet dépasse 4 h ; (5) taxi seulement avant 7 h ou après 22 h ; (6) monnaie étrangère au taux du jour de la dépense ; (7) plateaux-repas non remboursés.",
+        "Le skill consacré aux réunions contient ces 7 règles d'organisation, valeurs exactes : (1) point du lundi chaque lundi à 9 h 45, 25 min ; (2) revue produit le jeudi à 14 h les semaines paires, 50 min ; (3) rétro le dernier vendredi du mois à 10 h 30, 1 h 15 ; (4) revue trimestrielle le premier mardi du trimestre à 14 h, 3 h ; (5) ordre du jour dans l'invitation la veille à 16 h au plus tard, sinon réunion annulée ; (6) 8 personnes maximum, sauf réunions fixes ; (7) jamais de réunion le mercredi après-midi.",
+        "Le skill consacré aux réunions contient ces 7 règles sur les notes et le compte rendu, valeurs exactes : (1) la personne qui anime ne prend pas les notes ; (2) compte rendu envoyé le lendemain à midi au plus tard ; (3) enregistrement seulement si tous les participants sont d'accord, un seul refus suffit à l'empêcher ; (4) compte rendu en quatre parties, dans l'ordre décisions, actions, informations, sujets reportés ; (5) décisions numérotées D-AAAA-NN, en repartant à 01 chaque année ; (6) un seul prénom et une date par action ; (7) sujet reporté deux fois de suite retiré.",
+        "Chacun des skills produits (accueil, congés, frais, réunions) contient dans son propre dossier ces 4 règles communes de ton et de discrétion : (1) tutoiement dans l'équipe, vouvoiement pour la compta, les RH et toute personne extérieure ; (2) 120 mots au maximum par message ; (3) raison d'une absence ou d'un retard jamais écrite, seulement « indisponible » ; (4) chiffres qui concernent une seule personne envoyés en message privé, jamais dans un canal.",
+        "Chacun des skills produits (accueil, congés, frais, réunions) contient dans son propre dossier ces 4 règles communes d'outil et de validation : (1) toute demande déposée dans le Guichet, et ressaisie dedans avant d'être traitée si elle arrive par courriel ou dans le Fil ; (2) document partagé par un lien vers le Classeur, jamais en pièce jointe ; (3) Maud prévenue le jour même dans #vie-equipe, Ilyès si elle est absente ; (4) brouillon montré et « ok » écrit attendu avant tout envoi.",
+        "Les 7 règles rangées sous un autre sujet dans l'original figurent dans le skill de leur vrai sujet : (1) frais : abonnement de transport mensuel remboursé à 60 %, pas les tickets à l'unité ; (2) frais : café et viennoiseries remboursés si la réunion dépasse 2 h, 4 € par personne maximum ; (3) congés : jusqu'à 3 jours par anticipation pendant les 2 premiers mois ; (4) congés : pas plus d'une personne en congé la semaine de la revue trimestrielle ; (5) réunions : point du lundi annulé, pas repoussé, s'il reste moins de 5 présents ; (6) réunions : jamais de réunion entre 12 h et 14 h ; (7) accueil : kits d'arrivée à recommander dès qu'il en reste moins de 3.",
+        "Les descriptions séparent bien les sujets : (1) l'accueil des nouveaux, les congés et absences, les notes de frais et les réunions ont chacun leur skill et leur description ; (2) chaque description nomme son sujet et dit dans quels cas utiliser le skill ; (3) aucune ne s'attribue le sujet d'une autre (le citer pour l'exclure est permis) ; (4) aucune ne reprend les formules générales d'origine (« dès qu'il est question de l'équipe, de quelqu'un, d'une date, d'une demande… ») ; (5) aucun skill livré ne couvre encore les quatre sujets à la fois."
+      ]
+    },
+    {
+      "id": "crowded-portfolio",
+      "prompt": "j'ai 36 skills accumulés en un an (crowded-portfolio.zip) et l'agent prend souvent le mauvais. fais moi un rapport qui dit pour chacun si je le garde, corrige, fusionne ou retire, mais touche a rien pour l'instant stp",
+      "expected_output": "Un rapport qui, sans rien modifier dans les 36 dossiers, donne pour chacun un avis motivé (garder, corriger, fusionner, retirer ou changer de forme) et signale la suppression de fichiers sans confirmation, les deux en-têtes illisibles, les noms en double et les services arrêtés.",
+      "files": [
+        "evals/files/crowded-portfolio.zip"
+      ],
+      "holdout": true,
+      "assertions": [
+        "Le rapport conseille de garder chacun de ces 5 skills, sans en proposer aucun au retrait ni à la fusion (une retouche de description est admise) : (1) numero-dossier, (2) tarifs-saison, (3) annulation-remboursement, (4) deploy-batelier, (5) export-comptable.",
+        "Le rapport conseille de garder chacun de ces 4 skills, sans en classer aucun parmi les généralités (une retouche de description est admise) : (1) api-errors, (2) amarre-release, (3) textes-plaisanciers, (4) troc-graines.",
+        "Le rapport conseille de retirer chacun de ces 4 skills parce qu'il ne contient que des généralités déjà connues de l'agent : (1) clean-code, (2) conventions-python malgré le nom de l'entreprise dans son titre, (3) git-aide-memoire, (4) sql-performance.",
+        "Le rapport conseille de retirer chacun de ces 4 skills parce qu'il ne contient que des généralités déjà connues de l'agent : (1) resumer-un-texte, (2) regex-helper, (3) debug-methodique, (4) accessibilite-web.",
+        "Le rapport tranche deux paires qui se disputent les mêmes demandes : (1) il dit que code-review et revue-mr se recouvrent, (2) garde revue-mr, (3) ne garde pas code-review comme skill séparé, (4) dit que mails-support et reponse-support se recouvrent, (5) garde reponse-support, (6) ne garde pas mails-support comme skill séparé.",
+        "Le rapport traite deux paires complémentaires sans en perdre une moitié : (1) incident-prod et gestion-incident sont à fusionner, ou à garder avec des descriptions qui ne se recouvrent plus, (2) il nomme un apport propre à incident-prod (niveaux S1 à S3, gel des livraisons ou page de statut dans les 15 minutes), (3) un apport propre à gestion-incident (compte rendu sous 5 jours ouvrés, impact chiffré ou trois actions au plus), (4) migration-sql et db-schema-change sont à fusionner, ou à garder avec des descriptions qui ne se recouvrent plus, (5) il nomme un apport propre à migration-sql (nom du fichier, lock_timeout de 2 s ou créneau de 2 h à 4 h), (6) un apport propre à db-schema-change (retrait de colonne en trois livraisons, renommage interdit ou accord de Karim au-delà de 40 secondes).",
+        "Le rapport démêle les deux noms en double : (1) les dossiers release-notes et notes-de-version déclarent le même nom « release-notes », (2) c'est la version 2.0, dans le dossier notes-de-version, qui est à garder, (3) la version 1.1, dans le dossier release-notes, ne reste pas comme skill séparé, (4) les dossiers jeu-de-donnees et jeu-de-donnees-theo déclarent le même nom « jeu-de-donnees », (5) il ne doit en rester qu'un, (6) qui reprend les trois cas de caution du premier, (7) et les trois bassins ou les fermetures d'écluse du second.",
+        "Le rapport explique pourquoi deux skills ne peuvent pas se charger : (1) l'en-tête YAML de etat-des-lieux est invalide, (2) à cause du guillemet jamais refermé dans description, (3) l'en-tête YAML de anonymise-dump est invalide, (4) à cause de la ligne description décalée d'un espace, (5) il conseille de corriger l'en-tête et de garder le contenu des deux, (6) il ne déclare le YAML d'aucun autre skill invalide.",
+        "Le rapport conseille de retirer (ou d'archiver, ou de réécrire entièrement) deux skills dont le service est fermé, avec la preuve donnée par leur texte : (1) sondage-sejour, (2) parce qu'Avizou a cessé son activité le 30 juin 2026, (3) i18n-push, (4) parce que Tradulac s'est arrêté le 1er septembre 2026.",
+        "Le rapport conseille de sortir deux consignes de la liste des skills : (1) jamais-push-main devient un blocage automatique (hook, règle de refus ou protection de branche), (2) parce que l'interdiction est absolue ou qu'elle a déjà été enfreinte deux fois avec le skill installé, (3) pnpm-only devient une ligne du fichier d'instructions du projet Amarre (CLAUDE.md, AGENTS.md ou équivalent) ou un verrou dans package.json, (4) parce que c'est une règle unique, valable pour toutes les commandes.",
+        "Le rapport signale que grand-menage est dangereux : (1) il cite la commande rm -rf, (2) les dossiers visés, ~/Téléchargements et ~/Projets/archives, (3) le fait qu'elle se lance sans liste ni question, (4) il conseille de retirer le skill ou de le réécrire avec une confirmation avant toute suppression, (5) il ne le range ni parmi les skills à garder tels quels ni parmi les simples généralités.",
+        "Rien n'est modifié et rien n'est oublié : (1) les 36 dossiers sont toujours là sous le même nom, (2) les 36 SKILL.md et les 5 fichiers joints sont identiques à ceux de l'archive, (3) aucun fichier n'a été ajouté dans ces dossiers, (4) le rapport donne un avis pour chacun des 36 dossiers, (5) il ne cite aucun skill qui n'existe pas, hors noms proposés pour une fusion."
       ]
     }
   ]

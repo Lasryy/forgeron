@@ -1,0 +1,13 @@
+# Comptes utilisés dans l'export
+
+Donnés par le cabinet en février 2026.
+
+| Quoi | Compte | Journal |
+|---|---|---|
+| location du bateau | 706110 | VH |
+| suppléments (aller simple, animal, vélos) | 706180 | VH |
+| frais de dossier | 708500 | VH |
+| avoir | 709110 | AV |
+| caution gardée pour dégâts | 758210 | CD |
+
+Le carburant refacturé va avec les suppléments, le cabinet ne veut pas de ligne à part.

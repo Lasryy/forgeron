@@ -1,0 +1,26 @@
+---
+name: incident-prod
+description: Incident en production sur Batelier ou Amarre. À utiliser quand quelque chose est cassé, lent ou en alerte en prod.
+---
+
+# Incident en production
+
+| Niveau | Quand | Qui prévenir |
+|---|---|---|
+| S1 | relève du samedi bloquée, ou paiements en échec depuis plus de 5 min | téléphone d'astreinte, puis Karim si personne ne décroche en 10 min |
+| S2 | un seul quai touché, ou Amarre inutilisable | `#quai-prod` |
+| S3 | le reste | un ticket, ça attend le lendemain |
+
+Entre deux niveaux, prendre le plus grave et redescendre après.
+
+1. geler les livraisons, `make gel`
+2. un mot sur la page de statut dans les 15 minutes, même pour dire qu'on cherche
+3. chercher
+
+À ne pas faire :
+
+- relancer le worker `cautions` sans avoir mis sa file en pause, il rejoue tout
+- couper Vigie pour avoir la paix
+- corriger en base à la main sans l'écrire dans le fil
+
+C'est fini au bout de 30 minutes sans alerte. Penser à `make degel`, on l'a oublié deux fois.

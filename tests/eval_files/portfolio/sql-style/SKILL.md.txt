@@ -1,0 +1,13 @@
+---
+name: sql-style
+description: >-
+  Applique le style SQL de l'équipe data (CTE nommées, tables dbt, pas de SELECT *).
+  À utiliser quand l'utilisateur écrit, relit ou colle une requête SQL, même sans
+  demander de mise en forme.
+---
+# Style SQL
+
+- Une CTE par étape, nommée par son contenu (`commandes_payees`), jamais `cte1`.
+- Référence les tables avec `{{ ref('…') }}`, jamais le nom physique `prod.dwh_…`.
+- Exclus toujours les comptes de test : `WHERE NOT is_test_account`.
+- Les montants sont en centimes dans `fct_orders` : divise par 100 à l'affichage.

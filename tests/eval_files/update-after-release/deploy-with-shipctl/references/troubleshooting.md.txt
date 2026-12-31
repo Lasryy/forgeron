@@ -1,0 +1,58 @@
+# When a deploy goes wrong
+
+Notes we took along the way. Add yours, with the month if it helps.
+
+## `push` exits with 4
+
+No instance answered before the timeout. The new release is there but gets no
+traffic, so take the time to read the logs:
+
+    shipctl logs billing-api --env=production --since 15m
+
+Look for the first error, what comes after it is mostly noise.
+
+- A variable is missing. It goes in `deploy/secrets.env`, and it's up to the team
+  that owns the service to add it, not to you.
+- The service is only slow to start. Raise `grace` in the `healthcheck` block (not
+  above 120) and run `push` once more. This is the only case where we do that.
+- Anything else: roll back.
+
+Don't go for a longer timeout instead. We did in March and lost 40 minutes.
+
+## `push` exits with 5
+
+Someone else is working on the same service. This tells you who, and since when:
+
+    shipctl lock --show storefront -e production
+
+Ask them. If the lock is more than 3 hours old and they don't answer, post in
+`#platform-help`, the platform team can remove it.
+
+## `unsupported schema version`
+
+`shipctl.yml` doesn't say `version: 2`. It happens with files copied from an old
+repository: those say `version: 1` and their `healthcheck` block is called `probe`.
+Change both, what is inside the block can stay.
+
+## `status` never leaves PENDING
+
+After 15 tries it's nearly always the team's quota. `shipctl quota <team>` shows it.
+Only the platform team can raise it.
+
+## A canary that stays at 10 % (April)
+
+Nobody ran `promote`. It can only be `billing-api` or `payouts-worker`: we don't pass
+`--strategy` for the other services, so they are never canaries.
+
+## `image not found`
+
+Once it's built, a new tag can take another 4 minutes to show up in the registry.
+Run `check` again a bit later. If there is still nothing 10 minutes after the
+`git push`, the build has failed.
+
+## The session expires half-way (September)
+
+Exit code 3, usually at the last step, and then the lock stays behind. Once the
+person has logged in again, release it by hand:
+
+    shipctl unlock storefront -e production

@@ -1,0 +1,32 @@
+# Config for one service. Copy it to the root of the repository as shipctl.yml
+# and replace everything between double underscores.
+version: 2
+
+service: __SERVICE__
+team: __TEAM__                # billing, catalog or search
+image: registry.brackenlode.invalid/__TEAM__/__SERVICE__
+
+environments:
+  staging:
+    replicas: 1
+  production:
+    replicas: 3               # minimum, one per zone
+
+resources:
+  cpu: 250m
+  memory: 512Mi               # ask the platform team before going over 1Gi
+
+# no HTTP port? remove this block
+healthcheck:
+  path: /healthz
+  port: 8080
+  grace: 45                   # seconds, 120 at most
+  interval: 10                # seconds
+  retries: 3
+
+deploy:
+  timeout: 600                # only used when nobody passes --timeout
+  # strategy: rolling         # that's the default anyway
+
+logs:
+  keep_days: 14               # 90 for billing services, finance needs them

@@ -1,0 +1,24 @@
+---
+name: db-schema-change
+description: Change the Batelier database schema safely. Use for any schema change, new column, dropped column or rename.
+metadata:
+  owner: theo
+---
+
+# Changing the schema
+
+We never roll the schema back, so no down migration. If it goes wrong, write another one.
+
+Dropping a column takes three releases: stop writing it, stop reading it, drop it. Not two,
+because the old web keeps running on the other docks while we watch Saint-Ourse.
+
+Renaming is forbidden. Add the new column, copy, then drop the old one as above.
+
+Before opening the MR:
+
+1. run it on the anonymised dump
+2. paste how long it took. Over 40 seconds, Karim has to agree first
+3. look for the table in the `export_*` views. If it is there, tell Inès 3 days before, her monthly
+   numbers depend on it
+
+Enum values are only added at the end of the list, the app stores the position.

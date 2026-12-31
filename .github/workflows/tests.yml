@@ -1,0 +1,59 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: ${{ matrix.os }}, Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, python: "3.9" }    # oldest supported version
+          - { os: ubuntu-24.04, python: "3.12" }
+          - { os: ubuntu-24.04, python: "3.15" }
+          - { os: windows-latest, python: "3.9" }
+          - { os: windows-latest, python: "3.15" }
+          - { os: macos-latest, python: "3.15" }
+    env:
+      PYTHONUTF8: "0"             # the scripts must cope with the default encoding of the system
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Tests of the scripts
+        run: python tests/run.py
+
+  skill:
+    name: Forgeron passes its own checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python forgeron/scripts/validate_skill.py forgeron --strict
+      - run: python forgeron/scripts/lint_quality.py forgeron --min 90
+      - run: python forgeron/scripts/security_audit.py forgeron
+      - run: python forgeron/scripts/eval_kit.py check forgeron --strict
+      - run: python forgeron/scripts/sources.py check forgeron --max-age 3650   # their age is checked before each release, not on each push
+      - run: python forgeron/scripts/package_skill.py forgeron --dry-run

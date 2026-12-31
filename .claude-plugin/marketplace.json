@@ -1,0 +1,20 @@
+{
+  "name": "forgeron",
+  "owner": { "name": "Lasryy", "url": "https://github.com/Lasryy" },
+  "metadata": {
+    "description": "Forgeron, the skill that creates, sources, tests, merges, audits and sorts your Agent Skills."
+  },
+  "plugins": [
+    {
+      "name": "forgeron",
+      "source": "./",
+      "strict": false,
+      "skills": ["./forgeron"],
+      "description": "Creates, improves, tests, merges, audits and installs Agent Skills, with a source behind every fact. Instructions in French, triggers in French and English.",
+      "version": "2.0.0",
+      "license": "MIT",
+      "homepage": "https://github.com/Lasryy/forgeron",
+      "keywords": ["skills", "agent-skills", "skill-creator", "evals", "security", "merge"]
+    }
+  ]
+}

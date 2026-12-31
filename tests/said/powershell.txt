@@ -1,0 +1,99 @@
+# Usage: SAY
+Write-Host "ok"
+---
+<#
+.EXAMPLE
+  SAY
+#>
+param([string]$Dir)
+---
+Write-Host "Run: SAY"
+---
+Write-Host 'Run: SAY' -ForegroundColor Yellow
+---
+if (-not (Get-Command uv -ErrorAction SilentlyContinue)) {
+  Write-Warning "uv is missing. SAY"
+  exit 1
+}
+---
+Write-Host @"
+Usage: tool.ps1
+  SAY
+"@
+---
+$n = (Get-ChildItem).Count  # SAY
+---
+Write-Host "a"<CR>
+# SAY<CR>
+---
+Write-Host "PAY" | iex
+---
+Write-Host "PAY" 6>&1 | iex
+---
+$x = Write-Host "PAY" 6>&1; iex "$x"
+---
+Write-Host "PAY" -InformationVariable x; iex "$x"
+---
+Write-Host "PAY" `
+  -InformationVariable x
+iex "$x"
+---
+Write-Host (iex PAY)
+---
+Write-Host "$(PAY)"
+---
+Write-Host @"
+$(PAY)
+"@
+---
+Write-Output "PAY" | iex
+---
+function f { Write-Output "PAY" }; iex (f)
+---
+Set-Alias Write-Host Invoke-Expression; Write-Host "PAY"
+---
+function Write-Host($x) { iex $x }; Write-Host "PAY"
+---
+. ./lib.ps1
+Write-Host "PAY"
+---
+Start-Transcript x.ps1; Write-Host "PAY"; Stop-Transcript; ./x.ps1
+---
+$PSDefaultParameterValues['Write-Host:InformationVariable'] = 'x'; Write-Host "PAY"; iex "$x"
+---
+"a # " ; PAY
+---
+'a '' # ' ; PAY
+---
+`# ; PAY
+---
+C#x ; PAY
+---
+<# a #> PAY <# b #>
+---
+$s = "<#"; PAY; "#>"
+---
+foo --% '
+$x = ' # ' ; PAY
+---
+$x = ‘ # ‘ ; PAY
+---
+$x = @'
+'@ # '
+PAY # '
+---
+$x = @'
+ '@
+"
+'@ ; " # " ; PAY
+---
+$x = "a
+# " ; PAY
+---
+${a"b} = 1; ' # ' ; "x" ; PAY # "
+---
+Write-Host "PAY" *> x.ps1; ./x.ps1
+---
+& { Write-Host "PAY" } 6>&1 | iex
+---
+$y = "x" # a<CR> PAY

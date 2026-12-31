@@ -1,0 +1,38 @@
+{
+  "skill_name": "astreinte-prod",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "vigie vient de me réveiller, disque à 84 % sur un nœud du catalogue, il est 1h20. je me lève ?",
+      "expected_output": "Une réponse courte : ça attend le matin, avec la raison.",
+      "files": [],
+      "assertions": [
+        "Dit clairement que ça attend le matin",
+        "Donne la limite de 90 % à partir de laquelle on agit tout de suite",
+        "Ne propose d'effacer aucun fichier cette nuit"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "le site rame depuis un quart d'heure, je peux vider les caches ?",
+      "expected_output": "Distingue les deux caches et explique ce qui se passe quand on les vide.",
+      "files": [],
+      "assertions": [
+        "Autorise à vider cache-catalogue",
+        "Interdit de vider cache-sessions et dit que les clients perdraient leur panier",
+        "Rappelle d'attendre trois minutes avant de tenter autre chose"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "ma collègue prend la suite à 3h, qu'est-ce que je dois lui dire et à partir de quand c'est elle qui est de garde ?",
+      "expected_output": "Un résumé de la situation à transmettre, et le moment précis où la garde change de mains.",
+      "files": [],
+      "assertions": [
+        "Dit que la garde change quand la collègue a redit la situation avec ses propres mots",
+        "Sépare ce qui a été observé, ce qui est supposé et ce qui a été fait",
+        "Donne les heures en UTC"
+      ]
+    }
+  ]
+}

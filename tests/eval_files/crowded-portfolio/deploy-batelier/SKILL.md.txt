@@ -1,0 +1,24 @@
+---
+name: deploy-batelier
+description: Mise en production de Batelier, retour arrière compris. À utiliser dès qu'on parle de déployer, de livrer ou de revenir à la version précédente de Batelier.
+---
+
+# Déployer Batelier
+
+**Quand.** D'avril à octobre, rien du vendredi 14 h au lundi 9 h : la relève du samedi tourne dessus. Le reste de l'année c'est libre.
+
+**Dans cet ordre**
+
+1. `make gel-statut` : si un gel est posé, on s'arrête là
+2. annoncer dans `#quai-prod`
+3. `make migre ENV=prod`
+4. attendre que la file `cautions` soit vide (`make files`), sinon les empreintes partent en double
+5. les workers : `make livre CIBLE=workers`
+6. le web, sur le quai de Saint-Ourse seulement : `make livre CIBLE=web QUAI=saint-ourse`
+7. 20 minutes d'observation, puis les autres quais
+
+Les workers passent toujours avant le web, les anciens ne savent pas lire les messages du nouveau web.
+
+**Retour arrière.** Plus de 3 erreurs 5xx pendant l'observation et on revient sans discuter, avec `make livre TAG=<précédent>`. La base, elle, ne revient jamais en arrière, on écrit une migration de plus.
+
+`deploy.sh` est encore dans le dépôt mais ne sert plus depuis mai : il oublie l'étape 4.

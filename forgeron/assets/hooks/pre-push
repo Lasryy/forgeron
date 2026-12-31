@@ -1,0 +1,18 @@
+#!/bin/sh
+# Git hook that refuses every push to a protected branch, whoever starts it and however the command is written.
+# Git gives one line per branch or tag to send: name here, commit here, name on the server, commit on the server.
+# To be switched on once in each clone:  git config core.hooksPath .githooks
+
+protected="main master"   # a pattern works too: "main release/*"
+set -f                    # these patterns are for branches, not for the files of this folder
+
+while read -r local_name local_commit server_name server_commit; do
+  for branch in $protected; do
+    case "$server_name" in
+      refs/heads/$branch)
+        echo "Envoi vers ${server_name#refs/heads/} refusé : ouvre une demande de fusion." >&2
+        exit 1 ;;
+    esac
+  done
+done
+exit 0

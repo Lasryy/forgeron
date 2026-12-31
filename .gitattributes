@@ -1,0 +1,10 @@
+# Fins de ligne LF partout, même sur un clone Windows : un SKILL.md ou un script
+# Python en CRLF casse les shebangs et rend les archives différentes d'un poste à l'autre.
+* text=auto eol=lf
+
+*.png   binary
+*.jpg   binary
+*.ico   binary
+*.woff2 binary
+*.zip   binary
+*.skill binary

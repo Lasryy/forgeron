@@ -1,0 +1,18 @@
+---
+name: release-notes
+version: 1.1
+description: Rédige la note de version de Batelier à partir des MR fusionnées. À utiliser quand on demande la note de version, le changelog ou « quoi de neuf ».
+---
+
+# Note de version de Batelier
+
+Février 2026.
+
+Partir des MR fusionnées depuis le dernier tag. Trois parties, dans cet ordre : Nouveautés, Corrections, Technique.
+
+- 20 lignes au plus
+- une phrase par ligne, au présent
+- chaque ligne finit par son ticket, `(HBR-123)`
+- pas de nom de plaisancier ni de numéro de dossier
+
+Envoi le jeudi dans `#quai-prod`.
