@@ -39,6 +39,8 @@ def main() -> int:
             if code != 0:
                 failed += 1
                 print(output)
+                if os.environ.get("GITHUB_ACTIONS"):          # shown on the page of the run: its log asks for an account
+                    print(f"::error title={name}::" + output.strip()[-3500:].replace("%", "%25").replace("\r", "").replace("\n", "%0A"))
     print(f"{total} tests, {failed} file(s) failing")
     return 1 if failed or not files else 0
 
