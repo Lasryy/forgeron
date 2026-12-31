@@ -178,15 +178,16 @@
     draw();
   }
 
-  // Tools: filter by any word of the row, or by the everyday words listed in data-words.
+  // Tools: filter by any word of the row, or by the everyday words listed in data-words. The commands kept for developers come in the same order.
   const find = $("#find-tool");
   if (find) {
     const plain = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-    const rows = $$(".tool").map((el) => [el, plain(`${el.textContent} ${el.dataset.words || ""}`)]);
+    const runs = $$(".run");
+    const rows = $$(".tools li").map((el, n) => [el, runs[n], plain(`${el.textContent} ${el.dataset.words}`)]);
     find.addEventListener("input", () => {
       const words = plain(find.value).split(/\s+/).filter(Boolean);
       let shown = 0;
-      rows.forEach(([el, text]) => { el.hidden = !words.every((w) => text.includes(w)); shown += !el.hidden; });
+      rows.forEach(([el, run, text]) => { el.hidden = run.hidden = !words.every((w) => text.includes(w)); shown += !el.hidden; });
       $("#no-tool").hidden = shown > 0;
     });
   }

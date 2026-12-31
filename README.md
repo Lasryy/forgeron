@@ -23,7 +23,7 @@
   <a href="#install">Install</a> ·
   <a href="#just-ask">Just ask</a> ·
   <a href="#what-changes-with-forgeron">What changes</a> ·
-  <a href="#the-tools">Tools</a> ·
+  <a href="#the-tools-forgeron-uses-for-you">Tools</a> ·
   <a href="#what-it-does-not-promise">Limits</a> ·
   <a href="forgeron/CHANGELOG.md">Changelog</a>
 </p>
@@ -36,6 +36,8 @@ It works with Claude Code, Codex, Cursor, Gemini CLI, Antigravity, GitHub Copilo
 
 ## Install
 
+One method is enough. Except for claude.ai, your machine also needs [Python 3.9 or later](https://www.python.org/downloads/): your agent uses it to run the tools of Forgeron. All you do is ask.
+
 **Claude Code** 2.1.275 or later, inside a session:
 ```text
 /plugin install forgeron --marketplace Lasryy/forgeron
@@ -47,7 +49,7 @@ npx skills add Lasryy/forgeron -g
 ```
 Without `-g`, it is installed for the open project only.
 
-**By hand**, with nothing but Python:
+**By hand**, if the other methods do not suit you:
 ```bash
 git clone --depth 1 https://github.com/Lasryy/forgeron.git
 cd forgeron
@@ -76,9 +78,9 @@ In Codex, start your request with `$forgeron`, or with `$skill-name` for another
 
 ## What changes with Forgeron
 
-- **Nothing is quietly written from memory.** Every value, command or limit points to a source in `sources.json`, or is marked "to be checked" in the skill itself. `sources.py read` reads the exact text of a page, with its limits and conditions. `sources.py check --online` compares every quote with its page, then finds what has aged: pages gone or rewritten, outdated versions, packages that do not exist.
-- **It says whether a skill is worth it.** Need, gain, triggering, overlap, cost, freshness: a score with its range, where each criterion is measured, declared, estimated or unknown. When a skill is the wrong shape, it suggests something else: a command that runs automatically (hook), with two models ready to adapt, access to a service (connector) or a plain rule.
-- **It merges with no hidden loss.** Every original rule, value, file and test is looked for in the result. A dropped rule has a written reason. It compares words, not meaning: run the tests of both originals too.
+- **Nothing is quietly written from memory.** Every value, command or limit points to a source in `sources.json`, or is marked "to be checked" in the skill itself. Forgeron reads the exact text of the pages, with their limits and conditions. Ask it to check the sources of a skill: it compares every quote with its page, then finds what has aged: pages gone or rewritten, outdated versions, packages that do not exist.
+- **It says whether a skill is worth it.** Need, gain, triggering, overlap, cost, freshness: a score with its range, where each criterion is measured, declared, estimated or unknown. When a skill is the wrong shape, it suggests something else: a command that runs automatically (hook), with two models that it adapts to your case, access to a service (connector) or a plain rule.
+- **It merges with no hidden loss.** Every original rule, value, file and test is looked for in the result. A dropped rule has a written reason. This check compares words, not meaning: so Forgeron also runs the tests of both originals again, with your consent.
 - **It measures before it concludes.** A gain is only announced with at least 6 different cases, kept for the end and never used to fix the skill, and less than a 5% chance of being luck. Otherwise it says "probable gain", "already known" or "inconclusive".
 - **It sorts your installed skills**, including those whose description Claude Code dropped without telling you.
 
@@ -95,9 +97,9 @@ It never started by mistake on the 30 neighbouring requests.
 
 The quality of the work is not proven yet. A first trial of 14 requests, with a working version of 2.0, showed no clear gain with Sonnet 5.6: 108 checks passed out of 113 with Forgeron, and already 104 out of 112 with no skill at all. The measure on new requests is still to be done.
 
-## The tools
+## The tools Forgeron uses for you
 
-The skill uses them for you. They also work on their own, or in continuous integration: Python 3.9+, nothing else to install. Each has a `--help`, and most have a `--json`.
+You have nothing to run: just ask. The agent picks the tool and answers in plain words.
 
 | Script | Purpose |
 |---|---|
@@ -118,20 +120,29 @@ The skill uses them for you. They also work on their own, or in continuous integ
 | `package_skill.py` | builds the `.skill` archive |
 | `install_skill.py` | installs, lists, removes and restores, for eight agents |
 
+<details>
+<summary>For developers: run them yourself, or in continuous integration</summary>
+
+They need Python 3.9 or later, and nothing else to install. Each has a `--help`, and most have a `--json`. Every command is in the [documentation](https://lasryy.github.io/forgeron/#tools).
+
 ```bash
 python3 forgeron/scripts/relevance.py --installed                # sort your skills
 python3 forgeron/scripts/security_audit.py downloaded-skill.zip  # before installing
 python3 forgeron/scripts/merge_skills.py compare skill-a skill-b # should they be one?
 ```
 
+</details>
+
 ## What it does not promise
 
 - **The audit does not prove that a skill is safe.** It looks for known signs of danger, and lists what it could not read: you still have to read the skill yourself.
 - **A good score does not prove that a skill helps.** Only a comparison with and without it does, for the agent and model you tested.
-- **The free triggering test is an approximation.** The `live` mode really runs Claude Code, and uses your plan or your credit.
+- **The free triggering test is an approximation.** The real test does run Claude Code, and uses your plan or your credit: Forgeron asks for your consent first.
 - **Some steps need a fresh agent** that saw nothing of the work: a subagent, or another session. Without one, Forgeron says so and marks the result as biased.
 
 ## Check Forgeron itself
+
+Only if you change Forgeron, or want to check it yourself:
 
 ```bash
 python3 tests/run.py                                          # every test

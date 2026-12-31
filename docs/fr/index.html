@@ -58,11 +58,12 @@
           <div class="cmd"><pre><code>git clone --depth 1 https://github.com/Lasryy/forgeron.git
 cd forgeron
 python3 forgeron/scripts/install_skill.py add forgeron --agent claude-code codex cursor</code></pre></div>
-          <p class="small">Python 3.9 ou plus, rien d'autre. Sous Windows, écris <code>py -3</code> si <code>python3</code> ne répond pas.</p></div>
+          <p class="small">Si les autres méthodes ne te conviennent pas. Sous Windows, écris <code>py -3</code> si <code>python3</code> ne répond pas.</p></div>
         <div class="pane"><h3>claude.ai</h3>
           <p class="small">Télécharge <a href="https://github.com/Lasryy/forgeron/releases/latest/download/forgeron.skill">forgeron.skill</a>. Dans claude.ai, ouvre Plugins, puis Ajouter → Télécharger un plugin, et choisis ce fichier. L'exécution de code doit être activée dans les réglages.</p>
           <p class="small">Ton menu dit encore « Personnaliser » ? Passe par Compétences → + → Créer une compétence → Télécharger une compétence.</p></div>
       </div>
+      <p class="small">Une seule méthode suffit. Sauf pour claude.ai, il faut aussi <a href="https://www.python.org/downloads/">Python 3.9 ou plus</a> sur ta machine : ton agent s'en sert pour lancer les outils de Forgeron. Toi, tu n'as qu'à demander.</p>
     </div>
     <svg viewBox="0 0 640 520" role="img" aria-label="Une enclume noire, sur laquelle une page SKILL.md vient d'être forgée">
       <g transform="rotate(-5 330 150)">
@@ -224,7 +225,7 @@ C'est pour Claude Code et Cursor.</code></pre></div>
     </div>
     <div>
       <h3>Et dans six mois</h3>
-      <p><code>sources.py check --online</code> signale les pages disparues, les citations qu'une page ne dit pas, ou plus, les versions dépassées et les paquets qui n'existent pas. Donne-lui des notes de version avec <code>--changes</code> : il liste les passages qui citent un nom retiré ou modifié, et montre à part ce qui est annoncé pour plus tard. Une valeur ou un comportement qui change se relit à la main.</p>
+      <p>Demande-lui de vérifier les sources d'un skill : il signale les pages disparues, les citations qu'une page ne dit pas, ou plus, les versions dépassées et les paquets qui n'existent pas. Donne-lui les notes de version d'un outil : il liste les passages qui citent un nom retiré ou modifié, et montre à part ce qui est annoncé pour plus tard. Une valeur ou un comportement qui change ne porte pas toujours de nom : pour ceux-là, il relit les notes en entier, et peut en manquer.</p>
     </div>
   </div>
 </section>
@@ -246,7 +247,7 @@ C'est pour Claude Code et Cursor.</code></pre></div>
         <div><dt>Coût</dt><dd><i style="width:100%"></i></dd><dd>10/10 · mesuré</dd></div>
         <div><dt>Fraîcheur</dt><dd><i style="width:40%"></i></dd><dd>2/5 · estimé</dd></div>
       </dl>
-      <p class="note" style="margin-top:20px">Résultat réel de <code>relevance.py</code> sur un petit skill de facturation, utilisé chaque semaine.</p>
+      <p class="note" style="margin-top:20px">Avis réel de Forgeron sur un petit skill de facturation, utilisé chaque semaine.</p>
     </div>
     <div>
       <div class="scroll"><table class="stack">
@@ -259,7 +260,7 @@ C'est pour Claude Code et Cursor.</code></pre></div>
           <tr><td>Retirer</td><td>jamais utilisé en 90 jours, ou l'agent réussit aussi bien sans lui</td></tr>
         </tbody>
       </table></div>
-      <p style="margin-top:22px">Au-delà d'une centaine de skills installés, bien moins avec un ancien modèle, Claude Code retire en entier la description des moins utilisés, sans te prévenir. <code>relevance.py --installed</code> te dit lesquels.</p>
+      <p style="margin-top:22px">Au-delà d'une centaine de skills installés, bien moins avec un ancien modèle, Claude Code retire en entier la description des moins utilisés, sans te prévenir. Demande à Forgeron de trier tes skills : il te dit lesquels.</p>
     </div>
   </div>
 </section>
@@ -287,9 +288,9 @@ C'est pour Claude Code et Cursor.</code></pre></div>
       → garde-en une, ou écris quand chacune s'applique
 
 1 erreur(s) : la fusion n'est pas finie</pre>
-      <p style="margin-top:22px"><strong>Trois temps.</strong> <code>compare</code> dit s'il faut fusionner, remplacer ou garder séparés, ou te laisse décider. <code>prepare</code> réunit fichiers, tests, sources et licences sans toucher aux originaux. <code>verify</code> cherche chaque règle, valeur, fichier et test d'origine dans le résultat.</p>
-      <p>Les contradictions, c'est toi qui les tranches. L'outil n'en repère qu'une partie : il met aussi côte à côte les règles qui parlent de la même chose, et Forgeron les compare. Une interdiction ne disparaît qu'avec ton accord.</p>
-      <p>La vérification compare les mots, pas le sens : une règle dont le sens a changé peut passer. Lance donc les tests des deux originaux avant de les retirer.</p>
+      <p style="margin-top:22px"><strong>Trois temps.</strong> Forgeron compare d'abord les skills : il dit s'il faut les fusionner, remplacer l'un par l'autre ou les garder séparés, ou te laisse décider. Il réunit ensuite fichiers, tests, sources et licences, sans toucher aux originaux. Enfin, il cherche chaque règle, valeur, fichier et test d'origine dans le résultat.</p>
+      <p>Les contradictions, c'est toi qui les tranches. Un script n'en repère qu'une partie : Forgeron relit donc lui-même, côte à côte, les règles qui parlent de la même chose. Une interdiction ne disparaît qu'avec ton accord.</p>
+      <p>La vérification compare les mots, pas le sens : une règle dont le sens a changé peut passer. Forgeron refait donc les tests des deux originaux, avec ton accord, avant de te proposer de les retirer.</p>
     </div>
   </div>
 </section>
@@ -311,7 +312,7 @@ C'est pour Claude Code et Cursor.</code></pre></div>
     </form>
     <div>
       <h3>La règle</h3>
-      <p>« Gain » suppose au moins 6 cas <strong>différents</strong> et gardés pour la fin, un écart d'au moins 5 points et moins de 5 % de chances d'être dû au hasard. Refaire trois fois le même cas ne remplace pas un nouveau cas ; <code>eval_kit.py check</code> signale ceux qui se ressemblent trop, et ils comptent pour un seul.</p>
+      <p>« Gain » suppose au moins 6 cas <strong>différents</strong> et gardés pour la fin, un écart d'au moins 5 points et moins de 5 % de chances d'être dû au hasard. Refaire trois fois le même cas ne remplace pas un nouveau cas ; Forgeron signale ceux qui se ressemblent trop, et ils comptent pour un seul.</p>
       <h3>Deux verdicts qu'on confond souvent</h3>
       <p><strong>Déjà acquis</strong> : l'agent réussit aussi bien seul, le skill est à retirer. <strong>Échec des deux côtés</strong> : la plupart des vérifications échouent, avec ou sans ; le skill est à revoir, pas à jeter.</p>
       <h3>Pour qui</h3>
@@ -321,7 +322,7 @@ C'est pour Claude Code et Cursor.</code></pre></div>
   </div>
   <div class="own">
     <h3>Forgeron, mesuré avec ses propres outils</h3>
-    <p>Un skill qui ne part pas ne sert à rien. Forgeron a été installé au milieu de 34 autres skills, puis Claude Code a reçu 78 demandes neuves, une seule fois chacune : 48 qui le concernent, et 30 voisines qui ne le concernent pas.</p>
+    <p>Un skill qui ne part pas ne sert à rien. Forgeron a été installé au milieu de 34 autres skills, puis Claude Code a reçu 78 demandes neuves, une seule fois chacune : 48 qui le concernent, et 30 voisines qui ne le concernent pas.</p>
     <table class="meters">
       <caption>Demandes qui l'ont fait partir, version 2.0.0, décembre 2026</caption>
       <thead><tr><th scope="col">Ce qu'on compte</th><th scope="col">Forgeron 1.0</th><th scope="col">Forgeron 2.0</th></tr></thead>
@@ -331,7 +332,7 @@ C'est pour Claude Code et Cursor.</code></pre></div>
       </tbody>
     </table>
     <p>Il n'est jamais parti à tort sur les 30 demandes voisines.</p>
-    <p>La qualité du travail rendu n'est pas encore prouvée. Un premier essai de 14 demandes, avec une version de travail de la 2.0, n'a pas montré de gain net avec Sonnet 5.6 : 108 vérifications réussies sur 113 avec Forgeron, et déjà 104 sur 112 sans aucun skill. La mesure sur des demandes neuves reste à faire.</p>
+    <p>La qualité du travail rendu n'est pas encore prouvée. Un premier essai de 14 demandes, avec une version de travail de la 2.0, n'a pas montré de gain net avec Sonnet 5.6 : 108 vérifications réussies sur 113 avec Forgeron, et déjà 104 sur 112 sans aucun skill. La mesure sur des demandes neuves reste à faire.</p>
   </div>
 </section>
 
@@ -380,9 +381,9 @@ Bilan : 1 critique · 1 élevé · 3 moyen · 1 faible · 1 info
     <div class="pane"><h3>Il ne part jamais</h3>
       <ol>
         <li><strong>En-tête invalide</strong>Les premières lignes de <code>SKILL.md</code>, entre les deux <code>---</code>, sont mal écrites. Selon l'agent, le skill se charge sans description, ou pas du tout.</li>
-        <li><strong>Mauvais dossier, ou désactivé</strong><code>install_skill.py list</code> dit quels agents voient le skill, lesquels ne le voient pas, et pourquoi : dossier trop profond, ou réglage qui le désactive. Il signale aussi un fichier nommé <code>skill.md</code> au lieu de <code>SKILL.md</code>, et un skill qui ne part pas seul.</li>
+        <li><strong>Mauvais dossier, ou désactivé</strong>Forgeron te dit quels agents voient le skill, lesquels ne le voient pas, et pourquoi : dossier trop profond, ou réglage qui le désactive. Il signale aussi un fichier nommé <code>skill.md</code> au lieu de <code>SKILL.md</code>, et un skill qui ne part pas seul.</li>
         <li><strong>Description invisible</strong>Codex ne montre que les noms par défaut : appelle le skill par <code>$nom-du-skill</code>. Claude Code retire des descriptions quand il y a trop de skills.</li>
-        <li><strong>Un voisin prend la demande</strong><code>find_conflicts.py</code> le nomme.</li>
+        <li><strong>Un voisin prend la demande</strong>Un autre skill répond aux mêmes mots. Forgeron te dit lequel.</li>
         <li><strong>Mots absents</strong>La description ne parle pas comme tes utilisateurs, ou pas dans leur langue.</li>
         <li><strong>Demande trop simple</strong>Un agent ne charge pas un skill pour ce qu'il sait déjà faire.</li>
       </ol></div>
@@ -390,13 +391,13 @@ Bilan : 1 critique · 1 élevé · 3 moyen · 1 faible · 1 info
       <ol>
         <li><strong>Description trop large</strong>Elle nomme un domaine entier, au lieu d'une action.</li>
         <li><strong>Ton trop insistant</strong>« toujours », « obligatoire » font partir les modèles récents pour rien.</li>
-        <li><strong>Pas de frontière</strong>Ajoute « Pas pour [le besoin du voisin] (voir [son nom]) » à la description : cette phrase sépare deux skills proches.</li>
+        <li><strong>Pas de frontière</strong>Forgeron ajoute « Pas pour [le besoin du voisin] (voir [son nom]) » à la description : cette phrase sépare deux skills proches.</li>
       </ol></div>
     <div class="pane"><h3>Il part, mais n'est pas suivi</h3>
       <ol>
         <li><strong>Règle à tenir à chaque fois</strong>Seule une commande lancée automatiquement par l'agent (hook) la garantit. Forgeron en fournit deux modèles : l'un refuse une commande à l'agent, l'autre bloque un <code>git push</code>.</li>
-        <li><strong>Ordre imposé</strong>Mets-le dans un script.</li>
-        <li><strong>Affaire de jugement</strong>Fais-en une règle permanente, plus haut dans le fichier, l'action d'abord.</li>
+        <li><strong>Ordre imposé</strong>Forgeron met les étapes dans un script, que l'agent lance en une fois.</li>
+        <li><strong>Affaire de jugement</strong>Forgeron en fait une règle permanente, plus haut dans le fichier, l'action d'abord.</li>
         <li><strong>Longue conversation</strong>L'agent finit par la résumer (compaction), et peut oublier le skill. Rappelle-le par son nom.</li>
       </ol></div>
   </div>
@@ -404,51 +405,73 @@ Bilan : 1 critique · 1 élevé · 3 moyen · 1 faible · 1 info
 
 <section class="band" id="tools">
   <header>
-    <h2>Les outils</h2>
-    <p>Forgeron les lance pour toi. Ils marchent aussi seuls, ou dans les contrôles automatiques d'un projet (intégration continue) : Python 3.9 ou plus, rien d'autre à installer. Chacun a un <code>--help</code>, et la plupart un <code>--json</code>. Partout, le code de sortie 2 veut dire que l'outil n'a pas pu faire son travail : commande mal écrite, fichier illisible, rien à traiter.</p>
+    <h2>Les outils que Forgeron utilise pour toi</h2>
+    <p>Tu n'as rien à lancer : demande, l'agent choisit l'outil et te répond en clair.</p>
   </header>
   <div>
-  <label for="find-tool" class="note js-only">Chercher un outil, une option ou un besoin</label>
+  <label for="find-tool" class="note js-only">Chercher un outil ou un besoin</label>
   <input class="find js-only" id="find-tool" type="search" autocomplete="off">
-  <details class="tool" data-words="créer nouveau commencer démarrer modèle"><summary><b>init_skill.py</b><span>Crée le dossier d'un skill depuis l'un des sept gabarits</span></summary><div>
-    <pre><code>init_skill.py write-release-notes --type file-generator --path ~/skills --lang fr</code></pre>
-    <p>Types : <code>workflow</code>, <code>knowledge</code>, <code>file-generator</code>, <code>tool-integration</code>, <code>style-guide</code>, <code>code-conventions</code>, <code>analysis</code>.</p></div></details>
-  <details class="tool" data-words="transformer convertir importer cursor copilot agents claude.md"><summary><b>import_rules.py</b><span>Trouve ce qui mérite un skill dans tes règles, commandes et consignes</span></summary><div>
-    <pre><code>import_rules.py scan mon-projet
+  <ul class="tools">
+    <li data-words="créer nouveau commencer démarrer modèle"><b>init_skill.py</b><span>Crée le dossier d'un skill depuis l'un des sept gabarits</span></li>
+    <li data-words="transformer convertir importer cursor copilot agents claude.md"><b>import_rules.py</b><span>Trouve ce qui mérite un skill dans tes règles, commandes et consignes</span></li>
+    <li data-words="chercher documentation vérifier preuve périmé à jour mettre à jour lien"><b>sources.py</b><span>Cherche les sources, relie chaque fait à la sienne, repère ce qui a vieilli</span></li>
+    <li data-words="valider contrôler erreur en-tête norme standard"><b>validate_skill.py</b><span>Vérifie le format, les limites, les liens et la compatibilité</span></li>
+    <li data-words="qualité relire corriger améliorer score"><b>lint_quality.py</b><span>Note la rédaction sur 100, avec les priorités à corriger</span></li>
+    <li data-words="sécurité sûr danger dangereux vérifier virus piège malveillant auditer"><b>security_audit.py</b><span>Cherche les risques d'un dossier ou d'une archive, sans rien exécuter</span></li>
+    <li data-words="tester déclencher déclenchement activer description"><b>trigger_eval.py</b><span>Teste si le skill part quand il faut, et seulement là</span></li>
+    <li data-words="conflit doublon voisin proche ressemble"><b>find_conflicts.py</b><span>Trouve les skills qui se disputent les mêmes demandes</span></li>
+    <li data-words="tester test évaluer essayer cas"><b>eval_kit.py</b><span>Prépare les essais avec et sans le skill, et le jugement à l'aveugle</span></li>
+    <li data-words="mesurer mesure comparer gain utile efficace statistique"><b>benchmark.py</b><span>Calcule le gain et dit s'il est prouvé</span></li>
+    <li data-words="rapport relire voir page avis"><b>report_html.py</b><span>Crée la page pour relire les résultats et donner ton avis</span></li>
+    <li data-words="pertinence utile trier tri garder choisir ranger"><b>relevance.py</b><span>Juge une idée, un skill, ou tout ce qui est installé</span></li>
+    <li data-words="fusionner réunir combiner découper séparer raccourcir contradiction"><b>merge_skills.py</b><span>Compare, prépare et vérifie une fusion ou un découpage</span></li>
+    <li data-words="numéro changelog publier"><b>bump_version.py</b><span>Change la version et remplit le journal</span></li>
+    <li data-words="archive zip partager envoyer publier exporter claude.ai"><b>package_skill.py</b><span>Crée l'archive .skill, identique d'une machine à l'autre</span></li>
+    <li data-words="installer désinstaller supprimer enlever annuler remettre copier équipe"><b>install_skill.py</b><span>Installe, liste, retire et remet, pour huit agents</span></li>
+  </ul>
+  <p id="no-tool" hidden>Aucun outil ne correspond.</p>
+  <details class="dev">
+    <summary>Pour les développeurs : les lancer soi-même, ou en intégration continue</summary>
+    <p>Depuis le dépôt : <code>python3 forgeron/scripts/&lt;outil&gt;</code>. Il leur faut Python 3.9 ou plus, et rien d'autre à installer. Chacun a un <code>--help</code>, et la plupart un <code>--json</code>. Partout, le code de sortie 2 veut dire que l'outil n'a pas pu faire son travail : commande mal écrite, fichier illisible, rien à traiter.</p>
+    <div class="run"><h3>init_skill.py</h3><div>
+      <pre><code>init_skill.py write-release-notes --type file-generator --path ~/skills --lang fr</code></pre>
+      <p>Types : <code>workflow</code>, <code>knowledge</code>, <code>file-generator</code>, <code>tool-integration</code>, <code>style-guide</code>, <code>code-conventions</code>, <code>analysis</code>.</p></div></div>
+    <div class="run"><h3>import_rules.py</h3><div>
+      <pre><code>import_rules.py scan mon-projet
 import_rules.py draft mon-projet/.cursor/rules/release.mdc --out skills</code></pre>
-    <p>Lit les règles Cursor, les commandes, les consignes Copilot, <code>AGENTS.md</code> et <code>CLAUDE.md</code>. <code>draft</code> écrit un brouillon à partir d'un seul de ces fichiers.</p></div></details>
-  <details class="tool" data-words="chercher vérifier preuve périmé à jour mettre à jour lien"><summary><b>sources.py</b><span>Cherche les sources, relie chaque fait à la sienne, repère ce qui a vieilli</span></summary><div>
-    <pre><code>sources.py scan mon-projet --topic "publication"
+      <p>Lit les règles Cursor, les commandes, les consignes Copilot, <code>AGENTS.md</code> et <code>CLAUDE.md</code>. <code>draft</code> écrit un brouillon à partir d'un seul de ces fichiers.</p></div></div>
+    <div class="run"><h3>sources.py</h3><div>
+      <pre><code>sources.py scan mon-projet --topic "publication"
 sources.py lookup pypi:httpx npm:vite@7.0.0 eol:nodejs@20
 sources.py read https://docs.pypi.org/trusted-publishers/ --topic "publish"
 sources.py add mon-skill --from lot.json
 sources.py check mon-skill --online
 sources.py check mon-skill --changes notes-de-version.md
 sources.py report mon-skill</code></pre>
-    <p><code>lot.json</code> est le fichier où tu notes tes sources ; le modèle est dans <code>references/sourcing.md</code>. <code>report</code> en fait une page lisible.</p>
-    <p><code>lookup</code> lit PyPI, npm, crates.io, RubyGems, Go, Maven, NuGet, GitHub et endoflife.date : version, licence, documentation, avis de sécurité. <code>read</code> donne le texte exact d'une page sur ton sujet, avec les limites et les conditions qu'elle annonce. Seuls <code>lookup</code>, <code>read</code> et <code>check --online</code> utilisent le réseau.</p></div></details>
-  <details class="tool" data-words="valider contrôler erreur en-tête norme standard"><summary><b>validate_skill.py</b><span>Vérifie le format, les limites, les liens et la compatibilité</span></summary><div>
-    <pre><code>validate_skill.py mon-skill
+      <p><code>lot.json</code> est le fichier où tu notes tes sources ; le modèle est dans <code>references/sourcing.md</code>. <code>report</code> en fait une page lisible.</p>
+      <p><code>lookup</code> lit PyPI, npm, crates.io, RubyGems, Go, Maven, NuGet, GitHub et endoflife.date : version, licence, documentation, avis de sécurité. <code>read</code> donne le texte exact d'une page sur ton sujet, avec les limites et les conditions qu'elle annonce. Seuls <code>lookup</code>, <code>read</code> et <code>check --online</code> utilisent le réseau.</p></div></div>
+    <div class="run"><h3>validate_skill.py</h3><div>
+      <pre><code>validate_skill.py mon-skill
 validate_skill.py mon-skill --profile claude-code --strict</code></pre>
-    <p>Codes de sortie : 0 valide, 1 erreur, 3 avertissement avec <code>--strict</code>.</p></div></details>
-  <details class="tool" data-words="qualité relire corriger améliorer score"><summary><b>lint_quality.py</b><span>Note la rédaction sur 100, avec les priorités à corriger</span></summary><div>
-    <pre><code>lint_quality.py mon-skill --min 80</code></pre>
-    <p>La lettre de A à D dit autre chose : si quelque chose prouve que le skill aide.</p></div></details>
-  <details class="tool" data-words="sécurité sûr danger dangereux vérifier virus piège malveillant auditer"><summary><b>security_audit.py</b><span>Cherche les risques d'un dossier ou d'une archive, sans rien exécuter</span></summary><div>
-    <pre><code>security_audit.py skill-telecharge.zip
+      <p>Codes de sortie : 0 valide, 1 erreur, 3 avertissement avec <code>--strict</code>.</p></div></div>
+    <div class="run"><h3>lint_quality.py</h3><div>
+      <pre><code>lint_quality.py mon-skill --min 80</code></pre>
+      <p>La lettre de A à D dit autre chose : si quelque chose prouve que le skill aide.</p></div></div>
+    <div class="run"><h3>security_audit.py</h3><div>
+      <pre><code>security_audit.py skill-telecharge.zip
 security_audit.py mon-skill --min-severity medium
 security_audit.py --rules</code></pre>
-    <p><code>--rules</code> affiche tout ce qu'il cherche. Codes de sortie : 0 rien au-dessus de faible, 3 moyen, 1 élevé, 4 critique.</p></div></details>
-  <details class="tool" data-words="tester déclencher déclenchement activer description"><summary><b>trigger_eval.py</b><span>Teste si le skill part quand il faut, et seulement là</span></summary><div>
-    <pre><code>trigger_eval.py mon-skill mon-skill/evals/trigger_queries.json --mode static
+      <p><code>--rules</code> affiche tout ce qu'il cherche. Codes de sortie : 0 rien au-dessus de faible, 3 moyen, 1 élevé, 4 critique.</p></div></div>
+    <div class="run"><h3>trigger_eval.py</h3><div>
+      <pre><code>trigger_eval.py mon-skill mon-skill/evals/trigger_queries.json --mode static
 trigger_eval.py mon-skill mon-skill/evals/trigger_queries.json --mode live --dry-run
 trigger_eval.py mon-skill mon-skill/evals/trigger_queries.json --variants descriptions.json</code></pre>
-    <p><code>static</code> est gratuit et approximatif : il nomme ce qui bloque dans la description, langue, mots absents ou « quand » oublié. <code>live</code> lance vraiment Claude Code ; <code>--dry-run</code> annonce la dépense avant. <code>--variants</code> compare plusieurs descriptions. <code>--fixture</code> donne un dossier de fichiers aux demandes qui en parlent.</p></div></details>
-  <details class="tool" data-words="conflit doublon voisin proche ressemble"><summary><b>find_conflicts.py</b><span>Trouve les skills qui se disputent les mêmes demandes</span></summary><div>
-    <pre><code>find_conflicts.py
-find_conflicts.py --skill mon-skill</code></pre></div></details>
-  <details class="tool" data-words="tester test évaluer essayer cas"><summary><b>eval_kit.py</b><span>Prépare les essais avec et sans le skill, et le jugement à l'aveugle</span></summary><div>
-    <pre><code>eval_kit.py check mon-skill
+      <p><code>static</code> est gratuit et approximatif : il nomme ce qui bloque dans la description, langue, mots absents ou « quand » oublié. <code>live</code> lance vraiment Claude Code ; <code>--dry-run</code> annonce la dépense avant. <code>--variants</code> compare plusieurs descriptions. <code>--fixture</code> donne un dossier de fichiers aux demandes qui en parlent.</p></div></div>
+    <div class="run"><h3>find_conflicts.py</h3><div>
+      <pre><code>find_conflicts.py
+find_conflicts.py --skill mon-skill</code></pre></div></div>
+    <div class="run"><h3>eval_kit.py</h3><div>
+      <pre><code>eval_kit.py check mon-skill
 eval_kit.py prepare mon-skill --only without_skill  # crée iteration-1
 eval_kit.py prepare mon-skill                       # crée iteration-2
 eval_kit.py status mon-skill-workspace/iteration-2
@@ -457,37 +480,36 @@ eval_kit.py reveal mon-skill-workspace/iteration-2
 eval_kit.py prepare mon-skill --final               # crée iteration-3
 eval_kit.py snapshot mon-skill
 eval_kit.py convert mon-skill</code></pre>
-    <p>Chaque <code>prepare</code> crée le dossier d'essais suivant, et te dit comment les faire. <code>--only without_skill</code> montre ce que l'agent rate seul, avant d'écrire le skill. <code>blind</code> cache au juge quelle réponse vient du skill, <code>reveal</code> donne le résultat. <code>--final</code> prépare les cas gardés pour la fin. <code>snapshot</code> garde la version actuelle avant que tu la modifies. <code>convert</code> prépare les cas pour <code>claude plugin eval</code>, la commande de test de Claude Code.</p></div></details>
-  <details class="tool" data-words="mesurer mesure comparer gain utile efficace statistique"><summary><b>benchmark.py</b><span>Calcule le gain et dit s'il est prouvé</span></summary><div>
-    <pre><code>benchmark.py mon-skill-workspace/iteration-2 --skill mon-skill --agent claude-code --model sonnet</code></pre>
-    <p>Relance-le sur le dossier créé par <code>--final</code> : seuls les cas gardés pour la fin peuvent prouver un gain.</p></div></details>
-  <details class="tool" data-words="rapport relire voir page avis"><summary><b>report_html.py</b><span>Crée la page pour relire les résultats et donner ton avis</span></summary><div>
-    <pre><code>report_html.py mon-skill-workspace/iteration-2 --lang fr</code></pre></div></details>
-  <details class="tool" data-words="pertinence utile trier tri garder choisir ranger"><summary><b>relevance.py</b><span>Juge une idée, un skill, ou tout ce qui est installé</span></summary><div>
-    <pre><code>relevance.py --idea "relire nos contrats"
+      <p>Chaque <code>prepare</code> crée le dossier d'essais suivant, et te dit comment les faire. <code>--only without_skill</code> montre ce que l'agent rate seul, avant d'écrire le skill. <code>blind</code> cache au juge quelle réponse vient du skill, <code>reveal</code> donne le résultat. <code>--final</code> prépare les cas gardés pour la fin. <code>snapshot</code> garde la version actuelle avant que tu la modifies. <code>convert</code> prépare les cas pour <code>claude plugin eval</code>, la commande de test de Claude Code.</p></div></div>
+    <div class="run"><h3>benchmark.py</h3><div>
+      <pre><code>benchmark.py mon-skill-workspace/iteration-2 --skill mon-skill --agent claude-code --model sonnet</code></pre>
+      <p>Relance-le sur le dossier créé par <code>--final</code> : seuls les cas gardés pour la fin peuvent prouver un gain.</p></div></div>
+    <div class="run"><h3>report_html.py</h3><div>
+      <pre><code>report_html.py mon-skill-workspace/iteration-2 --lang fr</code></pre></div></div>
+    <div class="run"><h3>relevance.py</h3><div>
+      <pre><code>relevance.py --idea "relire nos contrats"
 relevance.py mon-skill --need weekly --knows no
 relevance.py --installed</code></pre>
-    <p><code>--need</code> dit à quelle fréquence tu en as besoin. <code>--knows no</code> dit que l'agent ne sait pas déjà le faire seul.</p></div></details>
-  <details class="tool" data-words="fusionner réunir combiner découper séparer raccourcir contradiction"><summary><b>merge_skills.py</b><span>Compare, prépare et vérifie une fusion ou un découpage</span></summary><div>
-    <pre><code>merge_skills.py compare skill-a skill-b
+      <p><code>--need</code> dit à quelle fréquence tu en as besoin. <code>--knows no</code> dit que l'agent ne sait pas déjà le faire seul.</p></div></div>
+    <div class="run"><h3>merge_skills.py</h3><div>
+      <pre><code>merge_skills.py compare skill-a skill-b
 merge_skills.py prepare skill-a skill-b --name nouveau-skill --out dossier
 merge_skills.py verify dossier/nouveau-skill --from skill-a skill-b</code></pre>
-    <p><code>verify</code> sert aussi quand tu as raccourci un skill : donne-lui l'ancienne version, il nomme ce qui a disparu.</p></div></details>
-  <details class="tool" data-words="numéro changelog publier"><summary><b>bump_version.py</b><span>Change la version et remplit le journal</span></summary><div>
-    <pre><code>bump_version.py mon-skill minor -m "Ajout du cas sans étiquette"</code></pre></div></details>
-  <details class="tool" data-words="archive zip partager envoyer publier exporter claude.ai"><summary><b>package_skill.py</b><span>Crée l'archive .skill, identique d'une machine à l'autre</span></summary><div>
-    <pre><code>package_skill.py mon-skill --dry-run
+      <p><code>verify</code> sert aussi quand tu as raccourci un skill : donne-lui l'ancienne version, il nomme ce qui a disparu.</p></div></div>
+    <div class="run"><h3>bump_version.py</h3><div>
+      <pre><code>bump_version.py mon-skill minor -m "Ajout du cas sans étiquette"</code></pre></div></div>
+    <div class="run"><h3>package_skill.py</h3><div>
+      <pre><code>package_skill.py mon-skill --dry-run
 package_skill.py mon-skill</code></pre>
-    <p><code>--dry-run</code> fait les mêmes contrôles sans écrire l'archive. Un fichier <code>.env</code> n'entre jamais dans l'archive : il peut contenir des mots de passe.</p></div></details>
-  <details class="tool" data-words="installer désinstaller supprimer enlever annuler remettre copier équipe"><summary><b>install_skill.py</b><span>Installe, liste, retire et remet, pour huit agents</span></summary><div>
-    <pre><code>install_skill.py add mon-skill --agent claude-code codex --dry-run
+      <p><code>--dry-run</code> fait les mêmes contrôles sans écrire l'archive. Un fichier <code>.env</code> n'entre jamais dans l'archive : il peut contenir des mots de passe.</p></div></div>
+    <div class="run"><h3>install_skill.py</h3><div>
+      <pre><code>install_skill.py add mon-skill --agent claude-code codex --dry-run
 install_skill.py list
 install_skill.py remove mon-skill --all
 install_skill.py restore mon-skill --all</code></pre>
-    <p>Par défaut, le skill vaut pour tous tes projets ; avec <code>--scope project</code>, pour un seul. <code>--link</code> crée un lien au lieu d'une copie, pratique pendant la mise au point.</p>
-    <p><code>list</code> dit aussi ce qui a changé depuis l'installation. <code>--expect</code> refuse un contenu différent de celui que tu as audité, sauf avec <code>--link</code>, qui suit tous les changements du dossier.</p></div></details>
-  <p id="no-tool" hidden>Aucun outil ne correspond.</p>
-  <p class="note" style="margin-top:20px">Lance-les avec <code>python3 forgeron/scripts/&lt;outil&gt;</code> depuis le dépôt.</p>
+      <p>Par défaut, le skill vaut pour tous tes projets ; avec <code>--scope project</code>, pour un seul. <code>--link</code> crée un lien au lieu d'une copie, pratique pendant la mise au point.</p>
+      <p><code>list</code> dit aussi ce qui a changé depuis l'installation. <code>--expect</code> refuse un contenu différent de celui que tu as audité, sauf avec <code>--link</code>, qui suit tous les changements du dossier.</p></div></div>
+  </details>
   </div>
 </section>
 
@@ -496,7 +518,7 @@ install_skill.py restore mon-skill --all</code></pre>
     <div>
       <h2>Ce qu'il y a dans un skill</h2>
       <p style="margin-top:20px">Seul <code>SKILL.md</code> est obligatoire. Le reste n'est lu qu'au besoin, et ne coûte rien avant.</p>
-      <p>À côté du skill, Forgeron garde un dossier de travail, <code>mon-skill-workspace/</code> : anciennes versions, essais (<code>iteration-1</code>, <code>iteration-2</code>…), fiche de fusion. Garde-le : la mesure du gain et les raisons d'une fusion ne sont que là. Si tu dois le supprimer, copie d'abord dans le dossier <code>evals/results/</code> du skill (crée-le s'il manque) le <code>benchmark.json</code> de ta mesure finale.</p>
+      <p>À côté du skill, Forgeron garde un dossier de travail, <code>mon-skill-workspace/</code> : anciennes versions, essais (<code>iteration-1</code>, <code>iteration-2</code>…), fiche de fusion. Garde-le : la mesure du gain et les raisons d'une fusion ne sont que là. Avant de le supprimer, demande à Forgeron de copier le <code>benchmark.json</code> de ta mesure finale dans le dossier <code>evals/results/</code> du skill.</p>
     </div>
     <dl class="files">
       <div><dt>SKILL.md</dt><dd>les consignes, moins de 300 lignes</dd></div>
@@ -516,7 +538,7 @@ install_skill.py restore mon-skill --all</code></pre>
 <section class="band" id="agents">
   <header>
     <h2>Avec quels agents ?</h2>
-    <p>Le format est commun. Dans ton dossier personnel, deux dossiers suffisent pour les huit : <code>~/.claude/skills/</code> pour Claude Code, <code>~/.agents/skills/</code> pour les autres. Dans un projet, la version de Grok Build pour le terminal demande en plus <code>.grok/skills/</code>.</p>
+    <p>Le format est commun, et Forgeron range chaque skill au bon endroit. Dans ton dossier personnel, deux dossiers suffisent pour les huit : <code>~/.claude/skills/</code> pour Claude Code, <code>~/.agents/skills/</code> pour les autres. Dans un projet, <code>.claude/skills/</code> et <code>.agents/skills/</code> suffisent.</p>
   </header>
   <div class="scroll"><table class="stack">
     <thead><tr><th>Agent</th><th>Appel par le nom</th><th>À savoir</th></tr></thead>
@@ -536,8 +558,9 @@ install_skill.py restore mon-skill --all</code></pre>
 <section class="band sunk" id="faq">
   <header><h2>Questions</h2></header>
   <div class="faq">
-    <details><summary>Mes données sortent-elles de ma machine ?</summary><p>Les outils travaillent en local. Seuls <code>sources.py lookup</code>, <code>sources.py read</code>, <code>sources.py check --online</code> et le test de déclenchement <code>live</code> utilisent le réseau. <code>check --online</code> ouvre toutes les pages citées dans le skill et dans <code>sources.json</code>, et envoie les noms de paquets et de dépôts à leurs registres (PyPI, npm, crates.io, GitHub…) : pour un skill confidentiel, reste au contrôle hors ligne. Dans ses recherches web, Forgeron a pour consigne de ne mettre ni nom de client ni donnée personnelle.</p></details>
-    <details><summary>Est-ce que ça coûte quelque chose ?</summary><p>Tous les contrôles sont gratuits, sauf le test de déclenchement <code>live</code>. Ce test et les essais avec et sans le skill consomment ton forfait ou ton crédit (tokens), comme n'importe quelle tâche : Forgeron te demande ton accord avant de les lancer.</p></details>
+    <details><summary>Dois-je lancer des commandes Python ?</summary><p>Non. Tu demandes, et ton agent lance lui-même les outils dont il a besoin. Selon tes réglages, il te demande d'abord ton accord. Il lui faut seulement Python 3.9 ou plus sur ta machine, sauf sur claude.ai. La seule commande Python à taper toi-même est celle de l'installation à la main, si tu choisis cette méthode.</p></details>
+    <details><summary>Mes données sortent-elles de ma machine ?</summary><p>Comme pour toute demande, ton agent envoie au modèle ce qu'il lit. En plus, Forgeron va en ligne pour chercher des sources, pour vérifier celles d'un skill, et pour tester le déclenchement avec de vrais appels. Quand il vérifie, il ouvre toutes les pages citées dans le skill et dans <code>sources.json</code>, et envoie les noms de paquets et de dépôts à leurs registres (PyPI, npm, crates.io, GitHub…). Pour un skill confidentiel, dis-lui de rester hors ligne : il s'en tient aux contrôles faits sur ta machine. Dans ses recherches web, il a pour consigne de ne mettre ni nom de client ni donnée personnelle.</p><p>Côté outils, seuls <code>sources.py lookup</code>, <code>sources.py read</code>, <code>sources.py check --online</code> et <code>trigger_eval.py --mode live</code> utilisent le réseau.</p></details>
+    <details><summary>Est-ce que ça coûte quelque chose ?</summary><p>Tous les contrôles sont gratuits, sauf le test de déclenchement avec de vrais appels. Ce test et les essais avec et sans le skill consomment ton forfait ou ton crédit (tokens), comme n'importe quelle tâche : Forgeron te demande ton accord avant de les lancer.</p></details>
     <details><summary>Peut-il modifier ou supprimer mes skills sans me demander ?</summary><p>Il n'installe, ne remplace et ne retire rien sans ton accord, et garde une copie de ce qu'il retire. Quand tu lui demandes d'améliorer un skill, il te montre les changements importants avant de les faire, et garde l'ancienne version. Une fusion se prépare dans un nouveau dossier, sans toucher aux originaux.</p></details>
     <details><summary>Pourquoi ses consignes sont-elles en français ?</summary><p>C'est la langue de son auteur. Il répond aux demandes en français et en anglais, et écrit chaque skill dans la langue de ses utilisateurs.</p></details>
     <details><summary>Une note de 90 veut-elle dire que mon skill est bon ?</summary><p>Elle dit qu'il est bien écrit. Une étude sur 62 skills n'a trouvé aucun lien entre ce genre de note et le gain réel. Seule la comparaison avec et sans le skill répond.</p></details>

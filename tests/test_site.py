@@ -60,6 +60,14 @@ def fold(text: str) -> str:
     return X.strip_accents(text).lower()
 
 
+DEVELOPERS = r'<details class="dev">.*?</details>'       # the only place of a page that shows how to run the tools
+
+
+def tools(text: str) -> dict:
+    """{name: what the search box reads} of the tools listed in sight on a page."""
+    return {m[2]: fold(html.unescape(f"{m[2]} {m[3]} {m[1]}")) for m in re.finditer(r'<li data-words="([^"]*)"><b>([\w.]+)</b><span>(.*?)</span></li>', text)}
+
+
 def as_guide(text: str) -> str:
     """The commands of a page, written the way a Markdown guide writes them."""
     text = re.sub(r"<pre[^>]*><code>(.*?)</code></pre>", lambda m: "\n" + m.group(1) + "\n", text, flags=re.S)
@@ -129,9 +137,27 @@ class Site(TempCase):
                 self.assertLess(len(picture), 300_000)
 
     def test_every_script_is_listed_once(self):
+        """In sight with its role, then among the commands kept for developers. Same order: the search box hides both lines of a tool together."""
         for lang, text in self.text.items():
             with self.subTest(lang=lang):
-                self.assertEqual(sorted(re.findall(r"<summary><b>([\w.]+)</b>", text)), sorted(PUBLIC))
+                self.assertEqual(sorted(tools(text)), sorted(PUBLIC))
+                self.assertEqual(re.findall(r"<h3>([\w.]+)</h3>", "".join(re.findall(DEVELOPERS, text, re.S))), list(tools(text)))
+
+    def test_people_ask_and_the_agent_runs_the_tools(self):
+        """The pages told people to type Python commands, which is the work of the agent. A command stays in sight only where somebody really types it."""
+        command = re.compile(r"\b(?:%s)\b|\bpy(?:thon3?)?\s|(?:^|\s)--[a-z]" % "|".join(map(re.escape, sorted(PUBLIC))))
+        for lang, text in self.text.items():
+            with self.subTest(page=lang):
+                rest = re.sub(rf'{DEVELOPERS}|<section[^>]* id="install">.*?</section>|<pre class="report"[^>]*>.*?</pre>', "", text, flags=re.S)
+                self.assertEqual([c for c in re.findall(r"<code>(.*?)</code>", rest, re.S) if command.search(html.unescape(c))],
+                                 ["sources.py lookup", "sources.py read", "sources.py check --online", "trigger_eval.py --mode live", "python3 tests/run.py"],
+                                 "the first four say what goes online, after the answer in plain words; the last one is for contributors")
+        typed = {"Install", "Installer", "Check Forgeron itself", "Vérifier Forgeron lui-même"}
+        for path in REPO.glob("README*.md"):
+            with self.subTest(file=path.name):
+                rest = re.sub(r"(?s:<details>.*?</details>)|(?m:^\| `\w+\.py` \|)", "", L.read_text(path) or "")
+                self.assertEqual([c for part in re.split(r"(?m)^## ", rest) if part.split("\n")[0] not in typed
+                                  for c in re.findall(r"`+([^`]+)`+", part) if command.search(c)], [])
 
     def test_a_need_in_plain_words_finds_its_tool(self):
         """The search box promises to find a tool from a need: people type "install" or "merge", not the name of a script."""
@@ -145,11 +171,10 @@ class Site(TempCase):
                         "documentation": "sources", "error": "validate_skill", "score": "lint_quality", "duplicate": "find_conflicts", "version": "bump_version", "report": "report_html"}}
         self.assertIn("dataset.words", L.read_text(SITE / "app.js"))
         for lang, text in self.text.items():
-            rows = {m[2]: fold(html.unescape(re.sub(r"<[^>]+>", "", m[3]) + " " + (m[1] or ""))) for m in
-                    re.finditer(r'<details class="tool"(?: data-words="([^"]*)")?><summary><b>(\w+)\.py</b>(.*?)</details>', text, re.S)}
+            rows = tools(text)
             for need, tool in needs[lang].items():
                 with self.subTest(lang=lang, need=need):
-                    self.assertIn(fold(need), rows.get(tool, ""))
+                    self.assertIn(fold(need), rows.get(f"{tool}.py", ""))
 
     def test_commands_options_and_codes_exist(self):
         for lang, text in self.text.items():
@@ -166,7 +191,7 @@ class Site(TempCase):
             make_skill(self.tmp, name, files={"evals/evals.json": json.dumps({"evals": cases})})
             space = self.tmp / f"{name}-workspace"
             for tool in ("eval_kit", "benchmark", "report_html"):
-                for line in re.search(rf"<b>{tool}\.py</b>.*?<pre><code>(.*?)</code>", self.text[lang], re.S).group(1).split("\n"):
+                for line in re.search(rf"<h3>{tool}\.py</h3>.*?<pre><code>(.*?)</code>", self.text[lang], re.S).group(1).split("\n"):
                     script, *args = line.split("#")[0].split()
                     with self.subTest(lang=lang, command=line), mock.patch.dict(os.environ, home):
                         out = run_script(script, *[self.tmp / a if a.startswith(name) else a for a in args])
@@ -210,12 +235,12 @@ class Site(TempCase):
     def test_sentences_that_misled_readers_stay_right(self):
         """Each one said something else than what the tools do, or used a word that nothing explained."""
         said = {
-            "docs/index.html": ("at most four questions at a time", "<code>AGENTS.md</code> (the instruction file of the project)", "a removed or changed name", "or leaves the decision to you",
+            "docs/index.html": ("You have nothing to run", "Python 3.9 or later", "In a project, <code>.claude/skills/</code> and <code>.agents/skills/</code> are enough", "at most four questions at a time", "<code>AGENTS.md</code> (the instruction file of the project)", "a removed or changed name", "or leaves the decision to you",
                                 "and tells you what it could not read", "nothing to work on", "of your final measure"),
-            "docs/fr/index.html": ("au plus quatre questions à la fois", "<code>AGENTS.md</code> (le fichier de consignes du projet)", "Ne mets jamais un fichier <code>.env</code> dans un commit", "ou te laisse décider",
+            "docs/fr/index.html": ("Tu n'as rien à lancer", "Python 3.9 ou plus", "Dans un projet, <code>.claude/skills/</code> et <code>.agents/skills/</code> suffisent", "au plus quatre questions à la fois", "<code>AGENTS.md</code> (le fichier de consignes du projet)", "Ne mets jamais un fichier <code>.env</code> dans un commit", "ou te laisse décider",
                                    "et te dit ce qu'il n'a pas pu lire", "rien à traiter", "de ta mesure finale"),
-            "README.md": ("a command that runs automatically (hook)", "access to a service (connector)"),
-            "README.fr.md": ("une commande lancée automatiquement (hook)", "un accès à un service (connecteur)")}
+            "README.md": ("You have nothing to run", "your agent uses it to run the tools", "a command that runs automatically (hook)", "access to a service (connector)"),
+            "README.fr.md": ("Tu n'as rien à lancer", "ton agent s'en sert pour lancer les outils", "une commande lancée automatiquement (hook)", "un accès à un service (connecteur)")}
         for rel, sentences in said.items():
             text = (L.read_text(REPO / rel) or "").replace("\u00a0", " ")
             for sentence in sentences:

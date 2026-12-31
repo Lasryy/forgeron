@@ -64,11 +64,12 @@
           <div class="cmd"><pre><code>git clone --depth 1 https://github.com/Lasryy/forgeron.git
 cd forgeron
 python3 forgeron/scripts/install_skill.py add forgeron --agent claude-code codex cursor</code></pre></div>
-          <p class="small">Python 3.9 or later, nothing else. On Windows, use <code>py -3</code> if <code>python3</code> does not answer.</p></div>
+          <p class="small">If the other methods do not suit you. On Windows, use <code>py -3</code> if <code>python3</code> does not answer.</p></div>
         <div class="pane"><h3>claude.ai</h3>
           <p class="small">Download <a href="https://github.com/Lasryy/forgeron/releases/latest/download/forgeron.skill">forgeron.skill</a>. In claude.ai, open Plugins, then Add → Upload plugin, and pick this file. Code execution must be turned on in the settings.</p>
           <p class="small">Your menu still says "Customize"? Go through Skills → + → Create skill → Upload a skill.</p></div>
       </div>
+      <p class="small">One method is enough. Except for claude.ai, your machine also needs <a href="https://www.python.org/downloads/">Python 3.9 or later</a>: your agent uses it to run Forgeron's tools. All you do is ask.</p>
     </div>
     <svg viewBox="0 0 640 520" role="img" aria-label="A black anvil with a freshly forged SKILL.md page on top">
       <g transform="rotate(-5 330 150)">
@@ -230,7 +231,7 @@ It is for Claude Code and Cursor.</code></pre></div>
     </div>
     <div>
       <h3>And in six months</h3>
-      <p><code>sources.py check --online</code> reports pages that are gone, quotes that a page does not say, or no longer says, outdated versions and packages that do not exist. Give it release notes with <code>--changes</code>: it lists the passages that mention a removed or changed name, and shows apart what is announced for later. A changed value or behaviour still has to be reread by hand.</p>
+      <p>Ask it to check the sources of a skill: it reports pages that are gone, quotes that a page does not say, or no longer says, outdated versions and packages that do not exist. Give it the release notes of a tool: it lists the passages that mention a removed or changed name, and shows apart what is announced for later. A changed value or behaviour does not always carry a name: for those, it rereads the notes in full, and may miss some.</p>
     </div>
   </div>
 </section>
@@ -252,7 +253,7 @@ It is for Claude Code and Cursor.</code></pre></div>
         <div><dt>Cost</dt><dd><i style="width:100%"></i></dd><dd>10/10 · measured</dd></div>
         <div><dt>Freshness</dt><dd><i style="width:40%"></i></dd><dd>2/5 · estimated</dd></div>
       </dl>
-      <p class="note" style="margin-top:20px">Real result of <code>relevance.py</code> on a small invoicing skill, used every week.</p>
+      <p class="note" style="margin-top:20px">A real verdict of Forgeron on a small invoicing skill, used every week.</p>
     </div>
     <div>
       <div class="scroll"><table class="stack">
@@ -265,7 +266,7 @@ It is for Claude Code and Cursor.</code></pre></div>
           <tr><td>Retire</td><td>never used in 90 days, or the agent does just as well without it</td></tr>
         </tbody>
       </table></div>
-      <p style="margin-top:22px">Beyond about a hundred installed skills, far fewer with an older model, Claude Code drops the whole description of the least used ones, without telling you. <code>relevance.py --installed</code> tells you which.</p>
+      <p style="margin-top:22px">Beyond about a hundred installed skills, far fewer with an older model, Claude Code drops the whole description of the least used ones, without telling you. Ask Forgeron to sort your skills: it tells you which.</p>
     </div>
   </div>
 </section>
@@ -293,9 +294,9 @@ It is for Claude Code and Cursor.</code></pre></div>
       → keep one, or write when each applies
 
 1 error(s): the merge is not finished</pre>
-      <p style="margin-top:22px"><strong>Three moves.</strong> <code>compare</code> says whether to merge, replace or keep them apart, or leaves the decision to you. <code>prepare</code> gathers files, tests, sources and licences without touching the originals. <code>verify</code> looks for each original rule, value, file and test in the result.</p>
-      <p>You settle the contradictions. The tool only spots some of them, so it also puts the rules about the same thing side by side for Forgeron to compare. A prohibition only goes away if you agree.</p>
-      <p>The check compares words, not meaning: a rule whose meaning has changed can pass. So run the tests of both originals before you retire them.</p>
+      <p style="margin-top:22px"><strong>Three moves.</strong> Forgeron first compares the skills: it says whether to merge them, replace one with the other or keep them apart, or leaves the decision to you. Then it gathers files, tests, sources and licences, without touching the originals. Last, it looks for each original rule, value, file and test in the result.</p>
+      <p>You settle the contradictions. A script only spots some of them, so Forgeron itself rereads, side by side, the rules about the same thing. A prohibition only goes away if you agree.</p>
+      <p>The check compares words, not meaning: a rule whose meaning has changed can pass. So Forgeron runs the tests of both originals again, with your consent, before it suggests removing them.</p>
     </div>
   </div>
 </section>
@@ -317,7 +318,7 @@ It is for Claude Code and Cursor.</code></pre></div>
     </form>
     <div>
       <h3>The rule</h3>
-      <p>"Gain" takes at least 6 <strong>different</strong> cases kept for the end, a gap of at least 5 points and less than a 5% chance of being luck. Running the same case three times does not replace a new case; <code>eval_kit.py check</code> reports the ones that look too much alike, and they count as one.</p>
+      <p>"Gain" takes at least 6 <strong>different</strong> cases kept for the end, a gap of at least 5 points and less than a 5% chance of being luck. Running the same case three times does not replace a new case; Forgeron reports the ones that look too much alike, and they count as one.</p>
       <h3>Two verdicts people often mix up</h3>
       <p><strong>Already known</strong>: the agent does just as well alone, so the skill can go. <strong>Failure on both sides</strong>: most checks fail, with or without it; the skill needs work, not the bin.</p>
       <h3>For whom</h3>
@@ -386,9 +387,9 @@ Bilan : 1 critique · 1 élevé · 3 moyen · 1 faible · 1 info
     <div class="pane"><h3>It never triggers</h3>
       <ol>
         <li><strong>Invalid header</strong>The first lines of <code>SKILL.md</code>, between the two <code>---</code>, are not written properly. Depending on the agent, the skill loads without a description, or not at all.</li>
-        <li><strong>Wrong folder, or disabled</strong><code>install_skill.py list</code> says which agents see the skill, which ones do not, and why: folder too deep, or turned off by a setting. It also points out a file named <code>skill.md</code> instead of <code>SKILL.md</code>, and a skill that never starts on its own.</li>
+        <li><strong>Wrong folder, or disabled</strong>Forgeron tells you which agents see the skill, which ones do not, and why: folder too deep, or turned off by a setting. It also points out a file named <code>skill.md</code> instead of <code>SKILL.md</code>, and a skill that never starts on its own.</li>
         <li><strong>Invisible description</strong>Codex shows only names by default: call the skill with <code>$skill-name</code>. Claude Code drops descriptions when there are too many skills.</li>
-        <li><strong>A neighbour takes the request</strong><code>find_conflicts.py</code> names it.</li>
+        <li><strong>A neighbour takes the request</strong>Another skill answers to the same words. Forgeron tells you which one.</li>
         <li><strong>Missing words</strong>The description does not talk like your users, or not in their language.</li>
         <li><strong>Request too simple</strong>An agent does not load a skill for something it can already do.</li>
       </ol></div>
@@ -396,13 +397,13 @@ Bilan : 1 critique · 1 élevé · 3 moyen · 1 faible · 1 info
       <ol>
         <li><strong>Description too broad</strong>It names a whole field instead of an action.</li>
         <li><strong>Too insistent</strong>"Always" and "mandatory" make recent models trigger for nothing.</li>
-        <li><strong>No boundary</strong>Add "Not for [what the neighbour does] (see [its name])" to the description: it separates two close skills.</li>
+        <li><strong>No boundary</strong>Forgeron adds "Not for [what the neighbour does] (see [its name])" to the description: it separates two close skills.</li>
       </ol></div>
     <div class="pane"><h3>It triggers, but is not followed</h3>
       <ol>
         <li><strong>A rule that must hold every time</strong>Only a command that the agent runs automatically (hook) guarantees it. Forgeron ships two models: one refuses a command to the agent, the other blocks a <code>git push</code>.</li>
-        <li><strong>A fixed order</strong>Put it in a script.</li>
-        <li><strong>A matter of judgement</strong>Make it a standing rule, higher in the file, action first.</li>
+        <li><strong>A fixed order</strong>Forgeron puts the steps in a script, which the agent runs in one go.</li>
+        <li><strong>A matter of judgement</strong>Forgeron makes it a standing rule, higher in the file, action first.</li>
         <li><strong>A long conversation</strong>The agent ends up summarising it (compaction), and may forget the skill. Call it again by name.</li>
       </ol></div>
   </div>
@@ -410,51 +411,73 @@ Bilan : 1 critique · 1 élevé · 3 moyen · 1 faible · 1 info
 
 <section class="band" id="tools">
   <header>
-    <h2>The tools</h2>
-    <p>Forgeron runs them for you. They also work on their own, or in the automatic checks of a project (continuous integration): Python 3.9 or later, nothing else to install. Each has a <code>--help</code>, and most have a <code>--json</code>. Their messages are in French. Exit code 2 always means that the tool could not do its work: a wrong command, an unreadable file, nothing to work on.</p>
+    <h2>The tools Forgeron uses for you</h2>
+    <p>You have nothing to run: just ask. The agent picks the tool and answers in plain words.</p>
   </header>
   <div>
-  <label for="find-tool" class="note js-only">Search for a tool, an option or a need</label>
+  <label for="find-tool" class="note js-only">Search for a tool or a need</label>
   <input class="find js-only" id="find-tool" type="search" autocomplete="off">
-  <details class="tool" data-words="create new start template scaffold"><summary><b>init_skill.py</b><span>Creates a skill folder from one of seven templates</span></summary><div>
-    <pre><code>init_skill.py write-release-notes --type file-generator --path ~/skills --lang en</code></pre>
-    <p>Types: <code>workflow</code>, <code>knowledge</code>, <code>file-generator</code>, <code>tool-integration</code>, <code>style-guide</code>, <code>code-conventions</code>, <code>analysis</code>.</p></div></details>
-  <details class="tool" data-words="convert import turn into cursor copilot agents claude.md"><summary><b>import_rules.py</b><span>Finds what deserves a skill in your rules, commands and instructions</span></summary><div>
-    <pre><code>import_rules.py scan my-project
+  <ul class="tools">
+    <li data-words="create new start template scaffold"><b>init_skill.py</b><span>Creates a skill folder from one of seven templates</span></li>
+    <li data-words="convert import turn into cursor copilot agents claude.md"><b>import_rules.py</b><span>Finds what deserves a skill in your rules, commands and instructions</span></li>
+    <li data-words="search documentation verify evidence outdated update refresh link"><b>sources.py</b><span>Looks for sources, links each fact to its own, spots what has aged</span></li>
+    <li data-words="validate verify error header standard"><b>validate_skill.py</b><span>Checks format, limits, links and compatibility</span></li>
+    <li data-words="quality review fix improve score"><b>lint_quality.py</b><span>Scores the writing out of 100, with what to fix first</span></li>
+    <li data-words="security safe unsafe danger dangerous check virus malware trap audit"><b>security_audit.py</b><span>Looks for risks in a folder or archive, without running anything</span></li>
+    <li data-words="test trigger activate fire description"><b>trigger_eval.py</b><span>Tests whether the skill triggers when it should, and only then</span></li>
+    <li data-words="conflict duplicate neighbour similar overlap"><b>find_conflicts.py</b><span>Finds skills that compete for the same requests</span></li>
+    <li data-words="test evaluate try case"><b>eval_kit.py</b><span>Prepares runs with and without the skill, and blind judging</span></li>
+    <li data-words="measure compare gain useful effective statistics"><b>benchmark.py</b><span>Computes the gain and says whether it is proven</span></li>
+    <li data-words="report review read page feedback"><b>report_html.py</b><span>Builds the page to review the results and leave your remarks</span></li>
+    <li data-words="relevance useful sort triage keep choose tidy"><b>relevance.py</b><span>Judges an idea, a skill, or everything installed</span></li>
+    <li data-words="merge combine join split separate shorten contradiction"><b>merge_skills.py</b><span>Compares, prepares and verifies a merge or a split</span></li>
+    <li data-words="number release publish"><b>bump_version.py</b><span>Updates the version and fills the changelog</span></li>
+    <li data-words="archive zip share send publish export claude.ai"><b>package_skill.py</b><span>Builds the .skill archive, identical on every machine</span></li>
+    <li data-words="install uninstall delete remove undo restore copy team"><b>install_skill.py</b><span>Installs, lists, removes and restores, for eight agents</span></li>
+  </ul>
+  <p id="no-tool" hidden>No tool matches.</p>
+  <details class="dev">
+    <summary>For developers: run them yourself, or in continuous integration</summary>
+    <p>From the repository: <code>python3 forgeron/scripts/&lt;tool&gt;</code>. They need Python 3.9 or later, and nothing else to install. Each has a <code>--help</code>, and most have a <code>--json</code>. Their messages are in French. Exit code 2 always means that the tool could not do its work: a wrong command, an unreadable file, nothing to work on.</p>
+    <div class="run"><h3>init_skill.py</h3><div>
+      <pre><code>init_skill.py write-release-notes --type file-generator --path ~/skills --lang en</code></pre>
+      <p>Types: <code>workflow</code>, <code>knowledge</code>, <code>file-generator</code>, <code>tool-integration</code>, <code>style-guide</code>, <code>code-conventions</code>, <code>analysis</code>.</p></div></div>
+    <div class="run"><h3>import_rules.py</h3><div>
+      <pre><code>import_rules.py scan my-project
 import_rules.py draft my-project/.cursor/rules/release.mdc --out skills</code></pre>
-    <p>Reads Cursor rules, commands, Copilot instructions, <code>AGENTS.md</code> and <code>CLAUDE.md</code>. <code>draft</code> writes a draft from a single one of these files.</p></div></details>
-  <details class="tool" data-words="search verify evidence outdated update refresh link"><summary><b>sources.py</b><span>Looks for sources, links each fact to its own, spots what has aged</span></summary><div>
-    <pre><code>sources.py scan my-project --topic "publishing"
+      <p>Reads Cursor rules, commands, Copilot instructions, <code>AGENTS.md</code> and <code>CLAUDE.md</code>. <code>draft</code> writes a draft from a single one of these files.</p></div></div>
+    <div class="run"><h3>sources.py</h3><div>
+      <pre><code>sources.py scan my-project --topic "publishing"
 sources.py lookup pypi:httpx npm:vite@7.0.0 eol:nodejs@20
 sources.py read https://docs.pypi.org/trusted-publishers/ --topic "publish"
 sources.py add my-skill --from lot.json
 sources.py check my-skill --online
 sources.py check my-skill --changes release-notes.md
 sources.py report my-skill</code></pre>
-    <p><code>lot.json</code> is the file where you note your sources; the template is in <code>references/sourcing.md</code>. <code>report</code> turns them into a readable page.</p>
-    <p><code>lookup</code> reads PyPI, npm, crates.io, RubyGems, Go, Maven, NuGet, GitHub and endoflife.date: version, licence, documentation, security advisories. <code>read</code> gives the exact text of a page on your topic, with the limits and conditions it states. Only <code>lookup</code>, <code>read</code> and <code>check --online</code> use the network.</p></div></details>
-  <details class="tool" data-words="validate verify error header standard"><summary><b>validate_skill.py</b><span>Checks format, limits, links and compatibility</span></summary><div>
-    <pre><code>validate_skill.py my-skill
+      <p><code>lot.json</code> is the file where you note your sources; the template is in <code>references/sourcing.md</code>. <code>report</code> turns them into a readable page.</p>
+      <p><code>lookup</code> reads PyPI, npm, crates.io, RubyGems, Go, Maven, NuGet, GitHub and endoflife.date: version, licence, documentation, security advisories. <code>read</code> gives the exact text of a page on your topic, with the limits and conditions it states. Only <code>lookup</code>, <code>read</code> and <code>check --online</code> use the network.</p></div></div>
+    <div class="run"><h3>validate_skill.py</h3><div>
+      <pre><code>validate_skill.py my-skill
 validate_skill.py my-skill --profile claude-code --strict</code></pre>
-    <p>Exit codes: 0 valid, 1 error, 3 warning with <code>--strict</code>.</p></div></details>
-  <details class="tool" data-words="quality review fix improve score"><summary><b>lint_quality.py</b><span>Scores the writing out of 100, with what to fix first</span></summary><div>
-    <pre><code>lint_quality.py my-skill --min 80</code></pre>
-    <p>The letter from A to D says something else: whether anything proves that the skill helps.</p></div></details>
-  <details class="tool" data-words="security safe unsafe danger dangerous check virus malware trap audit"><summary><b>security_audit.py</b><span>Looks for risks in a folder or archive, without running anything</span></summary><div>
-    <pre><code>security_audit.py downloaded-skill.zip
+      <p>Exit codes: 0 valid, 1 error, 3 warning with <code>--strict</code>.</p></div></div>
+    <div class="run"><h3>lint_quality.py</h3><div>
+      <pre><code>lint_quality.py my-skill --min 80</code></pre>
+      <p>The letter from A to D says something else: whether anything proves that the skill helps.</p></div></div>
+    <div class="run"><h3>security_audit.py</h3><div>
+      <pre><code>security_audit.py downloaded-skill.zip
 security_audit.py my-skill --min-severity medium
 security_audit.py --rules</code></pre>
-    <p><code>--rules</code> prints everything it looks for. Exit codes: 0 nothing above low, 3 medium, 1 high, 4 critical.</p></div></details>
-  <details class="tool" data-words="test trigger activate fire description"><summary><b>trigger_eval.py</b><span>Tests whether the skill triggers when it should, and only then</span></summary><div>
-    <pre><code>trigger_eval.py my-skill my-skill/evals/trigger_queries.json --mode static
+      <p><code>--rules</code> prints everything it looks for. Exit codes: 0 nothing above low, 3 medium, 1 high, 4 critical.</p></div></div>
+    <div class="run"><h3>trigger_eval.py</h3><div>
+      <pre><code>trigger_eval.py my-skill my-skill/evals/trigger_queries.json --mode static
 trigger_eval.py my-skill my-skill/evals/trigger_queries.json --mode live --dry-run
 trigger_eval.py my-skill my-skill/evals/trigger_queries.json --variants descriptions.json</code></pre>
-    <p><code>static</code> is free and approximate: it names what holds the description back, its language, missing words or no "when". <code>live</code> really runs Claude Code; <code>--dry-run</code> states the cost first. <code>--variants</code> compares several descriptions. <code>--fixture</code> gives a folder of files to the requests that mention some.</p></div></details>
-  <details class="tool" data-words="conflict duplicate neighbour similar overlap"><summary><b>find_conflicts.py</b><span>Finds skills that compete for the same requests</span></summary><div>
-    <pre><code>find_conflicts.py
-find_conflicts.py --skill my-skill</code></pre></div></details>
-  <details class="tool" data-words="test evaluate try case"><summary><b>eval_kit.py</b><span>Prepares runs with and without the skill, and blind judging</span></summary><div>
-    <pre><code>eval_kit.py check my-skill
+      <p><code>static</code> is free and approximate: it names what holds the description back, its language, missing words or no "when". <code>live</code> really runs Claude Code; <code>--dry-run</code> states the cost first. <code>--variants</code> compares several descriptions. <code>--fixture</code> gives a folder of files to the requests that mention some.</p></div></div>
+    <div class="run"><h3>find_conflicts.py</h3><div>
+      <pre><code>find_conflicts.py
+find_conflicts.py --skill my-skill</code></pre></div></div>
+    <div class="run"><h3>eval_kit.py</h3><div>
+      <pre><code>eval_kit.py check my-skill
 eval_kit.py prepare my-skill --only without_skill  # creates iteration-1
 eval_kit.py prepare my-skill                       # creates iteration-2
 eval_kit.py status my-skill-workspace/iteration-2
@@ -463,37 +486,36 @@ eval_kit.py reveal my-skill-workspace/iteration-2
 eval_kit.py prepare my-skill --final               # creates iteration-3
 eval_kit.py snapshot my-skill
 eval_kit.py convert my-skill</code></pre>
-    <p>Each <code>prepare</code> creates the next folder of runs, and tells you how to do them. <code>--only without_skill</code> shows what the agent misses on its own, before you write the skill. <code>blind</code> hides from the judge which answer used the skill, <code>reveal</code> gives the result. <code>--final</code> prepares the cases kept for the end. <code>snapshot</code> keeps the current version before you change it. <code>convert</code> prepares the cases for <code>claude plugin eval</code>, the test command of Claude Code.</p></div></details>
-  <details class="tool" data-words="measure compare gain useful effective statistics"><summary><b>benchmark.py</b><span>Computes the gain and says whether it is proven</span></summary><div>
-    <pre><code>benchmark.py my-skill-workspace/iteration-2 --skill my-skill --agent claude-code --model sonnet</code></pre>
-    <p>Run it again on the folder created by <code>--final</code>: only the cases kept for the end can prove a gain.</p></div></details>
-  <details class="tool" data-words="report review read page feedback"><summary><b>report_html.py</b><span>Builds the page to review the results and leave your remarks</span></summary><div>
-    <pre><code>report_html.py my-skill-workspace/iteration-2 --lang en</code></pre></div></details>
-  <details class="tool" data-words="relevance useful sort triage keep choose tidy"><summary><b>relevance.py</b><span>Judges an idea, a skill, or everything installed</span></summary><div>
-    <pre><code>relevance.py --idea "review our contracts"
+      <p>Each <code>prepare</code> creates the next folder of runs, and tells you how to do them. <code>--only without_skill</code> shows what the agent misses on its own, before you write the skill. <code>blind</code> hides from the judge which answer used the skill, <code>reveal</code> gives the result. <code>--final</code> prepares the cases kept for the end. <code>snapshot</code> keeps the current version before you change it. <code>convert</code> prepares the cases for <code>claude plugin eval</code>, the test command of Claude Code.</p></div></div>
+    <div class="run"><h3>benchmark.py</h3><div>
+      <pre><code>benchmark.py my-skill-workspace/iteration-2 --skill my-skill --agent claude-code --model sonnet</code></pre>
+      <p>Run it again on the folder created by <code>--final</code>: only the cases kept for the end can prove a gain.</p></div></div>
+    <div class="run"><h3>report_html.py</h3><div>
+      <pre><code>report_html.py my-skill-workspace/iteration-2 --lang en</code></pre></div></div>
+    <div class="run"><h3>relevance.py</h3><div>
+      <pre><code>relevance.py --idea "review our contracts"
 relevance.py my-skill --need weekly --knows no
 relevance.py --installed</code></pre>
-    <p><code>--need</code> says how often you need it. <code>--knows no</code> says that the agent cannot already do it alone.</p></div></details>
-  <details class="tool" data-words="merge combine join split separate shorten contradiction"><summary><b>merge_skills.py</b><span>Compares, prepares and verifies a merge or a split</span></summary><div>
-    <pre><code>merge_skills.py compare skill-a skill-b
+      <p><code>--need</code> says how often you need it. <code>--knows no</code> says that the agent cannot already do it alone.</p></div></div>
+    <div class="run"><h3>merge_skills.py</h3><div>
+      <pre><code>merge_skills.py compare skill-a skill-b
 merge_skills.py prepare skill-a skill-b --name new-skill --out folder
 merge_skills.py verify folder/new-skill --from skill-a skill-b</code></pre>
-    <p><code>verify</code> also helps after you shortened a skill: give it the old version, and it names what is gone.</p></div></details>
-  <details class="tool" data-words="number release publish"><summary><b>bump_version.py</b><span>Updates the version and fills the changelog</span></summary><div>
-    <pre><code>bump_version.py my-skill minor -m "Handle pull requests without a label"</code></pre></div></details>
-  <details class="tool" data-words="archive zip share send publish export claude.ai"><summary><b>package_skill.py</b><span>Builds the .skill archive, identical on every machine</span></summary><div>
-    <pre><code>package_skill.py my-skill --dry-run
+      <p><code>verify</code> also helps after you shortened a skill: give it the old version, and it names what is gone.</p></div></div>
+    <div class="run"><h3>bump_version.py</h3><div>
+      <pre><code>bump_version.py my-skill minor -m "Handle pull requests without a label"</code></pre></div></div>
+    <div class="run"><h3>package_skill.py</h3><div>
+      <pre><code>package_skill.py my-skill --dry-run
 package_skill.py my-skill</code></pre>
-    <p><code>--dry-run</code> makes the same checks without writing the archive. A <code>.env</code> file never goes into the archive: it may hold passwords.</p></div></details>
-  <details class="tool" data-words="install uninstall delete remove undo restore copy team"><summary><b>install_skill.py</b><span>Installs, lists, removes and restores, for eight agents</span></summary><div>
-    <pre><code>install_skill.py add my-skill --agent claude-code codex --dry-run
+      <p><code>--dry-run</code> makes the same checks without writing the archive. A <code>.env</code> file never goes into the archive: it may hold passwords.</p></div></div>
+    <div class="run"><h3>install_skill.py</h3><div>
+      <pre><code>install_skill.py add my-skill --agent claude-code codex --dry-run
 install_skill.py list
 install_skill.py remove my-skill --all
 install_skill.py restore my-skill --all</code></pre>
-    <p>By default the skill is for all your projects; with <code>--scope project</code>, for a single one. <code>--link</code> creates a link instead of a copy, handy while you are still working on it.</p>
-    <p><code>list</code> also says what changed since the installation. <code>--expect</code> refuses any content that differs from the one you audited, except with <code>--link</code>, which follows every change in the folder.</p></div></details>
-  <p id="no-tool" hidden>No tool matches.</p>
-  <p class="note" style="margin-top:20px">Run them with <code>python3 forgeron/scripts/&lt;tool&gt;</code> from the repository.</p>
+      <p>By default the skill is for all your projects; with <code>--scope project</code>, for a single one. <code>--link</code> creates a link instead of a copy, handy while you are still working on it.</p>
+      <p><code>list</code> also says what changed since the installation. <code>--expect</code> refuses any content that differs from the one you audited, except with <code>--link</code>, which follows every change in the folder.</p></div></div>
+  </details>
   </div>
 </section>
 
@@ -502,7 +524,7 @@ install_skill.py restore my-skill --all</code></pre>
     <div>
       <h2>What is inside a skill</h2>
       <p style="margin-top:20px">Only <code>SKILL.md</code> is required. The rest is read when needed, and costs nothing until then.</p>
-      <p>Next to the skill, Forgeron keeps a work folder, <code>my-skill-workspace/</code>: old versions, runs (<code>iteration-1</code>, <code>iteration-2</code>…), merge notes. Keep it: the measured gain and the reasons behind a merge are only there. If you must delete it, first copy the <code>benchmark.json</code> of your final measure into the <code>evals/results/</code> folder of the skill (create it if it is missing).</p>
+      <p>Next to the skill, Forgeron keeps a work folder, <code>my-skill-workspace/</code>: old versions, runs (<code>iteration-1</code>, <code>iteration-2</code>…), merge notes. Keep it: the measured gain and the reasons behind a merge are only there. Before you delete it, ask Forgeron to copy the <code>benchmark.json</code> of your final measure into the <code>evals/results/</code> folder of the skill.</p>
     </div>
     <dl class="files">
       <div><dt>SKILL.md</dt><dd>the instructions, under 300 lines</dd></div>
@@ -522,7 +544,7 @@ install_skill.py restore my-skill --all</code></pre>
 <section class="band" id="agents">
   <header>
     <h2>Which agents?</h2>
-    <p>The format is shared. In your home folder, two folders are enough for all eight: <code>~/.claude/skills/</code> for Claude Code, <code>~/.agents/skills/</code> for the others. In a project, the terminal version of Grok Build also needs <code>.grok/skills/</code>.</p>
+    <p>The format is shared, and Forgeron puts each skill in the right place. In your home folder, two folders are enough for all eight: <code>~/.claude/skills/</code> for Claude Code, <code>~/.agents/skills/</code> for the others. In a project, <code>.claude/skills/</code> and <code>.agents/skills/</code> are enough.</p>
   </header>
   <div class="scroll"><table class="stack">
     <thead><tr><th>Agent</th><th>Call by name</th><th>Good to know</th></tr></thead>
@@ -542,8 +564,9 @@ install_skill.py restore my-skill --all</code></pre>
 <section class="band sunk" id="faq">
   <header><h2>Questions</h2></header>
   <div class="faq">
-    <details><summary>Does my data leave my machine?</summary><p>The tools work locally. Only <code>sources.py lookup</code>, <code>sources.py read</code>, <code>sources.py check --online</code> and the <code>live</code> triggering test use the network. <code>check --online</code> opens every page quoted in the skill and in <code>sources.json</code>, and sends the names of packages and repositories to their registries (PyPI, npm, crates.io, GitHub…): for a confidential skill, stay with the offline check. In its web searches, Forgeron is told to use no client name and no personal data.</p></details>
-    <details><summary>Does it cost anything?</summary><p>Every check is free, except the <code>live</code> triggering test. That test and the runs with and without the skill use your plan or your credit (tokens), like any other task: Forgeron asks for your consent before it starts them.</p></details>
+    <details><summary>Do I have to run Python commands?</summary><p>No. You ask, and your agent runs the tools it needs by itself. Depending on your settings, it asks for your consent first. It only needs Python 3.9 or later on your machine, except on claude.ai. The only Python command to type yourself is the one that installs Forgeron by hand, if you pick that method.</p></details>
+    <details><summary>Does my data leave my machine?</summary><p>As with any request, your agent sends what it reads to the model. On top of that, Forgeron goes online to look for sources, to check those of a skill, and to test triggering with real calls. When it checks, it opens every page quoted in the skill and in <code>sources.json</code>, and sends the names of packages and repositories to their registries (PyPI, npm, crates.io, GitHub…). For a confidential skill, tell it to stay offline: it keeps to the checks done on your machine. In its web searches, it is told to use no client name and no personal data.</p><p>On the tool side, only <code>sources.py lookup</code>, <code>sources.py read</code>, <code>sources.py check --online</code> and <code>trigger_eval.py --mode live</code> use the network.</p></details>
+    <details><summary>Does it cost anything?</summary><p>Every check is free, except the triggering test with real calls. That test and the runs with and without the skill use your plan or your credit (tokens), like any other task: Forgeron asks for your consent before it starts them.</p></details>
     <details><summary>Can it change or delete my skills without asking?</summary><p>It installs, replaces and removes nothing without your consent, and keeps a copy of what it removes. When you ask it to improve a skill, it shows you the important changes before making them, and keeps the old version. A merge is prepared in a new folder, and the originals stay untouched.</p></details>
     <details><summary>Why are its instructions in French?</summary><p>French is its author's language. Forgeron answers requests in English and in French, and writes each skill in the language of its users.</p></details>
     <details><summary>Does a score of 90 mean my skill is good?</summary><p>It means it is well written. A study of 62 skills found no link between this kind of score and the real gain. Only the comparison with and without the skill can tell.</p></details>

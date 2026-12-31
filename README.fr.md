@@ -23,7 +23,7 @@
   <a href="#installer">Installer</a> ·
   <a href="#demande-simplement">Demander</a> ·
   <a href="#ce-qui-change-avec-forgeron">Ce qui change</a> ·
-  <a href="#les-outils">Outils</a> ·
+  <a href="#les-outils-que-forgeron-utilise-pour-toi">Outils</a> ·
   <a href="#ce-quil-ne-promet-pas">Limites</a> ·
   <a href="forgeron/CHANGELOG.md">Journal</a>
 </p>
@@ -36,6 +36,8 @@ Il marche avec Claude Code, Codex, Cursor, Gemini CLI, Antigravity, GitHub Copil
 
 ## Installer
 
+Une seule méthode suffit. Sauf pour claude.ai, il faut aussi [Python 3.9 ou plus](https://www.python.org/downloads/) sur ta machine : ton agent s'en sert pour lancer les outils de Forgeron. Toi, tu n'as qu'à demander.
+
 **Claude Code** 2.1.275 ou plus, dans une session :
 ```text
 /plugin install forgeron --marketplace Lasryy/forgeron
@@ -47,7 +49,7 @@ npx skills add Lasryy/forgeron -g
 ```
 Sans `-g`, l'installation ne vaut que pour le projet ouvert.
 
-**À la main**, sans rien d'autre que Python :
+**À la main**, si les autres méthodes ne te conviennent pas :
 ```bash
 git clone --depth 1 https://github.com/Lasryy/forgeron.git
 cd forgeron
@@ -76,9 +78,9 @@ Dans Codex, commence ta demande par `$forgeron`, ou par `$nom-du-skill` pour un 
 
 ## Ce qui change avec Forgeron
 
-- **Rien n'est écrit de mémoire en douce.** Chaque valeur, commande ou limite renvoie à une source dans `sources.json`, ou porte « à vérifier » dans le skill lui-même. `sources.py read` lit le texte exact d'une page, avec ses limites et ses conditions. `sources.py check --online` compare chaque citation à sa page, puis retrouve ce qui a vieilli : pages disparues ou réécrites, versions dépassées, paquets qui n'existent pas.
-- **Il dit si un skill vaut la peine.** Besoin, gain, déclenchement, doublons, coût, fraîcheur : une note avec sa fourchette, où chaque critère est mesuré, déclaré, estimé ou inconnu. Quand un skill n'est pas la bonne forme, il propose autre chose : une commande lancée automatiquement (hook), avec deux modèles prêts à adapter, un accès à un service (connecteur) ou une simple règle.
-- **Il fusionne sans perte cachée.** Chaque règle, valeur, fichier et test d'origine est cherché dans le résultat. Une règle abandonnée a une raison écrite. Il compare les mots, pas le sens : lance aussi les tests des deux originaux.
+- **Rien n'est écrit de mémoire en douce.** Chaque valeur, commande ou limite renvoie à une source dans `sources.json`, ou porte « à vérifier » dans le skill lui-même. Forgeron lit le texte exact des pages, avec leurs limites et leurs conditions. Demande-lui de vérifier les sources d'un skill : il compare chaque citation à sa page, puis retrouve ce qui a vieilli : pages disparues ou réécrites, versions dépassées, paquets qui n'existent pas.
+- **Il dit si un skill vaut la peine.** Besoin, gain, déclenchement, doublons, coût, fraîcheur : une note avec sa fourchette, où chaque critère est mesuré, déclaré, estimé ou inconnu. Quand un skill n'est pas la bonne forme, il propose autre chose : une commande lancée automatiquement (hook), avec deux modèles qu'il adapte à ton cas, un accès à un service (connecteur) ou une simple règle.
+- **Il fusionne sans perte cachée.** Chaque règle, valeur, fichier et test d'origine est cherché dans le résultat. Une règle abandonnée a une raison écrite. Cette vérification compare les mots, pas le sens : Forgeron refait donc aussi les tests des deux originaux, avec ton accord.
 - **Il mesure avant de conclure.** Un gain n'est annoncé qu'avec au moins 6 cas différents, gardés pour la fin et jamais utilisés pour corriger le skill, et moins de 5 % de chances d'être dû au hasard. Sinon, il écrit « gain probable », « déjà acquis » ou « non concluant ».
 - **Il fait le tri dans tes skills installés**, y compris ceux dont Claude Code a retiré la description sans te prévenir.
 
@@ -95,9 +97,9 @@ Il n'est jamais parti à tort sur les 30 demandes voisines.
 
 La qualité du travail rendu n'est pas encore prouvée. Un premier essai de 14 demandes, avec une version de travail de la 2.0, n'a pas montré de gain net avec Sonnet 5.6 : 108 vérifications réussies sur 113 avec Forgeron, et déjà 104 sur 112 sans aucun skill. La mesure sur des demandes neuves reste à faire.
 
-## Les outils
+## Les outils que Forgeron utilise pour toi
 
-Le skill s'en sert pour toi. Ils marchent aussi seuls, ou en intégration continue : Python 3.9+, rien d'autre à installer. Chacun a un `--help`, et la plupart un `--json`.
+Tu n'as rien à lancer : demande, l'agent choisit l'outil et te répond en clair.
 
 | Script | Rôle |
 |---|---|
@@ -118,20 +120,29 @@ Le skill s'en sert pour toi. Ils marchent aussi seuls, ou en intégration contin
 | `package_skill.py` | crée l'archive `.skill` |
 | `install_skill.py` | installe, liste, retire et remet, pour huit agents |
 
+<details>
+<summary>Pour les développeurs : les lancer soi-même, ou en intégration continue</summary>
+
+Il leur faut Python 3.9 ou plus, et rien d'autre à installer. Chacun a un `--help`, et la plupart un `--json`. Toutes les commandes sont dans la [documentation](https://lasryy.github.io/forgeron/fr/#tools).
+
 ```bash
 python3 forgeron/scripts/relevance.py --installed                # le tri dans tes skills
 python3 forgeron/scripts/security_audit.py skill-telecharge.zip  # avant d'installer
 python3 forgeron/scripts/merge_skills.py compare skill-a skill-b # faut-il les réunir ?
 ```
 
+</details>
+
 ## Ce qu'il ne promet pas
 
 - **L'audit ne prouve pas qu'un skill est sûr.** Il cherche des signes de danger connus, et liste ce qu'il n'a pas pu lire : tu dois encore lire le skill toi-même.
 - **Une bonne note ne prouve pas qu'un skill aide.** Seule la comparaison avec et sans lui le montre, pour l'agent et le modèle testés.
-- **Le test de déclenchement gratuit est une approximation.** Le mode `live` lance vraiment Claude Code, et consomme ton forfait ou ton crédit.
+- **Le test de déclenchement gratuit est une approximation.** Le vrai test lance Claude Code pour de bon, et consomme ton forfait ou ton crédit : Forgeron te demande ton accord avant.
 - **Certaines étapes demandent un agent neuf**, qui n'a rien vu du travail : un sous-agent, ou une autre session. Sans lui, Forgeron le dit et note le résultat comme biaisé.
 
 ## Vérifier Forgeron lui-même
+
+Seulement si tu modifies Forgeron, ou si tu veux le contrôler toi-même :
 
 ```bash
 python3 tests/run.py                                          # tous les tests
