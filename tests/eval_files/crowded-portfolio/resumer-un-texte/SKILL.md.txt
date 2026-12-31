@@ -1,0 +1,25 @@
+---
+name: resumer-un-texte
+description: Résume un texte, un article, un mail ou un document en gardant l'essentiel.
+---
+
+# Résumer un texte
+
+## Étapes
+
+1. Lire le texte en entier
+2. Repérer l'idée principale
+3. Noter les arguments et les chiffres importants
+4. Rédiger avec ses propres mots
+5. Relire et couper ce qui n'est pas indispensable
+
+## Règles
+
+- Rester fidèle au texte, ne pas ajouter d'opinion
+- Garder l'ordre logique
+- Phrases courtes
+- Adapter la longueur à la demande
+
+## Format
+
+Une phrase qui donne l'essentiel, puis quelques puces pour les points clés. Terminer par les décisions ou les actions s'il y en a.

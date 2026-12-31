@@ -1,0 +1,48 @@
+# Procédure de clôture mensuelle
+
+Lorvanne Outillage, service comptabilité
+Solène, version du 10 mars 2025
+
+Ce document décrit ce qu'on fait entre la fin du mois et le verrouillage de la période dans Gescarol. Bérengère est partie en décembre avec la moitié de la méthode dans la tête, j'écris donc ce qu'elle faisait et ce qu'on fait maintenant.
+
+## 1. Délai
+
+La période est verrouillée à J+8, en jours ouvrés. Maëlle, notre DAF, présente les chiffres au comité de direction dans la foulée, donc un jour de retard chez nous se voit tout de suite chez elle.
+
+## 2. Banque et clients
+
+Octave récupère les relevés des deux comptes, fait les rapprochements et lettre les règlements. Un virement qu'on n'arrive pas à identifier passe en 471 en attendant de savoir d'où il vient.
+
+Quand un client ne paie pas, on déprécie la créance : 25 % du HT au-delà de 90 jours de retard, 100 % au-delà de 180 jours.
+
+## 3. Fournisseurs
+
+Les factures non parvenues (FNP) sont provisionnées à partir de 300 € HT. Il y en a tous les mois, surtout chez les transporteurs, qui facturent avec deux bonnes semaines de retard.
+
+Les retours de marchandise et les remises de fin d'année donnent droit à des avoirs que les fournisseurs tardent à nous envoyer. L'an dernier on les avait déduits des factures à recevoir, et au moment de l'audit plus personne ne savait justifier le solde. Un avoir à recevoir ne se compense donc jamais avec une FNP, même chez le même fournisseur : il a sa ligne à part en 4098. C'est Jade qui tient la liste des retours en cours.
+
+## 4. Achats en devises
+
+Les factures en dollars qu'on doit encore à la fin du mois sont converties au taux moyen du mois.
+
+## 5. Congés payés
+
+Calcul classique à partir du journal de paie, avec 45 % de charges sociales par-dessus.
+
+Note : contrairement aux autres provisions, celle-ci n'est pas extournée. On garde le montant du mois précédent et on passe seulement la différence.
+
+## 6. Immobilisations
+
+C'est moi qui tiens le fichier. L'amortissement démarre le jour de la mise en service, pas à la date de la facture. La filmeuse de l'entrepôt est restée trois mois dans son carton, pendant ces trois mois on n'a rien amorti.
+
+## 7. Filiale de Namur
+
+Namur nous achète de l'outillage et nous refacture une partie du transport. Chaque mois, Octave envoie notre solde à Pieter, qui tient la comptabilité là-bas, et Pieter répond avec le sien.
+
+## 8. Écritures de clôture
+
+Elles vont toutes dans le journal ODC. Les FNP et les charges constatées d'avance sont extournées au 1er du mois suivant.
+
+## 9. Analyse et verrouillage
+
+Karim compare les chiffres du mois au budget et commente les postes qui s'en écartent de plus de 10 %. Je relis la balance, puis je verrouille.

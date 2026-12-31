@@ -1,0 +1,27 @@
+# Fiche de nuit du … au …
+
+<!-- On la poste même quand il ne s'est rien passé : dans ce cas, écrire « RAS » et c'est tout.
+     Sans fiche, on ne sait pas si la nuit était calme ou si personne n'était là. -->
+
+- De garde :
+- Suppléant :
+
+## État au petit matin
+
+(coller la sortie de scripts/etat-nuit.sh)
+
+## Ce qui a sonné
+
+| Heure UTC | Alerte | Ce que j'ai fait |
+|---|---|---|
+|  |  |  |
+
+## Ce que j'ai changé en production
+
+## À surveiller aujourd'hui
+
+## Incidents ouverts pendant la nuit
+
+- Canal :
+- Refermé à (UTC) :
+- Compte rendu, s'il en faut un : à publier au plus tard 48 h après la fermeture.

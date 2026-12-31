@@ -1,0 +1,11 @@
+---
+description: Déploie une version sur un environnement
+argument-hint: "[environnement] [version]"
+---
+
+Déploie la version $2 sur $1.
+
+1. Vérifie que l'étiquette `boutique-v$2` existe.
+2. Lance `pnpm deploy --env $1 --tag boutique-v$2`.
+3. Attends que `/health` réponde 200 trois fois de suite, à 20 secondes d'intervalle.
+4. Sur `production`, demande une confirmation avant l'étape 2.

@@ -1,0 +1,48 @@
+---
+name: changelog-writer
+description: >-
+  Met à jour le fichier CHANGELOG.md d'un dépôt à partir des commits et des
+  tickets. À utiliser quand l'utilisateur veut compléter le changelog, tenir le
+  journal des modifications ou documenter une version pour les développeurs.
+license: Apache-2.0
+allowed-tools: Read Write Bash(git:*)
+metadata:
+  version: "0.9.2"
+---
+
+# Rédaction du changelog
+
+Complète `CHANGELOG.md` sans réécrire les versions déjà publiées.
+
+## Règles
+
+- Classe les entrées par composant : API, Web, Mobile, Infra.
+- Écris les dates au format français : 30/12/2026.
+- Une entrée fait 120 caractères au plus.
+- Chaque entrée renvoie au ticket Jira (`PROJ-123`) en plus de la PR.
+- Formule du point de vue de la personne qui utilise le produit.
+- Pas de superlatifs ni de langage marketing.
+- Remercie les contributeurs externes en fin de section : « Merci à @pseudo ».
+- Ne modifie jamais une section déjà publiée ; ajoute une ligne « Rectificatif » dans la version suivante.
+- Ne publie aucune CVE avant la date d'embargo indiquée dans le ticket.
+
+## Étapes
+
+1. Lis la section « Non publié » de `CHANGELOG.md`.
+2. Lance `python3 scripts/collect.py --since <tag> --json` pour obtenir commits et tickets.
+3. Ignore les commits `chore(deps)` sauf s'ils corrigent une faille de sécurité.
+4. Rédige avec `assets/template.md`.
+5. Relis : si une entrée n'a pas de ticket, demande-le au lieu de l'inventer.
+
+## Pièges
+
+- Les dates des tags sont en UTC : convertis en heure de Paris avant d'écrire la date.
+- `CHANGELOG.md` est en CRLF dans le dépôt mobile : conserve les fins de ligne.
+- Les PR annulées par un revert n'apparaissent pas.
+
+## Exemple
+
+**Entrée** : commit `fix(api): return 409 on duplicate email` ticket PROJ-812, PR #519
+**Sortie** : `- **API** : créer un compte avec un e-mail déjà pris renvoie 409 au lieu de 500. (PROJ-812, #519)`
+
+Pour les failles, suis [references/security-entries.md](references/security-entries.md).

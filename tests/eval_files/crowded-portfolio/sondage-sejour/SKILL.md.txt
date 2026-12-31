@@ -1,0 +1,18 @@
+---
+name: sondage-sejour
+description: Envoie le questionnaire de fin de séjour aux plaisanciers et rapatrie les notes. À utiliser pour le sondage, la note d'un quai ou les commentaires de retour.
+---
+
+# Sondage de fin de séjour
+
+Le questionnaire part de notre compte Avizou, deux jours après le retour du bateau.
+
+    python sondage.py envoie --semaine 2621
+    python sondage.py rapatrie --semaine 2621
+
+- six questions, la dernière est libre
+- une seule relance, au bout de 5 jours
+- une note sous 3 sur 5 ouvre un ticket pour Bérénice
+- moins de 8 réponses dans la semaine : pas de moyenne affichée pour le quai
+
+2 juillet : les deux commandes répondent `410 Gone - Avizou a cessé son activité le 30 juin 2026`. J'avais sauvegardé les notes la semaine d'avant, ouf. Le marketing envoie maintenant son propre questionnaire, avec un autre outil, et ne passe plus par nous.

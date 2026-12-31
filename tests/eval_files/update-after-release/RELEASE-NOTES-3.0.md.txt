@@ -1,0 +1,60 @@
+# shipctl 3.0
+
+7 December 2026
+
+3.0 is mostly about names. Several of them dated from the first prototype and we had been meaning to change them for years, so we did it all at once. The old names are gone, there are no aliases.
+
+## Breaking changes
+
+### `shipctl push` is now `shipctl deploy` (#2104)
+
+That's what everyone calls it, and newcomers kept confusing it with git. The arguments are the same. `shipctl push` answers `unknown command`.
+
+### `--env` is now `--target` (#2117)
+
+This applies to every command. The short form changes too, from `-e` to `-t`. `-t` used to be short for `--timeout`, which has no short form any more and has to be written out.
+
+`--env-file` is a different option and keeps its name. So does the `environments:` block in the config file.
+
+### Durations need a unit (#2121)
+
+A bare number used to mean seconds. It is now refused with `duration needs a unit`; write `600s` or `10m`. This goes for `--timeout` and, in the config file, for `grace`, `interval` and `timeout`. `--since` already worked this way.
+
+### Exit codes 4 and 5 have moved (#2098)
+
+Some CI runners keep the low numbers for themselves, so what happens on the cluster is now reported from 20 up. Codes 0 to 3 mean what they always did.
+
+| What happened | 2.x | 3.0 |
+|---|---|---|
+| no healthy instance before the timeout | 4 | 20 |
+| locked by someone else | 5 | 21 |
+
+### Config schema 3 (#2130)
+
+`shipctl.yml` now has to say `version: 3`. With `version: 2` you get `unsupported schema version`. One block has a new name: `healthcheck:` is now `readiness:`. The keys inside it are the same.
+
+### `--force` is gone (#2133)
+
+It did two things at once, skip the checks and take over a lock held by someone else, and most people only knew about one of them. There are now two options, `--skip-checks` and `--steal-lock`. Use the one you meant. They can't be combined.
+
+## Changes
+
+- `shipctl status --output json`: the field `state` is now called `phase`. Its values are lower case and two of them have a new name: `PENDING` is now `progressing`, `HEALTHY` is now `ready`, `DEGRADED` is now `degraded`. The rest of the output is the same. (#2109)
+- `shipctl top` only redraws what has changed, so it no longer flickers over a slow connection. (#2088)
+- `--strategy` defaults to `canary` instead of `rolling`: the new release gets 10% of the instances and stays there until you run `shipctl promote`. For the old behaviour, use `--strategy rolling`, or `strategy: rolling` under `deploy:` in the config file. (#2126)
+
+## New
+
+- Completion for the fish shell: `shipctl completion fish`. (#2071)
+- There is now a build for Linux on arm64. (#2140)
+- `shipctl audit export` can write CSV (`--format csv`). (#2095)
+
+## Deprecated
+
+- `shipctl lock` and `shipctl unlock`. In 3.2, `deploy` will take the lock and release it by itself, and both commands will be removed. For now they work as before and you still need them, `deploy` in 3.0 doesn't lock anything. (#2136)
+
+## Coming later
+
+- In 4.0 the config file moves from `shipctl.yml` to `shipctl.toml`. There will be a converter. 3.x only reads YAML. (#2142)
+
+Thanks to marek, ines and odile, who ran the betas on their own services.

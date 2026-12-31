@@ -1,0 +1,26 @@
+---
+name: anonymise-dump
+ description: Turn a production dump of Batelier into one that can live on a laptop. Use when someone needs a copy of prod, a dump or realistic data.
+version: 0.4
+---
+
+# Anonymise a dump
+
+Never open the raw dump on a laptop. Everything runs on the `coffre` machine and only the result
+comes back.
+
+| Column | What happens |
+|---|---|
+| `plaisancier.email` | `p<id>@exemple.invalid` |
+| `plaisancier.nom` | drawn from `noms.txt`, same id gives the same name |
+| `plaisancier.telephone` | emptied |
+| `sejour.note_quai` | emptied, people write health details in there |
+
+`empreintes_cb` and `pieces_identite` are dropped, not masked.
+
+Dates move by the same offset for a whole booking, between -21 and +21 days, always a multiple
+of 7. Otherwise departures no longer fall on a Saturday and half of the code breaks.
+
+Then `make verifie-anon`. It has to print `0 fuite`, anything else and the file stays on `coffre`.
+
+Result: `batelier-anon-AAAAMMJJ.sql.gz`. Do not load one older than 14 days.

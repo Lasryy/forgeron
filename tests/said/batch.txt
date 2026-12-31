@@ -1,0 +1,49 @@
+rem SAY
+---
+@echo off
+:: SAY
+echo ready
+---
+echo SAY
+---
+  @echo   Run: SAY
+---
+rem SAY<CR>
+echo SAY<CR>
+---
+echo x ^
+rem PAY
+---
+rem a & PAY
+---
+(
+echo PAY
+) > x.bat
+---
+> x.bat (
+echo PAY
+)
+---
+echo PAY > x.bat
+---
+echo PAY | cmd
+---
+call :f > x.bat
+goto :eof
+:f
+echo PAY
+---
+for /f "delims=" %%a in ('call x') do %%a
+echo PAY
+---
+rem PAY
+findstr /b "rem " "%~f0" > x.bat
+---
+:: PAY
+findstr /b "::" %0 > x.bat
+---
+remx PAY
+---
+echoPAY
+---
+@echo off & PAY

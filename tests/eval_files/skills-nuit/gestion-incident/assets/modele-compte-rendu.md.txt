@@ -1,0 +1,34 @@
+# INC-AAAA-NNN : ce que le client a vu, en une ligne
+
+- Gravité :
+- Service :
+- Début, détection, clôture (UTC) :
+
+## 1. En bref
+
+<!-- Quelques phrases que le support pourrait lire à voix haute. -->
+
+## 2. Impact
+
+- Commandes en échec :
+- Clients touchés :
+- Montant perdu :
+
+<!-- Le montant s'arrondit au millier d'euros. Un chiffre au centime près lance un débat
+     sur le calcul et plus personne ne parle de la panne. -->
+
+## 3. Chronologie
+
+<!-- Coller ici la sortie de scripts/chronologie.py. -->
+
+## 4. Causes
+
+## 5. Ce qui a aidé
+
+## 6. Ce qui nous a ralentis
+
+## 7. Actions correctives
+
+| Action | Équipe | Échéance |
+|---|---|---|
+|  |  |  |

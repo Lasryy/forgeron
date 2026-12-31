@@ -1,0 +1,32 @@
+---
+name: amarre-release
+description: Ship a new version of the Amarre mobile app to the stores. Use for version bumps, store texts, staged rollout and hotfixes of Amarre.
+metadata:
+  owner: theo
+  updated: 2026-06
+---
+
+# Releasing Amarre
+
+1. Bump the version. Build number = major * 10000 + minor * 100 + patch, so 3.9.2 gives 30902.
+   Never reuse a number, bump the patch.
+2. Check that the Batelier API it needs is live. The app goes after the API, never before.
+3. `pnpm release:all`, it also uploads the source maps.
+4. Store texts, see below.
+5. Android: 5 % for 48 h, 25 % for 48 h, then everyone.
+   iOS: manual release, on the day Android reaches 25 %.
+
+Stop the rollout if crash-free sessions drop under 99.3 %.
+
+## Store texts
+
+fr, en, de, nl. 480 characters each, not the 500 the stores allow, the German one gets cut on
+small phones otherwise. No prices in there.
+
+## Summer freeze
+
+Nothing goes out between 4 July and 28 August except hotfixes, with a go from Karim. A hotfix
+skips the 5 % step.
+
+`config/min-version.json` holds the oldest version we accept. Raise it only when less than 3 % of
+active users are below.

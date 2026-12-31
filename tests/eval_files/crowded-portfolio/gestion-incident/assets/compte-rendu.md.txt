@@ -1,0 +1,20 @@
+# Incident du AAAA-MM-JJ, mot clé
+
+Niveau :
+Début, détection, fin (heure de Paris) :
+
+## Frise
+
+<!-- une ligne par événement, l'heure d'abord, 15 lignes au plus -->
+
+## Impact
+
+## Cause
+
+## Ce qui a aidé
+
+## Actions
+
+| Action | Ticket | Responsable | Date |
+|---|---|---|---|
+|  | HBR- |  |  |

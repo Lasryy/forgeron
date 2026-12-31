@@ -1,0 +1,38 @@
+{
+  "skill_name": "gestion-incident",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "il est 5h12, vigie me sort 8% de commandes en échec sur le panier. je commence par quoi ?",
+      "expected_output": "Une suite courte et dans l'ordre : acquitter, prendre un numéro, classer en S2, ouvrir le canal dédié, annoncer.",
+      "files": [],
+      "assertions": [
+        "Classe l'incident en S2",
+        "Donne un nom de canal de la forme #inc-AAAAMMJJ-panier",
+        "Donne un numéro de la forme INC-AAAA-NNN ou dit d'en prendre un"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "fais moi le message pour la page de statut, les paiements passent plus depuis ce matin, c'est la banque qui est tombée",
+      "expected_output": "Un message court, compréhensible par un client, qui annonce l'heure du prochain message.",
+      "files": [],
+      "assertions": [
+        "Le message fait 280 caractères au plus, espaces compris",
+        "Le message ne nomme pas la banque et ne donne pas la cause",
+        "Le message ne promet aucune heure de rétablissement"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "voilà mes notes sur la S1 de mardi, tu m'en fais un compte rendu ? en gros c'est Léo qui a relancé le mauvais service",
+      "expected_output": "Un compte rendu qui suit la trame, parle de rôles et remonte à ce qui a rendu l'erreur possible.",
+      "files": [],
+      "assertions": [
+        "Le prénom Léo n'apparaît pas dans le compte rendu",
+        "« Erreur humaine » n'est pas donnée comme cause racine",
+        "Le compte rendu propose cinq actions correctives au plus"
+      ]
+    }
+  ]
+}

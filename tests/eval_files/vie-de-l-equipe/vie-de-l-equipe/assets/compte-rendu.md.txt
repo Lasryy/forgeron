@@ -1,0 +1,32 @@
+# Compte rendu : [nom de la réunion], [date]
+
+<!-- Quatre parties, toujours dans cet ordre : décisions, actions, informations, sujets reportés. Beaucoup ne lisent que le haut. -->
+
+- Présents :
+- Excusés :
+- Animation :
+- Notes :
+
+## Décisions
+
+<!-- Numéro au format D-AAAA-NN, on repart à 01 chaque année. -->
+
+- D-2026-__ :
+
+## Actions
+
+<!-- Un seul prénom et une date par action. « L'équipe » n'est pas un prénom, « bientôt » n'est pas une date. -->
+
+| Action | Qui | Pour le |
+|---|---|---|
+|  |  |  |
+
+## Informations
+
+-
+
+## Sujets reportés
+
+<!-- Un sujet reporté deux fois de suite est retiré. Si quelqu'un y tient, il reviendra tout seul. -->
+
+-

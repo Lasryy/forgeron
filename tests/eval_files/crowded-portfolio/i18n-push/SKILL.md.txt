@@ -1,0 +1,22 @@
+---
+name: i18n-push
+description: Push new French strings of Amarre to Tradulac and pull the translations back. Use after adding or changing any text in the app.
+---
+
+# Translations with Tradulac
+
+1. `pnpm i18n:extract`
+2. `tradulac push --lang fr`
+3. wait for the translators, two days most of the time
+4. `tradulac pull --lang en,de,nl` and commit `locales/`
+
+Keys look like `screen.element`, for instance `booking.confirm`.
+
+If `push` hangs, the token in your keychain has expired.
+
+8 Sept: `push` now stops for everybody with
+
+    Tradulac was discontinued on 1 September 2026. This project is no longer available.
+
+Nothing to fix on our side. Bérénice edits the json files by hand and Karim does not want to pay
+for another service.

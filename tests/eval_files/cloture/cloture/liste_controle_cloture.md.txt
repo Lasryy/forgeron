@@ -1,0 +1,32 @@
+# Check-list clôture
+
+Jade, à jour au 24/11/2025
+
+Mois : ____________
+
+Avant la fin du mois
+
+- [ ] J-3 : relancer tous les services, factures et notes de frais en attente
+- [ ] journal de paie récupéré
+
+La clôture
+
+- [ ] relevés des deux comptes
+- [ ] banque rapprochée
+- [ ] règlements clients lettrés
+- [ ] vieilles créances regardées avec Octave
+- [ ] FNP
+- [ ] charges constatées d'avance
+- [ ] avoirs à recevoir : liste à jour
+- [ ] comptage de l'entrepôt reçu, stock valorisé (Karim)
+- [ ] paie intégrée, congés payés passés
+- [ ] amortissements (Solène)
+- [ ] solde de Namur confirmé
+- [ ] 471 vide, ou alors on sait pourquoi
+- [ ] toutes les écritures dans ODC et nulle part ailleurs !!
+
+La fin
+
+- [ ] écarts commentés
+- [ ] J+8, période verrouillée
+- [ ] compte rendu parti

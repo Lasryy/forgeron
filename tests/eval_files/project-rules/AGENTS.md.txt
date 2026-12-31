@@ -1,0 +1,21 @@
+# Boutique : consignes pour les agents
+
+- Le gestionnaire de paquets est pnpm.
+- Les textes affichés aux clients sont en français, avec vouvoiement.
+- Les tests se lancent avec `pnpm test --run`.
+
+## Publier une version
+
+1. Vérifie que `main` est vert et que `CHANGELOG.md` a une section « À paraître ».
+2. Choisis le numéro : majeur si une route de l'API disparaît, mineur si une route s'ajoute, sinon correctif.
+3. Remplace « À paraître » par le numéro et la date au format 2026-12-30.
+4. Lance `pnpm release:check` : il refuse une version sans note de migration quand le numéro majeur change.
+5. Crée l'étiquette `boutique-vX.Y.Z`. Le préfixe est obligatoire : la chaîne de déploiement ignore les autres.
+6. Préviens l'équipe support au moins 2 heures avant le déploiement, jamais un vendredi.
+7. En cas d'échec du déploiement, relance `pnpm release:rollback` avant toute correction.
+
+Pièges : `pnpm version` crée une étiquette sans préfixe, ne l'utilise pas. Le numéro existe aussi dans `apps/mobile/app.json`.
+
+## Base de données
+
+La base de production est en lecture seule pour les agents.

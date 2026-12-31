@@ -1,0 +1,131 @@
+---
+name: deploy-with-shipctl
+description: Deploys, checks and rolls back our services with shipctl (2.x), the in-house deploy tool. Use it when someone asks to ship, release, deploy or roll back a service on staging or production, wants to know whether a deploy went through, needs a shipctl.yml for a new service, or pastes a shipctl error.
+---
+
+# Deploying with shipctl
+
+Everything that runs on our cluster goes out through `shipctl`, the platform team's command line tool. This skill is for shipctl 2.x and was last checked with 2.9.
+
+- `references/commands.md`: the commands we use, their options, the exit codes
+- `references/troubleshooting.md`: what to do when a deploy goes wrong
+- `scripts/ship.sh`: the normal deploy in one go
+- `assets/shipctl.yml`: config file for a new service
+
+## Before you start
+
+1. Get the service, the environment (`staging` or `production`) and the image tag. If the environment is missing, ask. Don't assume staging.
+2. Tags are the date and the first seven characters of the commit, like `20261019-4be07c2`. Never deploy `latest`, not even to staging.
+3. For production, also get a change number (`CHG-` and four digits) and the login of an approver. The approver can't be the person who is asking.
+4. Run `shipctl whoami`. If there is no session, the person has to run `shipctl login` themselves, it opens a browser.
+
+No tag yet? `git push origin 20261019-4be07c2` starts the build, and the image is ready about 6 minutes later.
+
+### When production is open
+
+Monday to Friday from 08:00 to 16:00 UTC, except that on Fridays it closes at 12:00. `payouts-worker` also stays put between 10:00 and 11:30, while the payout batch runs. Rollbacks are allowed at any time.
+
+## The normal deploy
+
+Staging first, then production, with the same tag. A release spends at least 30 minutes on staging before it moves on, 2 hours for the payments services (`billing-api` and `payouts-worker`).
+
+The steps are the same in both environments, and so is the order:
+
+```bash
+shipctl lock catalog-api --env staging --reason "20261019-4be07c2, asked by lena"
+shipctl check catalog-api --env staging
+shipctl push catalog-api --env staging --image 20261019-4be07c2 --timeout 600
+shipctl status catalog-api --env staging --output json
+shipctl unlock catalog-api --env staging
+```
+
+`scripts/ship.sh catalog-api staging 20261019-4be07c2` does all five. Use it whenever you can; the separate commands are for when you have to stop half-way.
+
+**Lock.** Before the check, so that nobody changes the config in between. Put the tag in `--reason`.
+
+**Check.** Pass warnings on to the person and continue. An error ends the deploy there.
+
+**Push.** It waits for the first new instance to answer, for as long as `--timeout` allows. That is a number of seconds and it depends on the service, see the table. On production, add the change number and the approver: `--note CHG-2291 --approved-by tomas`.
+
+**Status.** One healthy instance is enough for `push`, so ask `status` every 20 seconds until `state` is `HEALTHY`, 15 times at most. `PENDING` means that the other instances are still starting. On `DEGRADED`, stop waiting and roll back.
+
+**Unlock.** At the end, also when the deploy failed.
+
+If `push` exits with 4, no instance was healthy in time and the release most likely has to be rolled back; with 5, someone else has the lock and nothing was sent. `references/troubleshooting.md` covers both. Don't run `push` again just to see if it works this time.
+
+### Service by service
+
+| Service | Team | Timeout (s) | Afterwards, on production |
+|---|---|---|---|
+| `catalog-api` | catalog | 600 | nothing |
+| `storefront` | catalog | 600 | `tools/purge-cdn.sh storefront`, within 10 minutes |
+| `billing-api` | billing | 900 | compare the `invoices-created` counter with the day before |
+| `payouts-worker` | billing | 900 | check that the `payouts-pending` queue goes down |
+| `search-indexer` \* | search | 1800 | wait for `index swap complete` in the logs |
+
+A service that isn't in the table gets 600.
+
+\* It has no HTTP port. `HEALTHY` only says that the process is running, so the log line is what counts. Warn the search team in `#search` before a production deploy, results are stale for about half an hour.
+
+### Rolling or canary
+
+Ordinary services: leave `--strategy` out. shipctl then does a rolling deploy, which is what we want for them, because it finishes on its own and there is nothing to promote.
+
+`billing-api` and `payouts-worker` handle money, so on production they go out as a canary: `--strategy canary --canary-percent 10`. Watch them for 25 minutes, then run `shipctl promote billing-api --env production`. On staging they are deployed like the others.
+
+### Several services in one change
+
+Go in this order: `billing-api`, `payouts-worker`, `storefront`, and wait until one is `HEALTHY` before you start the next. When a `catalog-api` release touches `schema/`, `search-indexer` has to follow right after, because its index is built from those files. The order of the rest doesn't matter, but never ship more than 3 services in the same hour.
+
+## Rolling back
+
+After a production deploy, watch the service for 25 minutes. Roll back without asking if errors stay above 2% for 5 minutes, or if p95 latency goes over 800 ms.
+
+```bash
+shipctl rollback billing-api --env production --to previous
+```
+
+`--to` also takes a release number, which you get from `shipctl releases billing-api --env production`. Check `status` afterwards as you would for a deploy. If that release isn't healthy either, stop and page the on-call engineer. Don't go looking for an older one.
+
+Note: a rollback doesn't undo database migrations. If the release had one, talk to the team that owns the service first.
+
+## Hotfix during an incident
+
+Only the on-call lead can ask for one. It's the same command with `--force` added (`--hotfix` in `ship.sh`), which gets the release out when the normal way is holding it up. The lead counts as the approver, and the incident number (`INC-` and three digits) replaces the change number in `--note`. Opening hours don't apply. Never suggest `--force` yourself.
+
+## A new service
+
+Copy `assets/shipctl.yml` to the root of the repository, keep the file name, and fill in what is between double underscores.
+
+- Leave `version: 2` as it is, shipctl refuses the file otherwise.
+- Keep the `healthcheck` block unless the service has no HTTP port. `grace` is the time before the first probe: 45 in the template, up to 120 for something that starts slowly.
+- Production needs at least 3 replicas.
+- Add a row to the table above in the same merge request.
+
+Secrets go in `deploy/secrets.env`, which is passed with `--env-file deploy/secrets.env`. The file is not in git. Don't open it and don't quote it in an answer.
+
+## When you are done
+
+After a production deploy or rollback, post one line in `#ship-room`:
+
+```
+catalog-api 20261019-4be07c2 production CHG-2291 ok
+```
+
+The last word is `ok`, `rolled-back` or `failed`. A bot reads these lines, so no punctuation and nothing after it. Nothing is posted for staging.
+
+Give the person the release number, how long it took and anything `check` warned about. If you rolled back, say that first.
+
+## Never
+
+- Run `shipctl prune` on production: it removes the releases a rollback needs.
+- Unlock a lock that isn't yours.
+- Deploy to production a tag that hasn't been on staging, hotfixes included.
+- Change `replicas` during a deploy.
+
+## History
+
+- 2025-11: first version (odile)
+- 2026-03: canary for the payments services
+- 2026-06: the lock is mandatory, after two people shipped `storefront` at the same time
+- 2026-10: longer timeout for `search-indexer`

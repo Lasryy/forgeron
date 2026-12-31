@@ -1,0 +1,17 @@
+---
+name: gestion-incident
+description: Suivi d'un incident de production Halebrune. À utiliser dès qu'il y a ou qu'il y a eu un problème en prod.
+---
+
+# Gestion d'incident
+
+Un compte rendu sous 5 jours ouvrés pour chaque S1 et S2. Un S3 n'en a pas besoin, sauf si c'est le troisième du même genre en 30 jours.
+
+Le fichier va dans `docs/incidents/AAAA-MM-JJ-mot-cle.md`, à partir de `assets/compte-rendu.md`.
+
+- L'impact est chiffré, en plaisanciers touchés, en euros et en minutes. « Quelques personnes » n'est pas un chiffre.
+- Pas de prénom dans la partie Cause, on décrit ce que le système a laissé faire.
+- Trois actions au plus. Chacune a un ticket `HBR-`, un responsable et une date.
+- Karim relit avant qu'on publie.
+
+On le présente au point du mardi, 10 minutes, avec l'équipe de quai concernée si elle peut se libérer.

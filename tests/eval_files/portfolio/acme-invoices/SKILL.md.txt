@@ -1,0 +1,24 @@
+---
+name: acme-invoices
+description: >-
+  Génère les factures ACME au format imposé par la comptabilité (numérotation,
+  mentions légales, TVA par pays). À utiliser quand l'utilisateur demande une
+  facture, un avoir ou une relance pour un client ACME.
+metadata:
+  version: "2.1.0"
+---
+# Factures ACME
+
+## Règles
+- Numéro : `F{année}-{client sur 4 lettres}-{compteur sur 5 chiffres}`, sans trou dans la suite.
+- TVA : 20 % en France, autoliquidation pour les clients UE avec numéro de TVA valide, 0 % hors UE.
+- Mention obligatoire : « Pénalités de retard : 3 fois le taux d'intérêt légal ».
+- Un avoir reprend le numéro de la facture d'origine, précédé de `A`.
+
+## Pièges
+- Les clients suisses paient en CHF : le taux est celui de la BCE à la date de facture.
+- Le compteur repart à 00001 chaque 1er janvier, par client.
+
+## Exemple
+**Entrée** : facture pour Dupont SA (DUPO), 1 200 € HT, janvier 2027
+**Sortie** : `F2027-DUPO-00001`, TVA 240 €, total 1 440 €

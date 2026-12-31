@@ -1,0 +1,271 @@
+---
+name: vie-de-l-equipe
+description: Aide l'équipe produit dans la vie de tous les jours. À utiliser dès qu'il est question de l'équipe, de quelqu'un, d'une date, d'une demande, d'un message, d'un document ou de l'organisation du travail en général.
+---
+
+# Vie de l'équipe produit
+
+Tout ce qu'on se répétait à l'oral, réuni au même endroit.
+Au départ il n'y avait que l'accueil des nouveaux.
+Les congés, les frais et les réunions sont venus s'ajouter au fil des mois, écrits par des gens différents, et ça se voit un peu.
+
+L'équipe produit de Corvelune, c'est neuf personnes sur un même étage et beaucoup de petites questions pratiques.
+
+## Sommaire
+
+1. Ce qui vaut pour tout
+2. Accueil des nouveaux
+3. Congés et absences
+4. Notes de frais
+5. Réunions
+6. Questions qui reviennent
+7. Historique
+
+À côté de ce fichier :
+
+- `references/types-absence.md` : les absences particulières, type par type
+- `references/bareme-frais.md` : ce qui est remboursé, et jusqu'à combien
+- `assets/compte-rendu.md` : le gabarit de compte rendu de réunion
+
+## 1. Ce qui vaut pour tout
+
+À lire avant n'importe laquelle des parties suivantes, où ce n'est pas répété.
+
+**Le ton.** Dans l'équipe on se tutoie ; on vouvoie la compta, les RH et toute personne extérieure, même quand on se connaît bien. Un message préparé pour quelqu'un fait 120 mots au maximum : au-delà, personne ne lit la fin.
+
+**La discrétion.** La raison d'une absence ou d'un retard ne s'écrit nulle part, même si la personne l'a donnée : on met « indisponible », rien d'autre. Les chiffres qui concernent une seule personne (salaire, solde de jours, montant remboursé) partent en message privé, jamais dans un canal.
+
+**Les outils.**
+
+- Toute demande se dépose dans le Guichet, notre outil de demandes : une arrivée, une absence, un remboursement, une salle. Si elle arrive par courriel ou dans le Fil (la messagerie), ressaisis-la dans le Guichet avant de la traiter.
+- Un document se partage par un lien vers le Classeur, notre espace de fichiers, jamais en pièce jointe.
+
+**Qui prévenir, qui décide.**
+
+- Une fois la demande traitée, préviens Maud, l'assistante d'équipe, le jour même dans le canal #vie-equipe. Si Maud est absente, préviens Ilyès, le responsable de l'équipe.
+- N'envoie rien à la place de quelqu'un : prépare un brouillon, montre-le et attends un « ok » écrit.
+
+Un message comme on les aime :
+
+> Salut Maud, la demande d'Elif est dans le Guichet.
+> Elle est indisponible jeudi et vendredi, Karim la remplace sur le support.
+> Rien à faire de ton côté.
+
+## 2. Accueil des nouveaux
+
+*Écrit par Solenn, complété après l'arrivée de Timéo.*
+
+Demandes typiques :
+
+- « Nora arrive le 13 octobre, qu'est-ce qu'il faut lancer et quand ? »
+- « Écris le message de bienvenue pour le nouveau développeur. »
+- « Qui pourrait être la marraine de Nora ? »
+- « La date d'arrivée a changé, il faut refaire quelque chose ? »
+
+### Avant l'arrivée
+
+Trois choses à lancer :
+
+| Quand | Quoi | Qui |
+|---|---|---|
+| 20 jours ouvrés avant | ouvrir la fiche d'arrivée dans le Guichet | Ilyès |
+| 15 jours ouvrés avant | commander l'ordinateur | Maud |
+| 5 jours ouvrés avant | envoyer le message de bienvenue (modèle plus bas) | le parrain ou la marraine |
+
+Pour Nora, ça donne :
+
+- 15 septembre : la fiche
+- 22 septembre : l'ordinateur
+- 6 octobre : le message
+
+Le choix du parrain ou de la marraine compte plus qu'on ne croit.
+Il faut quelqu'un qui soit dans l'équipe depuis au moins 6 mois : avant, on ne connaît pas encore assez les gens ni les dossiers.
+Et ce n'est jamais le responsable hiérarchique de la personne qui arrive, parce que le parrain sert justement à poser les questions qu'on n'ose pas poser à son chef.
+
+Il arrive que la date bouge.
+Quelques jours, ce n'est pas grave, on corrige la fiche.
+Au-delà de 8 jours d'écart, on ferme la fiche et on en ouvre une nouvelle, sinon les commandes ne repartent pas et la personne se retrouve sans ordinateur (vécu).
+
+Modèle du message de bienvenue, à adapter :
+
+> Bonjour [prénom],
+>
+> Je m'appelle [prénom], c'est moi qui t'accompagne pour tes débuts dans l'équipe produit.
+> On t'attend le [date] à [heure].
+>
+> Pense à prendre une pièce d'identité, il en faut une pour faire ton badge.
+>
+> Si une question te vient d'ici là, écris-moi directement.
+>
+> À bientôt,
+> [prénom]
+
+### Le premier jour
+
+On fait arriver les gens un mardi à 10 h.
+Le lundi matin tout le monde est pris, et la personne attend seule dans le couloir. C'est arrivé à Timéo, on ne recommence pas.
+
+Le mot de passe provisoire se donne de vive voix, jamais par écrit, même pas sur un papier qu'on jette ensuite.
+
+Prévois aussi une première tâche qui puisse être terminée en 2 jours maximum.
+Une vraie petite chose utile : rien de tel pour se sentir de l'équipe.
+
+La question des transports tombe en général avant midi. L'abonnement mensuel est remboursé à 60 %, les tickets à l'unité ne le sont pas.
+
+### Les premières semaines
+
+Les accès s'ouvrent petit à petit (*).
+Pendant les 2 premières semaines, le Classeur est en lecture seule, sauf le dossier « Brouillons » où la personne peut écrire dès le premier jour.
+
+Ilyès fait un point d'étape à la fin de la semaine 1, de la semaine 4 et de la semaine 10.
+À la semaine 10, on parle surtout de la suite.
+
+On nous demande souvent si on peut partir un peu au début. Oui : pendant les 2 premiers mois, un nouveau peut prendre jusqu'à 3 jours de congé par anticipation, avant de les avoir acquis.
+
+(*) Stagiaires et alternants : même parcours que les autres, mais sans accès au dossier « Clients », du premier au dernier jour.
+
+## 3. Congés et absences
+
+(Maud, janvier) Je regroupe ici ce que j'ai déjà écrit cinq fois dans le Fil. Pour ce qui n'est pas un congé ordinaire (enfant malade, arrêt, récupération, rendez-vous médical), voir `references/types-absence.md`.
+
+On te demandera par exemple :
+
+- « je voudrais poser la semaine du 13 juillet, c'est encore possible ? »
+- « prépare ma réponse automatique, je pars dix jours »
+- « on est deux à vouloir la même semaine, qui passe ? »
+- « mon fils est malade, j'ai droit à combien de jours ? »
+
+### Déposer sa demande
+
+- moins de 5 jours d'absence : demande déposée au moins 10 jours ouvrés avant
+- 5 jours ou plus : au moins 6 semaines avant
+- juillet et août : souhaits de tout le monde avant le 31 mars, sinon je ne peux pas faire le tableau
+
+Tant qu'Ilyès n'a pas validé, rien dans l'agenda partagé. Un « peut-être » dans l'agenda, tout le monde le lit comme un oui.
+
+### Quand plusieurs personnes veulent partir
+
+Nous sommes neuf, donc jamais plus de 3 personnes en congé le même jour. Si deux demandes se gênent, on regarde dans cet ordre : qui n'a pas eu ces dates l'an dernier, puis qui a des enfants scolarisés, puis qui a déposé sa demande en premier. Et quand il reste moins de 5 présents un lundi, le point du lundi est annulé, pas repoussé au lendemain.
+
+Exemple de cet été : Lise et Karim voulaient tous les deux la semaine du 10 août. Karim l'avait eue l'année d'avant, Lise non. C'est Lise qui est partie, même si Karim avait déposé sa demande avant elle.
+
+### Avant de partir
+
+Au-delà de 4 jours d'absence, une fiche de passation d'une page est remise à la personne qui remplace, 2 jours ouvrés avant le départ.
+
+La réponse automatique ne donne jamais de numéro personnel, même « pour les urgences ». Par exemple :
+
+> Bonjour,
+>
+> Je suis indisponible jusqu'au 17 août. D'ici là, vous pouvez écrire à Karim, qui suit mes dossiers.
+>
+> Bien à vous,
+> Lise
+
+### Absence imprévue
+
+La personne prévient avant 9h30, pour qu'on sache sur qui compter dans la journée. L'équipe n'en lit pas plus que ça :
+
+> Karim est indisponible aujourd'hui, Lise prend le support.
+
+## 4. Notes de frais
+
+Marche à suivre revue avec la compta en septembre (Bastien). Les montants sont à part, dans `references/bareme-frais.md`.
+
+Cas courants :
+
+- préparer la note d'un déplacement
+- dire si un achat sera remboursé
+- comprendre pourquoi une note est revenue
+
+### Dépôt
+
+- La note du mois se dépose avant le 25. Passé cette date, elle est payée avec celle du mois suivant.
+- Une dépense de plus de 90 jours n'est plus remboursée, même avec un bon justificatif.
+- Nom du fichier justificatif : `AAAA-MM-JJ_fournisseur_montant`.
+
+Une note qui passe du premier coup ressemble à ça :
+
+| Date | Dépense | Montant | Justificatif |
+|---|---|---|---|
+| 14/09/2026 | repas en déplacement | 18,60 € | `2026-09-14_cantine-du-port_18-60` |
+| 14/09/2026 | train aller-retour | 64,00 € | `2026-09-14_gare_64-00` |
+| 22/09/2026 | câbles pour la salle | 31,90 € | `2026-09-22_quincaillerie_31-90` |
+
+### Accord avant achat
+
+- Plus de 200 € : accord écrit d'Ilyès avant d'acheter, pas après.
+- Plus de 800 € : deux devis en plus de l'accord.
+- Interdit de couper un achat en deux pour passer sous un seuil.
+
+Puisqu'on parle d'achats, les kits d'arrivée se recommandent dès qu'il en reste moins de 3 dans l'armoire. En mars il n'y en avait plus un seul.
+
+### Quand une note revient
+
+C'est presque toujours pour une de ces raisons :
+
+- fichier mal nommé
+- dépense trop ancienne
+- accord demandé une fois l'achat fait
+
+## 5. Réunions
+
+Je fais court. (Ilyès)
+
+Utile pour :
+
+- préparer un ordre du jour
+- trouver un créneau
+- écrire un compte rendu
+- se rendre compte qu'un message aurait suffi
+
+### Réunions fixes
+
+| Réunion | Quand | Durée |
+|---|---|---|
+| Point du lundi | chaque lundi à 9 h 45 | 25 min |
+| Revue produit | jeudi à 14 h, semaines paires | 50 min |
+| Rétro | dernier vendredi du mois à 10 h 30 | 1 h 15 |
+| Revue trimestrielle | premier mardi du trimestre à 14 h | 3 h |
+
+NB : la semaine de la revue trimestrielle, pas plus d'une personne en congé. J'ai besoin de presque tout le monde pour les chiffres.
+
+### Avant
+
+- Ordre du jour dans l'invitation la veille à 16 h au plus tard. Sinon, réunion annulée.
+- 8 personnes maximum, sauf réunions fixes. Au-delà c'est une conférence.
+- Jamais le mercredi après-midi.
+- La personne qui anime ne prend pas les notes.
+- Café et viennoiseries : remboursés si la réunion dépasse 2 h, 4 € par personne maximum.
+
+Un ordre du jour correct, pour donner une idée :
+
+1. nom de la prochaine version (décision)
+2. retours du support sur l'export (information)
+3. qui reprend le dossier facturation (décision)
+
+### Après
+
+Compte rendu envoyé le lendemain à midi au plus tard, à partir du gabarit `assets/compte-rendu.md`. Les consignes sont en commentaire dedans.
+
+## 6. Questions qui reviennent
+
+**J'ai perdu un ticket, je fais comment ?**
+Une attestation signée remplace le justificatif, mais 2 fois par an seulement.
+
+**Il me reste des congés en fin d'année, je les perds ?**
+Pas tous : on peut en reporter 5 au maximum, à prendre avant le 31 mai.
+
+**On peut enregistrer la réunion pour ceux qui ne sont pas là ?**
+Oui, si tous les participants sont d'accord. Un seul refus suffit pour ne pas enregistrer.
+
+**Quand s'occuper d'une fin de période d'essai ?**
+Rappelle la date à Ilyès 4 semaines avant. Plus tard, il n'a plus le temps de décider proprement.
+
+## 7. Historique
+
+- mai 2025 : première version, seulement l'accueil (Solenn)
+- janvier 2026 : congés et absences (Maud)
+- mars 2026 : réunions (Ilyès)
+- septembre 2026 : frais revus avec la compta, barème sorti dans son propre fichier (Bastien)
+- octobre 2026 : questions qui reviennent, petite relecture à plusieurs

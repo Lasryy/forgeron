@@ -1,0 +1,30 @@
+---
+name: git-aide-memoire
+description: Aide-mémoire des commandes git courantes (branches, rebase, stash, annulation).
+---
+
+# Git, l'essentiel
+
+Écrit pour Lou pendant son stage, au printemps.
+
+| Je veux | Commande |
+|---|---|
+| créer une branche | `git switch -c ma-branche` |
+| mettre mes changements de côté | `git stash`, puis `git stash pop` |
+| annuler le dernier commit en gardant les fichiers | `git reset --soft HEAD~1` |
+| reprendre un commit d'une autre branche | `git cherry-pick <hash>` |
+| savoir qui a écrit une ligne | `git blame <fichier>` |
+| retrouver un commit perdu | `git reflog` |
+
+## Rebase
+
+1. `git fetch`
+2. `git rebase origin/main`
+3. régler les conflits, `git add`, `git rebase --continue`
+4. si ça tourne mal : `git rebase --abort`
+
+## Conseils
+
+- faire de petits commits
+- écrire un message clair
+- se mettre à jour souvent pour éviter les gros conflits

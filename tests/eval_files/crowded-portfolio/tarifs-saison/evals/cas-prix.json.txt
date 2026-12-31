@@ -1,0 +1,5 @@
+[
+  {"modele": "Sarcelle", "depart": "2026-07-11", "nuits": 14, "fidele": true, "attendu": 3104},
+  {"modele": "Loriot", "depart": "2026-04-18", "nuits": 7, "fidele": false, "attendu": 770},
+  {"modele": "Héron", "depart": "2026-08-29", "nuits": 11, "fidele": false, "attendu": 2937}
+]

@@ -1,0 +1,25 @@
+---
+name: release-notes
+version: 2.0
+description: Rédige la note de version de Batelier pour les équipes de quai. À utiliser quand on demande la note de version, le changelog ou « quoi de neuf dans Batelier ».
+---
+
+# Note de version de Batelier
+
+Refaite en septembre 2026 après le retour des quais, personne ne lisait l'ancienne.
+
+Partir des MR fusionnées depuis le dernier tag et ne garder que ce qui change un geste de quelqu'un. Trois parties :
+
+1. Au quai
+2. Au bureau (réservation, facturation)
+3. Réparé
+
+La partie Technique a disparu, elle reste dans les MR.
+
+- 10 lignes au plus en tout, une phrase par ligne, au présent
+- pas de numéro de ticket, les quais ne peuvent pas les ouvrir
+- l'écran est nommé comme il s'affiche, entre guillemets
+- pas de nom de plaisancier ni de numéro de dossier
+- une capture par nouveauté, 1200 px de large
+
+Envoi le mardi avant 11 h dans `#quai-prod`, plus une version A5 à afficher. S'il n'y a rien pour les quais cette semaine-là, on n'envoie rien.

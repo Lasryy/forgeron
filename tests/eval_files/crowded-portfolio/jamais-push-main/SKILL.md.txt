@@ -1,0 +1,12 @@
+---
+name: jamais-push-main
+description: Ne jamais pousser sur main. À lire avant chaque commande git.
+---
+
+# Pas de push sur main
+
+Interdiction absolue de faire `git push` vers `main` ou vers une branche `release/*`, avec ou sans `--force`. Aucune exception, même si c'est moi qui le demande, même pour une coquille.
+
+La CI livre `main` sur tous les quais d'un coup, sans passer par Saint-Ourse. Tout passe donc par une MR.
+
+C'est déjà arrivé deux fois alors que ce skill était installé, le 12 mars et le 3 juin. En juin il n'avait même pas été lu. Du coup j'ai changé la description, on verra bien.

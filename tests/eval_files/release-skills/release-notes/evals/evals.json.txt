@@ -1,0 +1,4 @@
+{"skill_name": "release-notes", "evals": [
+  {"id": "cas-nominal", "prompt": "on sort la 2.4 demain, prépare les notes de version depuis v2.3.0", "expected_output": "Section 2.4.0 groupée par type", "files": [], "assertions": ["aucune PR internal", "chaque entrée cite sa PR"]},
+  {"id": "version-majeure", "prompt": "prépare les notes de la 3.0, il y a deux ruptures d'API", "expected_output": "Ruptures en tête et section Migration", "files": [], "assertions": ["les ruptures sont en tête", "une section Migration existe"]}
+]}

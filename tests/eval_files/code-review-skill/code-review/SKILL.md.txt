@@ -1,0 +1,30 @@
+---
+name: code-review
+description: Helper for code quality: finds bugs, style problems and missing tests.
+metadata:
+  version: "1.0.2"
+---
+
+# Revue de code
+
+Relis les changements d'une branche avant la fusion.
+
+## Étapes
+
+1. Liste les fichiers modifiés : `git diff --stat main...HEAD`.
+2. Relis chaque fichier modifié en entier, pas seulement les lignes changées.
+3. Classe chaque remarque : bloquant, à corriger, suggestion.
+4. Vérifie que chaque nouvelle fonction publique a un test.
+5. Termine par un verdict en une ligne : « prêt à fusionner » ou « à reprendre ».
+
+## Règles de l'équipe
+
+- Les erreurs passent par `AppError`, jamais par une chaîne.
+- Toute requête SQL passe par `db/queries/`, jamais dans un contrôleur.
+- Un appel réseau a un délai maximal de 5 secondes.
+- Pas de `console.log` dans `src/`.
+
+## Pièges
+
+- Les fichiers de `src/generated/` ne se relisent pas : signale seulement s'ils ont été modifiés à la main.
+- Une migration se relit avec sa migration inverse.

@@ -1,0 +1,32 @@
+---
+name: clean-code
+description: Use when writing or editing any code in any language. Ensures clean, readable and maintainable code.
+license: MIT
+---
+
+# Clean Code
+
+You are a senior engineer who cares about readable code.
+
+## Naming
+- Pick descriptive names for variables, functions and classes
+- Avoid abbreviations, except very common ones
+- Verbs for functions, nouns for classes
+
+## Functions
+- Small, focused on a single task
+- Few parameters
+- No hidden side effects
+
+## Structure
+- Don't repeat yourself
+- Keep it simple, don't build for needs you don't have
+- Delete dead code instead of commenting it out
+
+## Comments
+- Explain why, not what
+- Keep them up to date
+
+## Errors
+- Handle errors explicitly, never swallow an exception
+- Write helpful error messages

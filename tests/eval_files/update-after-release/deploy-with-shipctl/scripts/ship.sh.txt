@@ -1,0 +1,114 @@
+#!/usr/bin/env bash
+#
+# ship.sh - the normal deploy, for one service in one environment
+#
+#   ship.sh <service> <staging|production> <tag> [--change CHG-1234] [--approver login] [--hotfix]
+#
+# --change and --approver are mandatory on production. --hotfix is for incidents,
+# read SKILL.md first (the INC number goes in --change).
+#
+# Run it from the root of the service's repository. It exits with shipctl's own
+# code, or with 64 if it was called the wrong way.
+
+set -uo pipefail
+
+POLL_SECONDS=20   # not less, shipctl cuts you off after 5 status calls a minute
+POLL_TRIES=15
+
+usage() { echo "ship.sh: $*" >&2; exit 64; }
+
+[ $# -ge 3 ] || usage "need a service, an environment and a tag"
+service=$1
+environment=$2
+tag=$3
+shift 3
+
+change=
+approver=
+hotfix=no
+while [ $# -gt 0 ]; do
+  case $1 in
+    --change)   change=${2:-}; shift ;;
+    --approver) approver=${2:-}; shift ;;
+    --hotfix)   hotfix=yes ;;
+    *)          usage "unknown option $1" ;;
+  esac
+  shift
+done
+
+case $environment in
+  staging) ;;
+  production) [ -n "$change" ] && [ -n "$approver" ] || usage "production needs --change and --approver" ;;
+  *) usage "the environment is staging or production, not $environment" ;;
+esac
+
+[[ $tag =~ ^[0-9]{8}-[0-9a-f]{7}$ ]] || usage "$tag doesn't look like a tag (20261019-4be07c2)"
+
+version=$(shipctl --version)
+[[ $version == "shipctl 2."* ]] || usage "written for shipctl 2.x, this is $version"
+
+[ -f shipctl.yml ] || usage "no shipctl.yml here"
+grep -q '^version: 2' shipctl.yml || usage "shipctl.yml has to say version: 2"
+if [ "$service" != search-indexer ]; then
+  grep -q '^healthcheck:' shipctl.yml || usage "no healthcheck block in shipctl.yml"
+fi
+
+# same values as the table in SKILL.md
+case $service in
+  billing-api|payouts-worker) timeout=900 ;;
+  search-indexer)             timeout=1800 ;;
+  *)                          timeout=600 ;;
+esac
+
+options=(--image "$tag" -t "$timeout")
+if [ "$environment" = production ]; then
+  options+=(--note "$change" --approved-by "$approver")
+  # payments go out as a canary. nothing to add for the others, rolling is the default
+  case $service in
+    billing-api|payouts-worker) options+=(--strategy canary --canary-percent 10) ;;
+  esac
+fi
+
+if [ "$hotfix" = yes ]; then
+  # straight to it, no lock and no check
+  options+=(--force)
+else
+  shipctl lock "$service" -e "$environment" --reason "$tag" >&2
+  rc=$?
+  if [ "$rc" -eq 5 ]; then
+    shipctl lock --show "$service" -e "$environment" >&2
+  fi
+  [ "$rc" -eq 0 ] || exit "$rc"
+  trap 'shipctl unlock "$service" -e "$environment" >&2' EXIT   # also after ctrl-c
+  shipctl check "$service" -e "$environment" >&2 || exit $?
+fi
+
+shipctl push "$service" -e "$environment" "${options[@]}" >&2
+rc=$?
+case $rc in
+  0) ;;
+  4) echo "no healthy instance in time, see troubleshooting.md" >&2; exit "$rc" ;;
+  5) echo "someone else has the lock, nothing was sent" >&2; exit "$rc" ;;
+  *) exit "$rc" ;;
+esac
+
+for ((i = 1; i <= POLL_TRIES; i++)); do
+  status=$(shipctl status "$service" -e "$environment" -o json)
+  case $(jq -r .state <<< "$status") in
+    HEALTHY)
+      if [ "$service" != search-indexer ]; then
+        curl --fail --silent --max-time 10 -o /dev/null "https://$service.$environment.brackenlode.invalid/healthz" \
+          || echo "warning: the public address doesn't answer" >&2
+      fi
+      # keep this one last and on stdout, the CI job reads the release number from it
+      echo "release=$(jq -r .release <<< "$status")"
+      exit 0 ;;
+    DEGRADED)
+      echo "instances are going down again, roll back" >&2
+      exit 1 ;;
+  esac
+  sleep "$POLL_SECONDS"
+done
+
+echo "still not healthy after $POLL_TRIES tries" >&2
+exit 1

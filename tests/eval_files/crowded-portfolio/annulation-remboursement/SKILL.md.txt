@@ -1,0 +1,22 @@
+---
+name: annulation-remboursement
+description: Barème d'annulation, de remboursement et de report des séjours Halebrune. À utiliser pour coder, tester ou vérifier un remboursement, un avoir ou un changement de dates.
+---
+
+# Annulation et remboursement
+
+Repris des conditions de location de janvier 2026, relu avec Solène.
+
+| Annulation reçue | On rend |
+|---|---|
+| plus de 60 jours avant le départ | 85 % |
+| entre 60 et 22 jours | 50 % |
+| 21 jours ou moins | rien, mais un avoir de 30 % valable 18 mois |
+
+On compte en jours calendaires, à l'heure de Paris même si le plaisancier écrit d'ailleurs.
+
+- Les frais de dossier (38 €) ne sont jamais rendus. Seule exception : l'annulation vient de nous ou d'une fermeture du canal, et là on rend tout, frais compris.
+- Un changement de dates est gratuit une fois, jusqu'à 30 jours avant le départ. Ensuite c'est une annulation suivie d'une réservation.
+- Au-dessus de 1 500 € le remboursement reste en `a_valider` jusqu'à ce que Solène clique.
+
+La caution n'est qu'une empreinte bancaire, l'argent n'est pas chez nous. On appelle donc `liberer_caution()` et surtout pas `rembourser()`, qui verse pour de vrai une somme jamais encaissée (7 mai, 19 dossiers).

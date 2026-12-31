@@ -1,0 +1,24 @@
+---
+name: regex-helper
+description: Write, explain and debug regular expressions. Use whenever a regex is involved.
+---
+
+# Regex helper
+
+When asked for a regular expression:
+
+- Clarify what should match and what should not
+- Start simple and refine
+- Use anchors (`^`, `$`) when the whole string must match
+- Prefer lazy quantifiers (`.*?`) to greedy ones when extracting
+- Use non-capturing groups `(?:...)` when you don't need the group
+- Escape special characters
+- Give a short explanation of each part
+
+Common patterns:
+
+- digits only: `^\d+$`
+- ISO date: `^\d{4}-\d{2}-\d{2}$`
+- hex color: `^#[0-9a-fA-F]{6}$`
+
+Test with matching and non-matching examples. Beware of catastrophic backtracking with nested quantifiers.

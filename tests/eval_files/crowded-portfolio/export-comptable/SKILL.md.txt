@@ -1,0 +1,22 @@
+---
+name: export-comptable
+description: Export mensuel des ventes de Batelier pour le cabinet comptable. À utiliser pour produire, corriger ou contrôler le fichier du mois.
+---
+
+# Export comptable du mois
+
+Le fichier s'appelle `HB_AAAAMM_VT.txt` : séparateur `|`, encodage Windows-1252, fins de ligne CRLF, montants en centimes. Le logiciel du cabinet refuse tout le reste sans dire pourquoi.
+
+À déposer avant le 6 du mois à midi. Après, le cabinet décale tout d'un mois et il faut prévenir Solène.
+
+## Ce qu'on y met
+
+- les séjours qui partent dans le mois, quelle que soit la date de réservation
+- les avoirs, à leur date d'émission
+- jamais les cautions, sauf la part gardée pour dégâts, qui a son compte à elle
+
+Les comptes sont dans `references/comptes.md`.
+
+La dernière ligne commence par `Z|` et porte le total. Elle doit tomber au centime près sur la vue `ventes_mois`, `scripts/controle.py` compare les deux.
+
+Un mois déposé ne se rejoue pas. La correction part dans le fichier du mois suivant, avec `RECT` en troisième colonne.

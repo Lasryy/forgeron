@@ -1,0 +1,41 @@
+> Solène : je garde celui-ci comme exemple. Regardez les écarts, chaque commentaire dit d'où ça vient, si ça risque de revenir et qui s'en occupe. C'est ce que je veux tous les mois.
+
+# Clôture octobre 2026
+
+Verrouillée le vendredi 6 novembre 2026, J+5.
+
+## En bref
+
+Bon mois côté ventes, les négociants ont commandé plus tôt que prévu. Le transport et une créance qui traîne mangent l'avance : le résultat d'exploitation finit à 78,7 k€ pour 81,2 au budget.
+
+## Chiffres du mois
+
+| k€ | Réel | Budget | Écart |
+|---|---:|---:|---:|
+| Chiffre d'affaires | 812,4 | 786,0 | +26,4 |
+| Achats consommés | 471,9 | 456,1 | +15,8 |
+| Marge brute | 340,5 | 329,9 | +10,6 |
+| Charges externes | 96,3 | 88,1 | +8,2 |
+| Personnel | 148,7 | 151,2 | -2,5 |
+| Dotations | 16,8 | 9,4 | +7,4 |
+| Résultat d'exploitation | 78,7 | 81,2 | -2,5 |
+
+## Écarts commentés
+
+1. Dotations, +7,4 k€. Meldoire a dépassé les 90 jours sur une facture de 14,8 k€ HT, on en déprécie la moitié. Une deuxième facture de 3,2 k€ y arrive en novembre, donc ça va revenir. Octave les appelle toutes les semaines.
+2. Transport, +6,1 k€ (24 %). Deux conteneurs bloqués au port, on a fini en camion. Exceptionnel, rien de tel prévu en novembre. Jade demande le détail au transporteur avant de payer.
+3. Entretien de l'entrepôt, +2,1 k€ (35 %). Porte du quai 2 remplacée après un choc. Une seule fois. Karim voit avec l'assurance ce qu'on récupère.
+
+## Points ouverts
+
+- 471 : il reste 86 €, un virement du 30 octobre sans référence. Octave attend la réponse de la banque.
+- Rotation lente : toujours pas de grille, rien n'a été passé.
+- Namur : 11 € d'écart, accepté. Le solde est arrivé par leur standard, on n'a toujours pas de nom à la place de Pieter.
+
+## Écritures visées par Maëlle
+
+| Pièce | Objet | Montant | Date du visa |
+|---|---|---:|---|
+| CLO-10-014 | FNP transport maritime | 11 460 € | 5 novembre |
+
+Facture Baltreck en dollars convertie au cours du 30 octobre.

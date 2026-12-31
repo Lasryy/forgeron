@@ -1,0 +1,30 @@
+---
+name: api-errors
+description: Return and handle API errors properly. Use when adding an endpoint or an error case.
+---
+
+# API errors
+
+This is for the Batelier API.
+
+Every non-2xx body has exactly three keys: `code`, `message_fr`, `trace`. No extra key, even a
+useful one. Amarre 3.8 and older crash on unknown keys and we still have people on it.
+
+`code` is a prefix and a reason, for instance `BKG_SLOT_TAKEN`. Prefixes: `BKG_` booking, `PAY_`
+payment, `DCK_` dock.
+
+| Situation | Status |
+|---|---|
+| boat already taken for that week | 409 (not 422) |
+| deposit refused by the bank | 402 |
+| quote older than 10 days | 410 |
+| bad input | 422 |
+
+`message_fr` is shown as is on the phone. 90 characters max, and never the booking number.
+
+The client may only retry `DCK_` errors, with `Retry-After: 20`. A `PAY_` error is final. Retrying
+those is how we took two deposits from the same people in May.
+
+New codes go in `errors/catalogue.toml` first, the mobile app generates its constants from it.
+
+Théo, June

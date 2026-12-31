@@ -1,0 +1,33 @@
+---
+name: tarifs-saison
+description: Calcul du prix d'un séjour Halebrune (saisons, remises, arrondi, suppléments). Utiliser quand on touche au moteur de prix de Batelier, à un devis ou à un test de prix.
+version: 1.5
+---
+
+# Prix d'un séjour
+
+Grille 2026. Celle de 2027 arrive en février, voir avec Solène.
+
+| Saison | Départs | Coefficient |
+|---|---|---|
+| basse | 4 avril - 29 mai, 26 septembre - 31 octobre | 1,00 |
+| moyenne | 30 mai - 3 juillet, 29 août - 25 septembre | 1,35 |
+| haute | 4 juillet - 28 août | 1,80 |
+
+Seul le jour de départ compte, un séjour à cheval sur deux saisons ne se découpe pas.
+
+## Ordre du calcul
+
+1. prix de la nuit (Loriot 110 €, Sarcelle 140 €, Héron 215 €) x nuits x coefficient
+2. remise longue durée : 8 % à partir de 11 nuits
+3. remise fidélité : 5 %, sur le montant déjà remisé
+4. plafond : les remises cumulées ne dépassent pas 12 % du prix de l'étape 1
+5. arrondi à l'euro inférieur, une seule fois, ici et nulle part avant
+
+Exemple : Sarcelle, 14 nuits, départ le 11 juillet, plaisancier fidèle = 3 104 €. D'autres cas dans `evals/cas-prix.json`.
+
+Les suppléments s'ajoutent après l'arrondi et ne sont jamais remisés. L'aller simple coûte 120 €, ramené à 60 € entre deux quais du même bassin ; un animal à bord, 45 € par séjour.
+
+Un devis envoyé garde son prix 10 jours, même si la grille change entre-temps.
+
+<!-- HBR-882 : les écarts avec la compta venaient tous de l'étape 3 faite sur le prix plein -->

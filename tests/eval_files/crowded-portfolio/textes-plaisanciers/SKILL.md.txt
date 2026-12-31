@@ -1,0 +1,26 @@
+---
+name: textes-plaisanciers
+description: Vocabulaire et ton des textes affichés dans Amarre et sur le site de réservation (boutons, écrans, notifications). Pas pour les réponses du support.
+---
+
+# Textes affichés aux plaisanciers
+
+Les mots ont été fixés avec les quais en mars :
+
+| On écrit | On n'écrit pas |
+|---|---|
+| plaisancier | client, utilisateur |
+| bateau | péniche, embarcation |
+| quai de départ | agence, base |
+| prise en main | check-in |
+| inclus | gratuit (demande du juridique) |
+
+Vouvoiement, pas de point d'exclamation. Les heures s'écrivent `14 h 30` et les prix sans centimes, `1 240 €`.
+
+Un bouton, c'est un verbe à l'infinitif et 22 caractères au plus, l'allemand prend bien un tiers de place en plus.
+
+Notifications : 110 caractères au plus, rien entre 21 h et 8 h sauf une fermeture d'écluse. Pas de numéro de dossier dedans, elles s'affichent sur l'écran verrouillé.
+
+Un message d'erreur dit d'abord ce que la personne peut faire, ensuite ce qui s'est passé.
+
+On n'écrit que `locales/fr.json`. Les trois autres langues passent par Bérénice.

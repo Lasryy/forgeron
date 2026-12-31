@@ -1,0 +1,14 @@
+---
+name: pnpm-only
+description: Use pnpm in the Amarre repo. Applies to every command, every time.
+---
+
+# pnpm only
+
+In the `amarre` repo we use pnpm, never npm or yarn.
+
+- `pnpm install`
+- `pnpm add <package>`
+- `pnpm test`
+
+That is the whole rule. If a `package-lock.json` shows up, somebody forgot it.

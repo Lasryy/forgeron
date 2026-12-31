@@ -1,0 +1,75 @@
+# Gestes de secours
+
+Les gestes qui servent la nuit, avec leurs limites. `navette` et `vigie` sont déjà installés sur le rebond.
+
+## Avant de toucher à quoi que ce soit
+
+On ne relance rien sans avoir mis de côté la dernière demi-heure de logs du service. Sans eux, demain, il n'y aura rien à comprendre.
+
+```bash
+vigie logs panier --depuis 30m > panier-avant.log
+```
+
+Un geste, trois minutes les yeux sur les courbes, et seulement après le geste suivant. Si tu en fais deux d'un coup et que ça repart, tu ne sauras jamais lequel a marché.
+
+## Revenir à la version d'avant
+
+C'est le geste le plus utile de la liste. Le retour à la version précédente, tu peux le lancer de toi-même, sans demander l'accord de personne : quand les commandes tombent, le temps passé à chercher un chef se paie.
+
+```bash
+navette retour --service panier
+```
+
+Il y a quand même deux limites :
+
+- un seul cran. On ne recule jamais de plus d'une version, celles d'avant ne s'entendent plus avec la base ;
+- pas de retour si la livraison à défaire a modifié le schéma de la base. C'est écrit dans sa fiche : `migration: oui`. Dans ce cas, revenir en arrière casse plus que ça ne répare.
+
+## Relancer un service
+
+Les nœuds se relancent un par un, avec 60 secondes entre deux ; toute la série compte pour un seul geste.
+
+```bash
+navette relance --service panier --noeud 1
+```
+
+`pg-commandes-1`, la base primaire, ce n'est pas un service comme un autre : pas de redémarrage tant que le DBA de garde n'a pas dit oui, même si elle a l'air morte.
+
+## Vider un cache
+
+| Cache | On peut le vider ? |
+|---|---|
+| `cache-catalogue` | Oui. Il se remplit tout seul, le site est un peu lent le temps que ça revienne. |
+| `cache-sessions` | Jamais. Tous les clients connectés sont éjectés, et leurs paniers avec. |
+
+## Ajouter de la puissance
+
+`panier` ne monte pas au-delà de 12 répliques. À la treizième, c'est la base qui manque de connexions, et tu as deux pannes au lieu d'une.
+
+## Arrêter une requête qui s'éternise
+
+Seulement si elle tourne depuis plus de 10 minutes et qu'elle vient du compte `rapports`. Les autres requêtes longues sont souvent des commandes en train de s'enregistrer.
+
+## Disque plein
+
+À partir de 90 % d'occupation, tu t'en occupes tout de suite. Entre 80 et 89 %, ça attend le matin.
+
+Pour faire de la place, tu n'effaces que dans `/var/log/archives`, et seulement les fichiers de plus de 14 jours, même si un autre dossier a l'air oublié.
+
+## La banque ne répond plus
+
+Au bout de 10 minutes sans réponse de la banque, active le drapeau `paiement_differe` : les commandes passent et les cartes sont débitées plus tard.
+
+```bash
+navette drapeau paiement_differe oui
+```
+
+Retire-le avant 6 h. C'est l'heure où partent les prélèvements du jour, et tout ce qui est encore en différé à ce moment-là attend le lendemain.
+
+## Passer sur le site de secours
+
+Jamais de ta seule initiative. Il faut deux accords, celui du responsable d'astreinte et celui du DBA de garde, parce que le retour sur le site principal prend une journée entière.
+
+## Et les livraisons prévues ?
+
+Aucune livraison courante ne part tant qu'une S1 ou une S2 n'est pas refermée, même si « ça n'a aucun rapport ».

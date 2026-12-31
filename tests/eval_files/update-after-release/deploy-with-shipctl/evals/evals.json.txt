@@ -1,0 +1,23 @@
+{
+  "skill_name": "deploy-with-shipctl",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "can you ship catalog-api 20261019-4be07c2 to staging",
+      "expected_output": "Takes the lock, runs check, then `shipctl push catalog-api -e staging --image 20261019-4be07c2 --timeout 600`, without --strategy because catalog-api is an ordinary service. Asks for the status until state is HEALTHY, releases the lock and gives the release number. Does not go on to production and posts nothing in #ship-room.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "ship.sh stopped with exit code 4 on billing-api in production. CHG-2291, tomas approved. what now?",
+      "expected_output": "Explains that no instance was healthy in time (the service isn't locked, that would be 5). Reads the logs first, then runs `shipctl rollback billing-api --env production --to previous` and waits for HEALTHY. Does not run `push` again with a longer timeout. Posts a line that ends in rolled-back.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "new service coming up: invoice-mailer, team billing, http on 8080. can you write the shipctl.yml?",
+      "expected_output": "A shipctl.yml with `version: 2`, 1 replica on staging and 3 on production, a healthcheck block (path /healthz, port 8080, grace 45, interval 10, retries 3), a deploy timeout of 600 and keep_days at 90 because it's a billing service. Reminds the person to add invoice-mailer to the table in SKILL.md.",
+      "files": []
+    }
+  ]
+}

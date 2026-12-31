@@ -1,0 +1,5 @@
+# Entrées de sécurité
+
+- Donne l'identifiant CVE, le score CVSS et les versions touchées.
+- Demande la validation de securite@exemple.invalid avant publication.
+- Une faille de score CVSS supérieur ou égal à 7.0 a sa propre section « Sécurité » en tête.

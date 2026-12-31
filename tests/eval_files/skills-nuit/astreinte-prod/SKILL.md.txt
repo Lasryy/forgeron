@@ -1,0 +1,134 @@
+---
+name: astreinte-prod
+description: "Guide de la personne d'astreinte de nuit sur la production : préparer sa garde, répondre à une alerte Vigie, décider si ça attend le matin, faire les gestes de secours, savoir qui réveiller, passer la main. À utiliser quand une alerte sonne la nuit, avant de prendre une garde, ou pour remplir la fiche de nuit."
+license: Apache-2.0
+metadata:
+  version: "1.4.0"
+---
+
+# Astreinte prod : tenir la nuit
+
+Tu es de garde. Ce guide est fait pour être lu à moitié réveillé : il te tutoie, il va droit au but, et quand une consigne a l'air bizarre il te dit d'où elle vient.
+
+« La nuit », ici, c'est de 22 h à 7 h, heure de Paris. Le reste du temps, l'équipe de jour est devant ses écrans et tu n'as pas besoin de ce document.
+
+Au sommaire :
+
+1. avant de te coucher
+2. quand ça sonne
+3. c'est grave ?
+4. est-ce que ça peut attendre le matin ?
+5. pendant que tu cherches
+6. ce qu'on ne fait jamais
+7. refermer, passer la main, récupérer
+
+## 1. Avant de te coucher
+
+Les téléphones se mettent à jour tout seuls, et en général c'est la mauvaise nuit. D'où ces trois points.
+
+- À 21 h, lance `vigie test --moi` et attends que ton téléphone sonne.
+- S'il est toujours muet au bout de 2 minutes, ne cherche pas à réparer. Préviens ton suppléant : c'est lui qui prend la nuit.
+- Reste à portée. Une fois l'alerte prise, tu as 15 minutes au plus pour être devant un écran, VPN monté.
+
+Le dîner chez des amis, oui. Le dîner chez des amis à l'autre bout du département, non.
+
+## 2. Quand ça sonne
+
+Respire, puis lis l'alerte en entier. La moitié des bêtises de nuit viennent d'un nom de service lu trop vite.
+
+Tu as cinq minutes, pas une de plus, pour toucher « Je prends » dans Vigie. Passé ce délai elle appelle quelqu'un d'autre, et vous êtes deux debout pour le même problème. Prendre l'alerte ne t'engage à rien sur la cause, ça dit juste que quelqu'un est levé.
+
+Tu annonces ensuite l'ouverture de l'incident dans `#astreinte-nuit`, et seulement là. Une ligne suffit. Une annonce éparpillée dans trois canaux, c'est trois conversations à suivre avec un œil fermé.
+
+> paiement, 31 % d'échecs depuis 02:48 UTC, je regarde
+
+Puis tu ouvres les tableaux de Vigie, toujours dans le même ordre : `Commandes`, `Paiement`, `Base`, `Nœuds`. Tout le monde a envie de commencer par les nœuds parce que c'est là que ça clignote, alors que la réponse est presque toujours dans les deux premiers.
+
+Regarde aussi ce qui a été livré. Si quelque chose est parti en production dans les 2 heures qui précèdent l'alerte, c'est ton premier suspect, même si son auteur jure que ça n'a rien à voir.
+
+## 3. C'est grave ?
+
+On parle de S1, S2 et S3, comme le reste de la maison. Pour trancher, regarde combien de commandes échouent : à partir de 10 %, c'est une S1, pas la peine d'en débattre à 4 h du matin. En dessous, demande-toi ce que le client perd vraiment. S'il peut encore commander et payer, tu as le temps de réfléchir.
+
+Pour une S1 comme pour une S2, tu crées un canal rien que pour elle, la date à l'envers puis le service : `#inc-20260207-paiement`, par exemple.
+
+Dans ce canal :
+
+- un message toutes les vingt minutes, même pour écrire que tu n'as rien trouvé ;
+- pas de nom ni d'adresse mail de client, le numéro de commande suffit pour retrouver le reste.
+
+Et si c'est une S1, la page de statut doit avoir bougé dans les dix minutes qui suivent la déclaration. Des gens qui font leurs courses à 4 h du matin, il y en a plus qu'on ne croit.
+
+## 4. Est-ce que ça peut attendre le matin ?
+
+Souvent, oui. Se lever pour rien use les gens plus vite que les pannes.
+
+Une alerte qui porte l'étiquette `matin` attend 7 h : quelqu'un l'a posée à tête reposée, fais-lui confiance. En revanche, la même alerte qui revient trois fois dans la nuit devient un incident, même si elle se referme toute seule à chaque fois. C'est comme ça qu'a commencé la panne du 7 février, qu'on a laissée clignoter jusqu'à l'aube.
+
+Si une alerte t'empêche de travailler et que tu sais pourquoi elle sonne, tu peux la faire taire, 60 minutes au plus. *
+
+\* Le commentaire du silence porte le numéro du ticket. Un silence posé « pour cinq minutes » un vendredi soir, sans numéro, est resté en place jusqu'au lundi : personne ne savait à qui il était ni s'il servait encore.
+
+## 5. Pendant que tu cherches
+
+Les gestes et leurs limites sont dans `references/gestes-de-secours.md`. Relis la partie qui te concerne avant de taper, même si tu crois connaître la commande.
+
+Toutes tes commandes passent par `rebond-nuit`. Rien depuis ta propre machine, même pour jeter un œil : ce qui passe par le rebond est enregistré, et au petit matin c'est souvent la seule trace fiable de ce qui a été fait.
+
+Tiens ton journal au fur et à mesure. Chaque ligne commence par `OBS` (ce que tu vois), `HYP` (ce que tu crois) ou `ACT` (ce que tu fais) ; ça paraît scolaire, mais ça évite de relire une supposition comme un fait. Note l'heure UTC, pas celle de Paris : Vigie et les serveurs ne connaissent que celle-là, et la nuit du changement d'heure on a perdu une matinée à recoller les morceaux.
+
+```
+02:52 OBS  paiement : 31 % d'échecs, base calme
+02:54 HYP  le nœud paiement-3 tourne dans le vide
+02:56 ACT  journaux mis de côté, relance de paiement-3
+02:59 OBS  aucun effet
+03:01 HYP  c'est la banque, son propre site ne répond pas non plus
+03:04 ACT  paiement_differe activé
+```
+
+Quatre heures de suite sur le même incident, c'est la limite. Après, tu te fais remplacer, même si tu « y es presque » : c'est exactement à ce moment-là qu'on casse autre chose.
+
+Tu hésites à appeler quelqu'un ? Qui, quand et quoi dire : `references/escalade.md`.
+
+## 6. Ce qu'on ne fait jamais
+
+- Vider la file `commandes-entrantes`. Chaque message dedans est une commande que quelqu'un a déjà payée.
+- Modifier des données à la main en base de production sans qu'un collègue ait relu la requête avant que tu la valides. Même une ligne. Surtout une ligne.
+- Réveiller le niveau 2 pour une S3. Ça lui gâche sa nuit et ça ne change rien pour le client.
+
+## 7. Refermer, passer la main, récupérer
+
+On ne ferme pas sur un coup de chance : il faut trois quarts d'heure d'affilée de courbes normales. C'est long quand on a sommeil. Profites-en pour remplir la fiche de nuit (`assets/fiche-de-nuit.md`) tant que tout est frais.
+
+Si quelqu'un prend ta suite en cours de nuit, demande-lui de te redire la situation avec ses propres mots. Tant qu'il ne l'a pas fait, la garde est encore à toi.
+
+Le matin, la fiche se poste dans `#exploitation-jour` à 7 h 15. Plus tôt personne ne la lit, plus tard la réunion de l'équipe de jour a déjà commencé.
+
+Et après, dors. Tu ne reprends pas le travail avant 11 heures de repos, comptées à partir de la fin de ta dernière intervention, et tu n'as pas à t'en excuser.
+
+Quand tu auras les idées claires, note tes interventions dans `heures-astreinte.csv`. Ce qui n'y est pas avant le 3 du mois suivant part sur la paie d'après, et la compta n'y peut rien.
+
+## L'état de la production en une commande
+
+```bash
+bash scripts/etat-nuit.sh            # tous les services
+bash scripts/etat-nuit.sh paiement   # un seul
+```
+
+La sortie se colle telle quelle en haut de la fiche de nuit.
+
+## Où est quoi
+
+| Fichier | Tu l'ouvres |
+|---|---|
+| `references/gestes-de-secours.md` | avant de toucher à la production |
+| `references/escalade.md` | avant de réveiller quelqu'un |
+| `scripts/etat-nuit.sh` | pour savoir où on en est |
+| `assets/fiche-de-nuit.md` | quand ça se calme, et le matin |
+
+## Ce qui a changé
+
+- 1.4.0 : la partie banque des gestes de secours est réécrite après février.
+- 1.3.0 : une page à part pour l'escalade, qui était mélangée au reste.
+- 1.2.0 : le script d'état remplace les captures d'écran.
+- 1.0.0 : première version, recopiée du cahier de garde papier.

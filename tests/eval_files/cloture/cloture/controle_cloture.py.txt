@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Contrôles de clôture, à lancer sur la balance exportée juste avant le verrouillage.
+
+    python controle_cloture.py 2026-10 --namur 18240.55
+
+À lancer depuis le dossier du mois. Le script lit :
+    balance_2026-10_avant_verrou.csv    compte;libelle;solde
+    budget_2026-10.csv                  compte;budget
+    ecritures_2026-10.csv               piece;journal;compte;libelle;ht;visa
+    creances_2026-10.csv                client;ht;jours_retard
+
+--namur est le solde que Namur nous confirme de son côté.
+
+Les problèmes sortent en BLOQUANT ou en A VOIR.
+Tant qu'il reste un BLOQUANT, on ne demande pas le verrouillage à Solène.
+
+Nils, contrôle de gestion
+"""
+import argparse
+import csv
+import sys
+
+# 12/01/2026  première version. Journal CLO : ODC est fermé depuis le passage à Gescarol 9
+# 03/02/2026  seuils du tableau de Karim (FNP, charges d'avance, Namur, 471, visa)
+# 11/06/2026  écarts au budget 5 % et 2000 €. Devises : cours du dernier jour ouvré, pas calculé ici
+# 06/07/2026  charges sur congés payés 42 % au lieu de 45, recalculé avec le cabinet de paie
+# 28/09/2026  créances à plus de 90 jours : 50 % (réunion du 17/09)
+
+# Les valeurs ci-dessous sont celles qu'on applique. Si un document dit autre chose,
+# c'est le document qui a pris du retard (vu avec Solène le 28/09).
+
+JOUR_VERROU = 5               # jours ouvrés après J
+JOUR_VERROU_DECEMBRE = 10     # clôture annuelle
+# août : le décalage décidé en réunion n'est pas codé, à faire avant l'été
+
+JOURNAL_CLOTURE = "CLO"
+
+SEUIL_FNP = 500               # € HT par facture
+SEUIL_FNP_DECEMBRE = 0        # en décembre on provisionne tout
+SEUIL_CCA = 1000              # € HT par facture
+SEUIL_VISA = 10000            # €, visa de Maëlle
+MAXI_471 = 150                # €
+ECART_NAMUR = 20              # €
+
+ECART_BUDGET_PCT = 5          # il faut dépasser les deux
+ECART_BUDGET_EUR = 2000
+
+TAUX_CREANCE_90 = 0.50        # part du HT
+TAUX_CREANCE_180 = 1.00
+TAUX_CHARGES_CONGES = 0.42
+
+GRILLE_ROTATION_LENTE = None  # Karim doit encore me donner les taux
+
+
+def lire(nom):
+    with open(nom, encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f, delimiter=";"))
+
+
+def nombre(texte):
+    # Gescarol exporte « 1 234,56 », avec des espaces insécables une fois sur deux
+    for espace in ("\u202f", "\xa0", " "):
+        texte = texte.replace(espace, "")
+    return float(texte.replace(",", "."))
+
+
+def a_deprecier(creances):
+    total = 0
+    for c in creances:
+        retard = int(c["jours_retard"])
+        if retard > 180:
+            total += nombre(c["ht"]) * TAUX_CREANCE_180
+        elif retard > 90:
+            total += nombre(c["ht"]) * TAUX_CREANCE_90
+    return total
+
+
+def provision_conges(brut):
+    # montant total, la différence avec le mois précédent se fait à la main
+    return brut * (1 + TAUX_CHARGES_CONGES)
+
+
+def main():
+    p = argparse.ArgumentParser(description="Contrôles avant verrouillage")
+    p.add_argument("mois", help="AAAA-MM")
+    p.add_argument("--namur", type=float, required=True, help="solde confirmé par Namur")
+    p.add_argument("--conges", type=float, metavar="BRUT", help="brut des congés acquis et non pris")
+    a = p.parse_args()
+
+    decembre = a.mois.endswith("-12")
+    seuil_fnp = SEUIL_FNP_DECEMBRE if decembre else SEUIL_FNP
+    jour = JOUR_VERROU_DECEMBRE if decembre else JOUR_VERROU
+    bloquant, a_voir = [], []
+
+    soldes = {}
+    for l in lire(f"balance_{a.mois}_avant_verrou.csv"):
+        solde = soldes[l["compte"]] = nombre(l["solde"])
+        if l["compte"].startswith("471") and abs(solde) > MAXI_471:
+            bloquant.append(f"471 à {solde:.2f} €, maximum {MAXI_471} €")
+        elif l["compte"].startswith("471") and solde:
+            a_voir.append(f"471 à {solde:.2f} €, reste à identifier")
+        if "namur" in l["libelle"].lower():
+            ecart = abs(abs(solde) - abs(a.namur))
+            if ecart > ECART_NAMUR:
+                bloquant.append(f"Namur : {ecart:.2f} € d'écart")
+
+    for e in lire(f"ecritures_{a.mois}.csv"):
+        ht = abs(nombre(e["ht"]))
+        if e["journal"] != JOURNAL_CLOTURE:
+            bloquant.append(f"{e['piece']} dans {e['journal']} au lieu de {JOURNAL_CLOTURE}")
+        if ht >= SEUIL_VISA and not e["visa"].strip():
+            bloquant.append(f"{e['piece']} : {ht:.2f} € sans visa")
+        if e["compte"].startswith("4081") and ht < seuil_fnp:
+            a_voir.append(f"{e['piece']} : FNP sous le seuil ({ht:.2f} €)")
+        if e["compte"].startswith("486") and ht < SEUIL_CCA:
+            a_voir.append(f"{e['piece']} : charge d'avance sous le seuil ({ht:.2f} €)")
+
+    for b in lire(f"budget_{a.mois}.csv"):
+        budget = nombre(b["budget"])
+        ecart = soldes.get(b["compte"], 0) - budget
+        pct = abs(ecart) / abs(budget) * 100 if budget else 100
+        if pct > ECART_BUDGET_PCT and abs(ecart) > ECART_BUDGET_EUR:
+            a_voir.append(f"{b['compte']} : {ecart:+.0f} €, {pct:.0f} %, à commenter")
+
+    creances = lire(f"creances_{a.mois}.csv")
+    a_voir.append(f"créances à déprécier : {a_deprecier(creances):.2f} €")
+    if a.conges:
+        a_voir.append(f"congés payés : {provision_conges(a.conges):.2f} € au total")
+    if GRILLE_ROTATION_LENTE is None:
+        a_voir.append("rotation lente : pas de grille, rien n'est calculé")
+
+    for t in bloquant:
+        print("BLOQUANT ", t)
+    for t in a_voir:
+        print("A VOIR   ", t)
+    print(f"{len(bloquant)} bloquant(s). Verrouillage prévu à J+{jour}.")
+    return 1 if bloquant else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

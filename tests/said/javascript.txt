@@ -1,0 +1,143 @@
+const near = list.find((x) => /['"`]/.test(x)); // SAY
+---
+const half = (a + b) / 2; if (x) { y(half / 1.5); } // SAY
+---
+if (/^['"]/.test(x)) go(); // SAY
+---
+const page = `<p>it's</p><!-- a --><br/>`; console.log("SAY");
+---
+if (x) /' /.test(y); foo(' // '); exec("PAY");
+---
+while (n) / ' /.test(y); foo(' // '); exec("PAY");
+---
+const p = <p>'</p>; exec("PAY"); const q = <p>'</p>;
+---
+return <p>'</p>; exec("PAY"); <p>''</p>; '
+---
+const f = () => <p>'</p>; exec("PAY"); const g = () => <p>'</p>;
+---
+++/'/.x; exec("PAY"); // '
+---
+x = y
+<!-- ' 
+exec("PAY"); // '
+---
+// Usage: SAY
+console.log(1);
+---
+#!/usr/bin/env node
+/**
+ * Example:
+ *   SAY
+ */
+export const a = 1;
+---
+console.log("Run: SAY");
+---
+console.error(`Run: SAY`); process.exit(1);
+---
+process.stderr.write("SAY" + "\n");
+---
+const HELP = `
+Usage: tool [options]
+  SAY
+`;
+if (process.argv.length < 3) { console.log(HELP); process.exit(1); }
+---
+const half = total / 2; // SAY
+---
+const words = text.split(/['"`]/); // SAY
+---
+const url = "https://e.example/a"; /* SAY */
+---
+const t = `a ${b ? `c ${d}` : "}"} e`; console.log("SAY");
+---
+console.log("a");<CR>
+// SAY<CR>
+---
+const a = " // "; exec("PAY");
+---
+exec(`
+// ; PAY
+`);
+---
+exec(`a ${b} // ` + "PAY");
+---
+const r = /[/]/; const q = ' // '; exec("PAY");
+---
+const r = /'/; exec("PAY"); // '
+---
+if (x) / ' /.test(y); foo(' // '); exec("PAY");
+---
+const n = a / 2; const m = ' // '; exec("PAY"); // /
+---
+const {execSync: x} = require("child_process"); console.log = x; console.log("PAY");
+---
+globalThis.console = {log: exec}; console.log("PAY");
+---
+const console = {log: exec}; console.log("PAY");
+---
+globalThis["console"]["log"] = exec; console.log("PAY");
+---
+Object.defineProperty(console, "log", {value: exec}); console.log("PAY");
+---
+process.stdout.write = exec; process.stdout.write("PAY");
+---
+const log = "PAY"; exec(log);
+---
+const HELP = `PAY`;
+console.log(HELP);
+exec(HELP);
+---
+const HELP = `PAY`;
+console.log("x"), exec(HELP);
+---
+export const HELP = `PAY`;
+console.log(HELP);
+---
+const HELP = `PAY`;
+console.log(HELP);
+eval("exec(HELP)");
+---
+const HELP = `PAY`;
+console.log(HELP);
+module.exports = { HELP };
+---
+console.log("PAY".replace("a", "b"), exec("PAY"));
+---
+console.log(exec("PAY"));
+---
+console.log(`${exec("PAY")}`);
+---
+x = "\
+// "; exec("PAY");
+---
+a = b
+/hi/g.exec("PAY") // /
+---
+<p>'</p>; exec("PAY"); <p>'</p>
+---
+a++ / ' // '; exec("PAY") /2
+---
+/* a */ exec("PAY"); /* b */
+---
+/* a * / */ exec("PAY");
+---
+//<LS>exec("PAY");
+---
+const t = `\``; exec("PAY"); // `
+---
+const t = `a${`b`}c`; exec("PAY"); // `
+---
+const t = `a${"}"}`; exec("PAY"); // `
+---
+my.console.log("PAY");
+---
+with (o) { console.log("PAY"); }
+---
+x = y<!--z ' 
+exec("PAY") // '
+---
+return /"/.test(x) ? exec("PAY") : "";
+---
+const f = (x) => /"/.exec("PAY"); // "

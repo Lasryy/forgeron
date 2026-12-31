@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""Transforme l'export des événements d'un incident en tableau Markdown.
+
+Usage : python scripts/chronologie.py evenements.json > chronologie.md
+
+L'export est une liste d'objets {"heure", "auteur", "texte"} : messages du canal,
+alertes de Vigie et mises en production, dans n'importe quel ordre.
+"""
+import json
+import sys
+from datetime import datetime, timedelta, timezone
+
+# La chronologie commence 60 minutes avant la première alerte, pas à l'alerte.
+# Décidé en revue : sans l'état normal d'avant, on ne voit pas ce qui a changé.
+MARGE = timedelta(minutes=60)
+
+
+def lire(chemin):
+    with open(chemin, encoding="utf-8") as fichier:
+        evenements = json.load(fichier)
+    for e in evenements:
+        e["quand"] = datetime.fromisoformat(e["heure"]).astimezone(timezone.utc)
+    return sorted(evenements, key=lambda e: e["quand"])
+
+
+def premiere_alerte(evenements):
+    for e in evenements:
+        if e["auteur"].lower() == "vigie":
+            return e["quand"]
+    return evenements[0]["quand"]
+
+
+def main():
+    if len(sys.argv) != 2:
+        sys.exit("Usage : chronologie.py evenements.json")
+    evenements = lire(sys.argv[1])
+    if not evenements:
+        sys.exit("Export vide, rien à raconter.")
+    debut = premiere_alerte(evenements) - MARGE
+
+    sys.stdout.reconfigure(encoding="utf-8")
+    print("| Heure (UTC) | Qui | Quoi |")
+    print("|---|---|---|")
+    for e in evenements:
+        if e["quand"] < debut:
+            continue
+        texte = " ".join(e["texte"].split()).replace("|", "/")
+        print(f"| {e['quand']:%H:%M} | {e['auteur']} | {texte} |")
+
+
+if __name__ == "__main__":
+    main()

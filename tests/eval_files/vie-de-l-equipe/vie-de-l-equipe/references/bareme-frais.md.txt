@@ -1,0 +1,24 @@
+# Barème des frais
+
+MAJ septembre 2026 avec la compta. Ce sont des plafonds.
+
+| Dépense | Plafond ou condition |
+|---|---|
+| Repas en déplacement | 22 € |
+| Nuit d'hôtel | 115 €, 150 € à Paris |
+| Voiture personnelle | 0,42 € par kilomètre |
+| Train | 2e classe ; 1re classe seulement si le trajet dépasse 4 h |
+| Taxi | seulement avant 7 h ou après 22 h |
+
+Notes :
+
+- Dépense en monnaie étrangère : on prend le taux du jour de la dépense, pas celui du jour où on fait la note.
+- Les plateaux-repas ne sont pas remboursés, puisqu'on ne fait jamais de réunion entre 12 h et 14 h.
+
+## Exemple
+
+Une journée chez un client, 130 km aller-retour avec sa voiture, repas à 26 € :
+
+- route : 130 × 0,42 € = 54,60 €
+- repas : 22 €, le plafond
+- total : 76,60 €

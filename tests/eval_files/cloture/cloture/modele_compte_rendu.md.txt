@@ -1,0 +1,36 @@
+<!-- Modèle de compte rendu, Solène, 19 janvier 2026.
+     À copier dans le dossier du mois sous le nom CR_cloture_AAAA-MM.md -->
+
+# Clôture {mois} {année}
+
+Verrouillée le {date}, J+{n}.
+
+## En bref
+
+<!-- ce que Maëlle doit retenir si elle ne lit que ces lignes -->
+
+## Chiffres du mois
+
+| k€ | Réel | Budget | Écart |
+|---|---:|---:|---:|
+| Chiffre d'affaires | | | |
+| Achats consommés | | | |
+| Marge brute | | | |
+| Charges externes | | | |
+| Personnel | | | |
+| Dotations | | | |
+| Résultat d'exploitation | | | |
+
+## Écarts commentés
+
+1.
+
+## Points ouverts
+
+<!-- jamais vide : s'il n'y a rien, écrire « néant », sinon on se demande si c'est un oubli -->
+
+## Écritures visées par Maëlle
+
+| Pièce | Objet | Montant | Date du visa |
+|---|---|---:|---|
+| | | | |

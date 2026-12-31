@@ -1,0 +1,60 @@
+# Communication pendant un incident
+
+Deux publics, deux besoins.
+L'équipe veut des faits pour travailler ; les clients veulent savoir s'ils peuvent commander.
+
+## En interne
+
+L'ouverture d'une S1 ou d'une S2 s'annonce dans `#prod-incidents`, et pas ailleurs.
+C'est le seul canal que le support, la logistique et la direction gardent sous les yeux, de jour comme de nuit.
+
+Une annonce qui va bien :
+
+> INC-2026-041, S2, panier. 8 % de commandes en échec depuis 03:12 UTC. On suit dans #inc-20260312-panier.
+
+Une annonce qui ne va pas :
+
+> Souci sur le panier, on regarde.
+
+Ensuite, un point de situation part dans le canal de l'incident toutes les 20 minutes, même s'il tient en « rien de neuf ».
+Sans ça, chacun vient aux nouvelles de son côté et l'opérateur passe son temps à répondre.
+
+Dans tous ces messages, un client se désigne par son numéro de commande, jamais par son nom, son courriel ou son adresse.
+
+## Le support client
+
+Le support est prévenu avant la parution sur la page de statut, jamais après.
+Ce sont eux qui décrochent dans la minute, et ils ont horreur d'apprendre une panne par un client.
+
+## La page de statut
+
+Adresse : `https://statut.varelune.invalid`.
+
+Pour une S1, le premier message paraît dans les 10 minutes qui suivent la déclaration.
+
+| | Ce qu'on respecte |
+|---|---|
+| Longueur | 280 caractères au plus, espaces compris |
+| Cause | ni la cause technique, ni le nom d'un prestataire |
+| Promesse | aucune heure de rétablissement ; on donne l'heure du prochain message |
+
+Un bon message :
+
+> Depuis 4 h 10, une partie des commandes n'aboutit pas. Celles déjà confirmées seront livrées. Prochain message à 4 h 45.
+
+Le client sait ce qui ne marche pas, ce qui marche encore, et quand revenir.
+
+Un mauvais, tiré d'une vraie nuit :
+
+> La base de notre hébergeur a saturé, tout sera rétabli d'ici une demi-heure.
+
+Trois fautes en une ligne : la cause, le prestataire, la promesse.
+
+## Les partenaires marchands
+
+Quand une S1 dépasse une heure, ils reçoivent un courriel envoyé depuis `incidents@varelune.invalid`.
+Ils ont eux aussi des clients à prévenir.
+
+## La presse
+
+On ne répond pas à un journaliste, même pour dire qu'on ne sait pas : on transmet à `presse@varelune.invalid`.

@@ -1,0 +1,27 @@
+---
+name: conventions-python
+description: Conventions Python de l'équipe Halebrune. À utiliser pour écrire ou modifier du code Python.
+---
+
+# Conventions Python Halebrune
+
+Repris de la page Python du wiki. On suit la PEP 8.
+
+- 4 espaces d'indentation, pas de tabulation
+- `snake_case` pour les fonctions et les variables, `PascalCase` pour les classes, `MAJUSCULES` pour les constantes
+- imports en haut du fichier : bibliothèque standard, puis dépendances, puis projet
+- annotations de type sur les fonctions publiques
+- f-strings plutôt que `%` ou `.format()`
+- `with open(...)` pour les fichiers
+- pas de valeur par défaut mutable dans les arguments
+- pas de `except:` nu, attraper l'exception la plus précise possible
+- une docstring par fonction publique
+- compréhensions de liste tant que ça reste lisible
+
+```python
+def moyenne(valeurs: list[float]) -> float:
+    """Renvoie la moyenne d'une liste non vide."""
+    return sum(valeurs) / len(valeurs)
+```
+
+Travailler dans un environnement virtuel et figer les versions des dépendances.

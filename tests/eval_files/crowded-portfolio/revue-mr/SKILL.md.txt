@@ -1,0 +1,23 @@
+---
+name: revue-mr
+description: Relire une merge request de Batelier ou d'Amarre. Utiliser quand on demande une revue de code, la relecture d'un diff ou un avis avant de fusionner.
+allowed-tools: Read, Grep, Glob
+---
+
+# Revue d'une MR
+
+Avant même de lire : au-delà de 400 lignes modifiées (sans les fichiers de verrou ni les jeux de données), on ne relit pas, on demande un découpage.
+
+Ensuite, dans cet ordre :
+
+1. un ticket `HBR-` dans le titre. Sinon on refuse, sauf étiquette `coquille`
+2. un délai maximal sur chaque appel réseau : 5 s, et 12 s pour la banque
+3. aucun montant en `float`, que des centimes entiers
+4. un test qui échoue sans le correctif
+5. le reste
+
+`paiement/` et `cautions/` demandent deux relecteurs, dont Karim ou Solène. Solène ne lit pas le code, elle lit les cas de test, et c'est elle qui a trouvé le bug de mai.
+
+Chaque remarque commence par `bloquant`, `question` ou `détail`. Seul un `bloquant` empêche de fusionner. Trois `détail` au plus par MR.
+
+Tout part dans un seul commentaire à la fin, pas au fil de l'eau. Rien à redire : « ok pour moi », sans compliments.

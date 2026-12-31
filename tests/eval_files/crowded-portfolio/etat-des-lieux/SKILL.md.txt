@@ -1,0 +1,20 @@
+---
+name: etat-des-lieux
+description: "Génère ou corrige le PDF d'état des lieux d'un bateau, au départ et au retour. À utiliser pour le gabarit, les photos, la signature ou un litige de caution.
+version: 1.1
+---
+
+# État des lieux
+
+Un PDF par sens : `EDL_<dossier>_D.pdf` au départ, `EDL_<dossier>_R.pdf` au retour.
+
+Neuf photos, toujours dans cet ordre, sinon les quais ne s'y retrouvent pas : proue, tribord, poupe, bâbord, hélice, poste de pilotage, cuisine, salle d'eau, compteur moteur. Au retour les dégâts viennent après, on n'enlève rien.
+
+- photos ramenées à 1600 px de large, position GPS effacée
+- le compteur moteur est aussi recopié en chiffres sous la photo
+- signature sur la dernière page seulement
+- pas signé au bout de 48 h : le document passe en `tacite` et vaut accord
+
+## Dégâts
+
+En dessous de 75 € on ne facture pas. Au-dessus, il faut un devis sous 6 jours, sinon la caution est libérée en entier même si les torts sont clairs. L'hélice est à part, forfait de 190 € sans devis.
