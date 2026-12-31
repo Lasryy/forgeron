@@ -88,9 +88,9 @@ def once(rule):
     def known(self, node):
         key = (rule, id(node))
         if key not in self.known:
-            self.known[key] = None
-            self.known[key] = rule(self, node)
-        return self.known[key]
+            self.known[key] = None, node            # kept: once a node is thrown away, the next one gets its address, and would get its answer
+            self.known[key] = rule(self, node), node
+        return self.known[key][0]
     return known
 
 
