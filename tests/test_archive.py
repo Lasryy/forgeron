@@ -26,7 +26,7 @@ class OpenSkill(TempCase):
         path = self.tmp / name
         with zipfile.ZipFile(path, "w") as zf:
             for entry, data in entries:
-                zf.writestr(entry, data)
+                zf.writestr(entry or zipfile.ZipInfo(""), data)        # Python 3.9 reads the last letter of a name given as text: here, there is none
         return path
 
     def test_opens_an_archive_with_a_root_folder(self):
