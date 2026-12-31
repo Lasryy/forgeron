@@ -1,0 +1,6 @@
+interface:
+  display_name: "Forgeron"
+  short_description: "Crée, améliore, fusionne, audite et trie tes Agent Skills"
+  icon_small: "./assets/icon.svg"
+  brand_color: "#E8590C"
+  default_prompt: "Avec $forgeron, fais un skill de ce qu'on vient de faire."

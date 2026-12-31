@@ -23,7 +23,7 @@ description: >-
   requests between two tags. Use when the user prepares a release, asks for
   release notes, a changelog entry, or what changed since the last version.
   Also for French requests: notes de version, préparer une release, mettre à
-  jour le CHANGELOG. Not for commit messages.
+  jour le CHANGELOG. Not for commit messages (see writing-commit-messages).
 license: MIT
 compatibility: Requires git; the gh CLI improves PR titles but is optional.
 metadata:
@@ -35,7 +35,7 @@ metadata:
 ## Workflow
 ```
 - [ ] 1. Identifier les tags : dernier tag publié → HEAD (ou ceux donnés)
-- [ ] 2. Collecter : python3 scripts/collect_changes.py --from <tag> --to HEAD
+- [ ] 2. Collecter, depuis le dossier du projet : python3 <dossier du skill>/scripts/collect_changes.py --from <tag> --to HEAD
 - [ ] 3. Trier et réécrire pour l'utilisateur final
 - [ ] 4. Remplir assets/release-notes-template.md
 - [ ] 5. Valider contre la checklist ; corriger ; revalider

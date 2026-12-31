@@ -1,108 +1,131 @@
-# L'art d'écrire la description
+# Écrire la description, et le nom
 
 ## Sommaire
-1. Ce que fait la description
+1. Ce que l'agent voit vraiment
 2. Formule
 3. Règles
-4. Bons et mauvais exemples
-5. Descriptions bilingues
-6. Atelier : variantes, tests, choix
-7. Cas particuliers (Claude Code, Codex, Cursor)
+4. Avant → après
+5. Plusieurs langues
+6. Atelier : demandes, variantes, choix
+7. Particularités par agent
 
-## 1. Ce que fait la description
+## 1. Ce que l'agent voit vraiment
 
-Au démarrage, l'agent ne voit de chaque skill que `name` et `description`. Il décide seul, de façon probabiliste, de charger un corps. La description porte donc **tout** le déclenchement : c'est à la fois la doc et la condition de sélection.
+Avant de choisir un skill, l'agent lit son nom et, **au mieux**, sa description.
 
-Deux faits à garder en tête :
-- les agents **sous-déclenchent** plutôt qu'ils ne sur-déclenchent : sois explicite, voire un peu insistant ;
-- un agent ne consulte un skill que pour une tâche qu'il ne sait pas déjà bien faire seul : une demande triviale ne déclenche rien, quelle que soit la description.
+| Agent | Dans la liste des skills |
+|---|---|
+| Claude Code | nom et description, coupée à 1 536 caractères. Quand la liste déborde, la description des skills les moins utilisés disparaît **en entier**, sans rien afficher (sauf avec `--debug` ou `/doctor`) |
+| Codex (depuis 0.176) | le nom seul, par défaut |
+| Cursor | descriptions raccourcies, puis retirées quand il y a trop de skills ([réponse de l'éditeur](https://forum.cursor.com/t/skill-descriptions-are-truncated-in-initial-agent-context/163761), 22 juin 2026) |
+| Les autres | nom et description |
+
+Ce qu'il faut en tirer :
+- Le **nom** doit se comprendre seul : une action et un objet (`write-release-notes`, pas `release`).
+- Les **100 premiers caractères** portent l'objet et le déclencheur principal.
+- Un skill ne part pas ? Vérifie que sa description est **visible** avant d'en changer les mots. Puis cherche toutes les causes à la fois : aucun mot de la demande, pas de « quand », autre langue, voisin plus précis. En corriger une seule le laisse souvent muet.
+- Un agent ne charge pas un skill pour ce qu'il sait faire seul. Une demande triviale ne prouve rien.
 
 ## 2. Formule
 
 ```
-[Capacités concrètes, verbes à la 3e personne] + [objets, formats, outils nommés]
-Use when [intentions de l'utilisateur, formulations réelles, cas où il ne nomme pas le domaine].
-[Optionnel] Also for <langue> requests: [mots déclencheurs dans cette langue].
-[Optionnel] Not for [voisins proches qui relèvent d'un autre skill].
+[Ce que fait le skill : verbe, objet, formats et outils nommés].
+Use when [la demande, avec les mots de l'utilisateur, même quand il ne nomme pas le sujet].
+[Ce qu'il fait et que le skill voisin ne fait pas.]
+Also for French requests: [mots-clés dans cette langue].
+Not for [le besoin du voisin le plus proche] (see [son nom]).
 ```
+
+Sans voisin, enlève la dernière ligne. Si aucun skill ne répond à ce besoin, enlève seulement la parenthèse.
+
+**Si l'agent oublie le skill** (il fouille d'abord les fichiers, ou répond de tête), commence par dire quand le charger :
+
+```
+Load this skill first whenever the user talks about [l'objet, avec les mots qu'il tape], before [ce que l'agent fait à la place], even when [le cas où il l'oublie].
+```
+
+Mesuré sur Forgeron, avec des demandes neuves écrites sans voir la description, et sans aucun départ à tort :
+- seul avec un petit modèle, 18 besoins reconnus sur 20 au lieu de 5 ; avec un modèle moyen, 20 au lieu de 18 ;
+- avec le petit modèle, au milieu de 34 autres skills, les mots choisis comptent aussi : « whenever the user talks about a skill » donne 40 besoins reconnus sur 54, « for any request about an Agent Skill » 28 ;
+- la même consigne placée vers la fin aide deux fois moins.
+
+Réserve cette ouverture à un sujet étroit, quand un essai `live` montre l'oubli : si tous tes skills veulent passer en premier, aucun ne passe.
+
+Quand des skills se ressemblent, trois choses aident à choisir, dans cet ordre : la différence avec le voisin, un nom clair, une exclusion qui vise un vrai voisin ([étude](https://arxiv.org/html/2611.00544) sur 731 skills : 36 % de bons choix au départ, 76 % avec les trois). `find_conflicts.py --skill <skill>` nomme les voisins et prépare la phrase.
 
 ## 3. Règles
 
 | Règle | Pourquoi | Contrôle |
 |---|---|---|
-| ≤ 1 024 caractères, non vide | limite du standard | E022/E023 |
-| Aucun `<`, `>` ni balise XML | refusé par Anthropic, mal affiché dans Claude Code | E024 |
-| 3e personne (« Creates », « Génère ») | injectée dans le prompt système | W025 |
+| 1 à 1 024 caractères ; vise 200 à 500 | limite du standard ; chaque skill installé coûte à chaque message | E022, E023, lint |
+| Ni `<`, ni `>`, ni balise | refusés par Anthropic | E024 |
+| 3e personne (« Creates », « Génère ») | le texte est inséré dans la consigne système | W025 |
 | Une clause « quand » (« Use when », « À utiliser quand ») | l'agent doit savoir quand agir | W026 |
-| Essentiel dans les ~200 premiers caractères | troncatures Codex, Claude Code, claude.ai | lint |
-| Intentions de l'utilisateur, pas mécanique interne | l'agent compare à la demande | relecture |
-| Mots réellement tapés : termes métier, extensions (`.xlsx`), synonymes, abréviations | correspondance avec la demande | relecture |
-| Bornes quand un voisin existe (« Not for… ») | évite de voler les déclenchements | `find_conflicts.py` |
+| Les mots réellement tapés : métier, extensions (`.xlsx`), abréviations | l'agent compare à la demande | relecture |
 | Pas de résumé du déroulé | l'agent suivrait le résumé au lieu du skill | relecture |
-| Quelques phrases, pas un paragraphe-fleuve | coût payé à chaque requête, pour chaque skill | lint |
+| Un ton calme : ni majuscules, ni « ALWAYS » | insister aide peu, et fait partir le skill à tort sur les modèles récents ; dire **quand** le charger suffit | relecture |
 
-## 4. Bons et mauvais exemples
+## 4. Avant → après
 
-| ✗ À éviter | ✓ Mieux |
+| À éviter | Mieux |
 |---|---|
 | `Helps with documents` | `Creates, edits and comments .docx files, including tracked changes. Use when the user asks for a Word document, a .docx, a redline or contract edits.` |
-| `API helper` | `Writes code that calls the Gemini API for text, chat, image generation and streaming. Use when code imports google.genai or the user mentions Gemini.` |
+| `API helper` | `Writes code that calls the Gemini API for text, chat, images and streaming. Use when code imports google.genai or the user mentions Gemini.` |
 | `I help you review code` | `Reviews Python changes against the team checklist (typing, errors, tests, security). Use when the user asks for a code review, a PR review or feedback on a diff.` |
-| `Use for anything about data` | `Cleans and summarizes CSV/TSV exports from the CRM. Use when the user shares a CRM export or asks about leads, pipeline or churn in a spreadsheet. Not for Excel formula editing.` |
-| `Génère des comptes rendus.` | `Rédige des comptes rendus de réunion au format maison (décisions, actions, responsables, échéances). À utiliser quand l'utilisateur colle des notes brutes, une transcription, ou demande un CR ou un compte rendu.` |
-| `description: Use when: release` (YAML cassé) | `description: >-` suivi du texte sur les lignes suivantes |
+| `Use for anything about data` | `Cleans and summarizes CSV exports from the CRM. Use when the user shares a CRM export or asks about leads, pipeline or churn. Not for Excel formulas (see editing-spreadsheets).` |
+| `Génère des comptes rendus.` | `Rédige des comptes rendus de réunion au format maison (décisions, actions, responsables, échéances). À utiliser quand l'utilisateur colle des notes brutes, une transcription, ou demande un CR.` |
+| `description: Use when: release` (YAML cassé) | `description: >-` puis le texte à la ligne |
 
-## 5. Descriptions bilingues
+## 5. Plusieurs langues
 
-- Si les utilisateurs écrivent en français **et** en anglais, la description contient les déclencheurs des deux langues. Phrase principale dans la langue dominante, puis : `Also for French requests: …` ou `Aussi pour les demandes en anglais : …`.
-- Mets les mots-clés, pas des traductions complètes : « créer un skill, faire un skill de ce qu'on vient de faire, auditer un skill ».
-- Les tests de déclenchement contiennent des requêtes dans chaque langue, avec registre familier et fautes de frappe.
-- Garde les termes techniques tels que les gens les tapent (« PR », « commit », « release notes » sont souvent écrits en anglais par des francophones).
+Si les utilisateurs écrivent en français **et** en anglais, garde une phrase principale dans la langue dominante, puis ajoute les mots-clés de l'autre : `Also for French requests: créer un skill, auditer un skill`. Des mots-clés, pas une traduction. Garde les termes tels qu'on les tape : « PR », « commit », « release notes ». Teste avec des demandes dans chaque langue. Sur Forgeron, décrit ainsi, un modèle moyen reconnaît les demandes françaises aussi bien que les anglaises ; ce que ferait une description en une seule langue n'a pas été mesuré.
 
-## 6. Atelier : variantes, tests, choix
+## 6. Atelier : demandes, variantes, choix
 
 ```
 Atelier description :
-- [ ] 1. Écrire ~20 requêtes de test (8–10 positives, 8–10 quasi-pièges négatifs)
-- [ ] 2. Séparer 60 % entraînement / 40 % validation
-- [ ] 3. Rédiger 3 à 5 variantes structurellement différentes
-- [ ] 4. Tester chaque variante (static puis live), 3 essais par requête
-- [ ] 5. Corriger à partir des échecs d'entraînement seulement
-- [ ] 6. Garder la meilleure variante sur la validation
-- [ ] 7. Contrôle final sur 5–10 requêtes neuves
+- [ ] 1. Écrire 16 à 20 demandes : moitié à déclencher, moitié voisines
+- [ ] 2. Mesurer la description actuelle (static)
+- [ ] 3. Écrire 2 ou 3 variantes de structure différente
+- [ ] 4. Comparer (static, puis live pour les deux meilleures)
+- [ ] 5. Réécrire une fois à partir de toutes les erreurs
+- [ ] 6. Choisir sur les demandes de validation
 ```
 
-**1. Requêtes.** Réalistes : chemins de fichiers, contexte personnel (« mon chef veut… »), noms de colonnes, fautes, abréviations, longueurs variées. Les meilleures positives sont celles où le lien avec le skill n'est **pas** évident. Les meilleures négatives sont des **quasi-pièges** : mêmes mots, autre besoin. « Écris une fonction fibonacci » n'est pas un bon négatif pour un skill PDF : il ne teste rien.
+**1. Demandes** (`evals/trigger_queries.json`). Réalistes : chemins, contexte (« mon chef veut… »), fautes, longueurs variées.
+- À déclencher : des **directes** et au moins 4 **indirectes**, qui décrivent le besoin sans reprendre les mots de la description. C'est là que les skills échouent.
+- À ne pas déclencher : des **voisines**, avec les mêmes mots pour un autre besoin. « Écris une fonction fibonacci » n'apprend rien sur un skill PDF.
 
-Format (`evals/trigger_queries.json`) :
 ```json
 [
   {"query": "mon chef m'a envoyé Q4_final_v2.xlsx, il veut une colonne marge en % (CA en C, coûts en D)", "should_trigger": true},
-  {"query": "convertis ce json en yaml vite fait", "should_trigger": false}
+  {"query": "fais-moi trois diapos à partir de ce tableau excel de marges", "should_trigger": false}
 ]
 ```
 
-**3. Variantes.** Change la structure, pas trois synonymes : (a) capacités puis « Use when » ; (b) intention d'abord (« When the user has… ») ; (c) liste de déclencheurs ; (d) version avec bornes « Not for » ; (e) version courte < 300 caractères.
+**3. Variantes.** Change la structure, pas trois synonymes : capacités puis « Use when » ; intention d'abord (« When the user has… ») ; version deux fois plus courte ; version avec frontière (« Not for… (see …) »).
 
-**4. Tester.**
+**4. Comparer.**
 ```bash
-python3 "$FORGERON/scripts/trigger_eval.py" <skill> evals/trigger_queries.json --mode static --variants variantes.json
-python3 "$FORGERON/scripts/trigger_eval.py" <skill> evals/trigger_queries.json --mode live --runs 3 --split 0.6
+python3 "$FORGERON/scripts/trigger_eval.py" <skill> <skill>/evals/trigger_queries.json --mode static --variants variantes.json
+python3 "$FORGERON/scripts/trigger_eval.py" <skill> <skill>/evals/trigger_queries.json --mode live --runs 3 --variants meilleure.json --with-installed
 ```
-`variantes.json` est une liste de chaînes. Le mode `static` classe ta description parmi celles des skills installés : rapide, gratuit, approximatif. Le mode `live` lance `claude -p` et observe l'appel réel du skill. Pour Codex, Gemini CLI et Cursor, suis le protocole manuel de `evaluation.md`.
+- `variantes.json` est une liste de textes. Une variante trop longue ou avec un chevron est écartée d'office.
+- `static` compare des mots, gratuitement. Sur 34 demandes neuves, il n'a été d'accord avec de vrais essais qu'une fois sur deux, en ratant surtout les indirectes : sers-t'en pour trouver les mots absents et les voisins, jamais pour conclure. Il dit aussi ce que donnerait **le nom seul**, tout ce que Codex montre par défaut.
+- `live` lance Claude Code et coûte des tokens : demande l'accord. Sans `--with-installed`, le skill est seul : c'est le meilleur cas, pas la réalité. Au milieu de 34 autres skills, sur les mêmes 20 demandes, Forgeron part encore 20 fois avec un modèle moyen, mais 8 fois au lieu de 18 avec un petit. Si une copie du skill est déjà installée, remplace cette option par `--competitors ~/.claude/skills`, sinon Claude Code testerait l'ancienne copie.
+- Une variante n'est dite « meilleure » que si le hasard ne suffit pas à l'expliquer : il faut au moins 6 demandes qui changent dans le même sens. Sinon, « différence non prouvée » : garde la description actuelle, ou ajoute des demandes.
+- Avec `--split 0.6`, un écart de 30 points ou plus entre entraînement et validation veut dire que le périmètre recouvre celui d'un voisin : revois la frontière, pas le texte.
 
-**5. Corriger.**
-- Faux négatifs → description trop étroite : élargis la catégorie, ajoute le contexte d'usage (« même s'il ne dit pas… »).
-- Faux positifs → trop large : précise ce que le skill ne fait pas, marque la frontière avec le voisin.
-- N'ajoute **jamais** les mots exacts d'une requête ratée : c'est du sur-apprentissage. Cherche la catégorie qu'elle représente.
-- Bloqué après plusieurs essais ? Change de structure plutôt que de retoucher.
-- Revérifie la limite de 1 024 caractères : les descriptions grossissent pendant l'optimisation.
+**5. Réécrire.** Une réécriture à partir de toutes les erreurs suffit, deux au plus.
+- Demandes manquées : élargis la catégorie, ajoute le contexte d'usage. Si `trigger_eval.py` dit que l'agent cherche d'abord dans les fichiers, change plutôt l'ouverture (section 2).
+- Déclenchements à tort : dis ce que le skill ne fait pas, et quel voisin le fait.
+- **N'ajoute jamais les mots exacts d'une demande ratée** : cherche la catégorie qu'elle représente.
 
-**6. Choisir** la variante au meilleur taux sur la **validation**, pas sur l'entraînement : la dernière n'est pas forcément la meilleure. Environ 5 itérations suffisent ; si rien ne bouge, ce sont peut-être les requêtes (trop faciles, trop dures, mal étiquetées).
+**6. Choisir** la meilleure sur la **validation**, si l'écart est prouvé. Si l'entraînement dépasse encore nettement la validation une fois la frontière revue, les deux skills se recouvrent : fusionne ou redécoupe ([merging.md](merging.md)), ne retouche plus le texte.
 
-## 7. Cas particuliers
+## 7. Particularités par agent
 
-- **Claude Code** : `when_to_use` s'ajoute à la description (plafond commun de 1 536 caractères), mais n'est pas portable ; préfère tout mettre dans `description`. Un skill avec `disable-model-invocation: true` n'a plus sa description dans le contexte : sa description sert alors au menu `/` et aux humains.
-- **Codex** : implicite via la description, explicite via `$nom` ; `policy.allow_implicit_invocation: false` dans `agents/openai.yaml` coupe le déclenchement automatique.
-- **Cursor** : `paths` limite le skill à certains fichiers ; un skill dans un sous-dossier du dépôt n'apparaît que pour les fichiers de ce dossier.
-- **Gemini CLI** : chaque activation demande le consentement de l'utilisateur : une description qui sur-déclenche devient vite pénible.
+- **Claude Code** : `when_to_use` s'ajoute à la description, mais n'est pas portable. Avec `disable-model-invocation: true`, la description ne sert plus qu'au menu `/`.
+- **Codex** : choix d'après le nom par défaut, d'après la description si l'utilisateur la réactive ([platforms.md](platforms.md#codex)), appel direct par `$nom`. Teste dans le réglage réellement utilisé.
+- **Cursor** : avec `paths`, le skill reste hors de la liste tant qu'aucun fichier concerné n'est lu.
+- **Gemini CLI** : chaque activation demande l'accord de l'utilisateur. Une description trop large devient vite pénible.

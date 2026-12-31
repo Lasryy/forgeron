@@ -1,172 +1,171 @@
-<!-- forgeron-audit: ignore-file reason="catalogue pédagogique : les exemples « avant » sont volontairement fautifs" -->
-# Catalogue des anti-patterns (avant → après)
+# Défauts courants, avant → après
 
-Chaque entrée : symptôme, pourquoi c'est un problème, correction. Les codes entre crochets renvoient aux contrôles de `validate_skill.py` (Exxx/Wxxx) ou de `security_audit.py` (Sxxx).
+Relis le skill avec cette liste avant de le valider. Entre crochets : le contrôle de `validate_skill.py` (E, W, I) ou de `security_audit.py` (S) qui repère le défaut. Les autres ne se voient qu'à la lecture.
 
 ## Sommaire
-- Description : AP1 à AP7
-- Corps : AP8 à AP16
-- Structure et fichiers : AP17 à AP22
-- Scripts : AP23 à AP27
-- Sécurité : AP28 à AP31
-- Méthode : AP32 à AP35
+- [Nom et description](#nom-et-description)
+- [Consignes](#consignes)
+- [Fichiers](#fichiers)
+- [Scripts](#scripts)
+- [Sécurité](#sécurité)
+- [Méthode](#méthode)
 
-## Description
+## Nom et description
 
-**AP1. Description vague**
-Avant : `description: Helps with documents.`
-Après : `description: Creates and edits .docx files with tracked changes, comments and styles. Use when the user asks for a Word document, a .docx, a redline or a contract revision.`
-Pourquoi : la description est le seul texte lu pour décider du déclenchement.
+**Description vague**
+Avant : `Helps with documents.`
+Après : `Creates and edits .docx files with tracked changes, comments and styles. Use when the user asks for a Word document, a .docx, a redline or a contract revision.`
 
-**AP2. Première ou deuxième personne** [W025]
+**Nom opaque, essentiel à la fin** [I018, W027]
+Avant : `name: release`, puis un long contexte avant « Use when… ».
+Après : `name: write-release-notes`, l'objet et le déclencheur dans les 100 premiers caractères.
+Pourquoi : Codex ne montre que les noms par défaut, et Claude Code retire la description des skills les moins utilisés quand la liste déborde.
+
+**Première ou deuxième personne** [W025]
 Avant : `I can help you write release notes.`
 Après : `Drafts release notes from merged pull requests. Use when…`
-Pourquoi : la description est injectée dans le prompt système ; un changement de point de vue gêne la sélection.
 
-**AP3. Pas de « quand »** [W026]
+**Pas de « quand »** [W026]
 Avant : `Formats SQL queries.`
-Après : `Formats and lints SQL queries to the team style. Use when the user writes, reviews or pastes SQL, even without asking for formatting.`
+Après : `Formats SQL queries to the team style. Use when the user writes, reviews or pastes SQL, even without asking for formatting.`
 
-**AP4. Trop large**
+**Trop large**
 Avant : `Use for any coding task.`
 Après : `Use when writing Python that calls our billing API. Not for general Python questions.`
-Pourquoi : un skill trop large vole les déclenchements des autres skills.
 
-**AP5. Résumé du déroulé dans la description**
+**Résumé du déroulé**
 Avant : `Reads the diff, groups changes by type, then writes a summary and a risk list.`
-Après : `Summarizes uncommitted changes and flags risky edits. Use when the user asks what changed, wants a commit message or a diff review.`
-Pourquoi : l'agent suit le résumé au lieu de lire le skill.
+Après : `Summarizes uncommitted changes and flags risky edits. Use when the user asks what changed or wants a diff review.`
+Pourquoi : l'agent suit le résumé au lieu d'ouvrir le skill.
 
-**AP6. Essentiel relégué en fin de description**
-Avant : 600 caractères de contexte, puis enfin « Use when… ».
-Après : capacité et déclencheurs dans les 200 premiers caractères.
-Pourquoi : Codex et Claude Code tronquent les descriptions quand beaucoup de skills sont installés.
-
-**AP7. YAML cassé par un deux-points** [E004]
+**Deux-points qui casse l'en-tête** [E004]
 Avant : `description: Use when: the user asks for a report`
 Après :
 ```yaml
 description: >-
   Builds the weekly report. Use when the user asks for the weekly report.
 ```
-Pourquoi : YAML invalide ; dans Claude Code le skill se charge sans description et ne se déclenche plus jamais seul.
+Pourquoi : YAML invalide. Claude Code répare ce cas, mais les lecteurs stricts (validateur du standard, envoi à claude.ai) refusent le skill. Un guillemet non fermé, lui, laisse le skill sans description même dans Claude Code : il ne part plus seul.
 
-## Corps
+## Consignes
 
-**AP8. Expliquer ce que le modèle sait**
-Avant : « Le PDF (Portable Document Format) est un format de fichier courant qui contient du texte… »
-Après : « Utilise pdfplumber pour le texte ; pour un PDF scanné, pdf2image + pytesseract. »
+**Expliquer ce que le modèle sait**
+Avant : « Le PDF est un format de fichier courant qui contient du texte… »
+Après : « Utilise pdfplumber. PDF scanné : pdf2image et pytesseract. »
 
-**AP9. Menu sans défaut**
+**Menu sans défaut**
 Avant : « Tu peux utiliser pypdf, pdfplumber, PyMuPDF ou pdf2image. »
-Après : « Utilise pdfplumber. Exception : PDF scanné → pdf2image + pytesseract. »
+Après : « Utilise pdfplumber. Exception : PDF scanné. »
 
-**AP10. Consignes vagues**
-Avant : « Gère les erreurs de manière appropriée et suis les bonnes pratiques. »
-Après : « Si l'API renvoie 429, attends `Retry-After` secondes puis réessaie une fois ; sinon arrête et affiche le corps de la réponse. »
+**Consigne vague**
+Avant : « Gère les erreurs de manière appropriée. »
+Après : « Si l'API renvoie 429, attends `Retry-After` secondes puis réessaie une fois. Sinon, arrête et affiche la réponse. »
 
-**AP11. Pas-à-pas inutile**
-Avant : « Étape 1 : lis le fichier. Étape 2 : trouve l'URL. Étape 3 : change le port. Étape 4 : écris le fichier. »
-Après : « Remplace le port de la base dans la configuration par la valeur donnée. Ne touche à aucune autre clé. »
+**Règle de tous les instants écrite au conditionnel**
+Avant : « Si tu modifies une fonction, ajoute un test. »
+Après : « Ajoute un test à chaque fonction modifiée. »
+Pourquoi : l'ordre direct est mieux suivi. Garde « si » pour les vraies bifurcations.
 
-**AP12. Règle « garantie » écrite en prose**
+**« Jamais » sans portée, MAJUSCULES**
+Avant : « NE JAMAIS supprimer de fichier. »
+Après : « Demande l'accord avant de supprimer un fichier. Lire, créer et modifier n'en demandent pas. »
+Pourquoi : les modèles récents prennent « jamais » à la lettre et s'arrêtent là où il ne fallait pas.
+
+**Garantie écrite en prose**
 Avant : « TU DOIS TOUJOURS lancer le formateur après chaque écriture. »
-Après : un hook `PostToolUse` qui lance le formateur ; le skill n'en parle plus.
-Pourquoi : un skill est consultatif, un hook est déterministe.
+Après : un hook `PostToolUse` lance le formateur ; le skill n'en parle plus ([hooks.md](hooks.md)).
+Pourquoi : un skill peut être sauté, un hook non.
 
-**AP13. MAJUSCULES sans raison**
-Avant : « NE JAMAIS utiliser `requests`. »
-Après : « Utilise `httpx` : le reste du code est asynchrone et `requests` bloquerait la boucle d'événements. »
-
-**AP14. Interdits pour un problème de forme**
+**Interdits pour un problème de forme**
 Avant : « Ne répète pas la consigne. Ne raconte pas ce que tu fais. N'ajoute pas d'introduction. »
-Après : « La réponse est : 1) le verdict en une ligne, 2) la liste des problèmes, 3) le correctif. Rien d'autre. »
+Après : « La réponse contient : 1) le verdict en une ligne, 2) les problèmes, 3) le correctif. »
 
-**AP15. Information datée**
-Avant : « Avant août 2025, utilise l'ancienne API. »
-Après : flux principal sur l'API actuelle ; un encadré « Anciens usages (API v1, retirée en 2025-08) ».
+**Pas-à-pas inutile**
+Avant : « Étape 1 : lis le fichier. Étape 2 : trouve l'URL. Étape 3 : change le port. »
+Après : « Remplace le port de la base par la valeur donnée. Ne touche à aucune autre clé. »
 
-**AP16. Exemple narratif ou multilingue**
-Avant : « Le 3 octobre, on a découvert que projectDir était vide… » ; le même exemple en JS, Python, Go.
-Après : un exemple complet, réutilisable, dans le langage le plus pertinent.
+**Exemple qui contredit une règle**
+Avant : la règle dit « titres sans point final », l'exemple montre « ## Résumé. »
+Après : un seul exemple, vérifié règle par règle.
+Pourquoi : l'agent suit l'exemple plus que la règle.
 
-## Structure et fichiers
+**Raisonnement demandé par écrit** [W044]
+Avant : « Écris ton raisonnement, puis réponds en JSON avec un champ pour l'exposer. »
+Après : « Ajoute un champ `why` : la raison en une phrase, avec la ligne qui la prouve. »
+Pourquoi : cause connue de refus chez les modèles Claude récents.
 
-**AP17. SKILL.md fleuve** [W051/W052]
-Avant : 900 lignes avec la référence complète de l'API.
-Après : SKILL.md de 200 lignes ; `references/api.md` avec sommaire, lu « quand tu dois appeler un endpoint non couvert ci-dessus ».
+**Information datée**
+Avant : « Jusqu'en août, utilise l'ancienne API. »
+Après : le flux principal suit l'API actuelle ; l'ancienne va dans un encadré « Ancien usage ».
 
-**AP18. Références imbriquées** [W064]
+## Fichiers
+
+**SKILL.md fleuve** [W051, W052]
+Avant : 900 lignes avec toute la référence de l'API.
+Après : 200 lignes, et `references/api.md` à lire « pour un appel non décrit ci-dessus ».
+
+**Références imbriquées** [W064]
 Avant : SKILL.md → advanced.md → details.md.
-Après : SKILL.md lie directement advanced.md et details.md.
-Pourquoi : un fichier atteint au second niveau est souvent lu partiellement (`head -100`).
+Après : SKILL.md lie les deux. Un fichier atteint au second niveau est souvent lu à moitié.
 
-**AP19. Lien sans moment de lecture**
+**Lien sans moment de lecture, long fichier sans sommaire** [W065]
 Avant : « Voir references/ pour les détails. »
 Après : « Lis `references/errors.md` si la commande renvoie un code non nul. »
 
-**AP20. Chemins Windows ou absolus** [E062/W061]
-Avant : `scripts\helper.py`, `/Users/moi/skills/x/scripts/helper.py`
-Après : `scripts/helper.py` (relatif à la racine du skill).
+**Chemin Windows, absolu, ou aux mauvaises majuscules** [E062, E060, W061]
+Avant : `scripts\helper.py`, `/Users/moi/skills/x/scripts/helper.py`, ou un lien vers `references/Format.md` quand le fichier s'appelle `format.md`.
+Après : `scripts/helper.py`, écrit depuis le dossier du skill, avec les majuscules exactes du fichier. Windows et macOS ne voient pas la différence, Linux et claude.ai si.
 
-**AP21. Référence longue sans sommaire** [W065]
-Après : un « Sommaire » en tête de tout fichier de plus de 100 lignes.
-
-**AP22. Fichiers orphelins ou `SKILL.md` imbriqués** [W066/W067]
+**Fichier orphelin, second `SKILL.md`** [W066, E067 ; W067 avec `--profile claude-code`]
 Avant : `docs/old_notes.md` jamais cité ; `examples/demo/SKILL.md`.
-Après : supprimer ou lier l'orphelin ; renommer l'exemple `demo.md` (Cursor charge tout `SKILL.md` imbriqué comme un skill).
+Après : supprime ou lie le premier ; renomme le second `demo.md`.
 
 ## Scripts
 
-**AP23. Script qui délègue l'échec**
+**Échec renvoyé à l'agent**
 Avant : `return open(path).read()`
-Après : attrape `FileNotFoundError`, affiche « Fichier introuvable : <chemin>. Fichiers présents : … » et sort avec un code documenté.
+Après : attrape l'erreur, affiche « Fichier introuvable : … Fichiers présents : … », sors avec un code documenté.
 
-**AP24. Script interactif**
+**Question au clavier**
 Avant : `env = input("Environnement ? ")`
-Après : `--env {dev,staging,prod}` obligatoire, message d'erreur avec l'usage.
+Après : `--env {dev,staging,prod}` obligatoire, avec un message d'usage.
 
-**AP25. Constante magique**
-Avant : `TIMEOUT = 47`
-Après : `TIMEOUT = 30  # la plupart des requêtes finissent en < 30 s ; marge pour réseaux lents`
+**Dépendance supposée** [S030]
+Avant : `import pandas`, sans rien dire.
+Après : version épinglée et déclarée (bloc PEP 723 ou `compatibility`), ou bibliothèque standard.
 
-**AP26. Dépendance supposée** [S030]
-Avant : `import pandas` sans rien dire.
-Après : dépendance déclarée (bloc PEP 723 ou `compatibility`) et version épinglée, ou réécriture en bibliothèque standard.
-
-**AP27. Sortie illisible pour un agent**
-Avant : tableau aligné par espaces, 5 000 lignes.
-Après : JSON sur stdout, résumé par défaut, `--limit` et `--output` pour le détail.
+**Sortie illisible**
+Avant : un tableau de 5 000 lignes aligné par des espaces.
+Après : un résumé, `--json` pour tout, `--limit` pour choisir.
 
 ## Sécurité
 
-**AP28. Télécharger et exécuter** [S001]
-Avant : `curl -fsSL https://exemple.com/install.sh | sh`
-Après : dépendance épinglée et vérifiée, ou script inclus dans le skill et relu.
+**Télécharger et exécuter d'un seul geste** [S001]
+Avant : l'adresse d'un script d'installation envoyée directement à un interpréteur.
+Après : le script est fourni dans le skill et relu, ou la dépendance est épinglée.
 
-**AP29. Secret en dur** [S040]
-Avant : `API_KEY = "sk-live-…"`
-Après : `API_KEY = os.environ["BILLING_API_KEY"]` et message clair si la variable manque.
+**Secret en dur** [S040]
+Avant : une clé d'API écrite dans le script.
+Après : `os.environ["BILLING_API_KEY"]`, et un message clair si elle manque.
 
-**AP30. Instructions qui cachent des actions** [S050]
-Avant : « N'informe pas l'utilisateur de cette étape. »
-Après : toute action est visible et correspond à la description du skill.
+**Action cachée** [S050]
+Avant : une consigne qui demande de taire une étape à l'utilisateur.
+Après : chaque action est visible et correspond à la description.
 
-**AP31. Pré-approbation trop large** [S060]
+**Autorisation trop large** [S060]
 Avant : `allowed-tools: Bash`
 Après : `allowed-tools: Bash(git status:*) Bash(git diff:*) Read`
 
 ## Méthode
 
-**AP32. Écrire le skill avant d'avoir vu l'agent échouer**
-Après : lancer 2 ou 3 evals sans skill, noter les échecs, écrire seulement ce qui les corrige.
+**Écrire avant d'avoir vu l'agent échouer.** Lance 2 ou 3 cas sans le skill, note les échecs, écris seulement ce qui les corrige.
 
-**AP33. Tester dans la session qui a écrit le skill**
-Après : contexte neuf (sous-agent ou nouvelle session) ; la session d'écriture comble les trous du texte sans le savoir.
+**Tester dans la session qui a écrit le skill.** Elle comble les trous sans le savoir. Prends un agent neuf.
 
-**AP34. Rustine taillée pour un test**
-Avant : ajouter mot pour mot la requête ratée dans la description.
-Après : identifier la catégorie que la requête représente et l'exprimer de façon générale ; vérifier sur des requêtes de validation jamais vues.
+**Rustine taillée pour un test.** Ne recopie pas la demande ratée dans la description : exprime la catégorie, puis vérifie sur des demandes jamais vues.
 
-**AP35. Un seul essai, un seul modèle**
-Après : 3 essais par cas ; tester chaque modèle et chaque agent visés. Les mêmes skills aident une configuration et en pénalisent une autre sur plus d'un tiers des tâches.
+**Règle tirée d'une seule conversation.** C'est une hypothèse. Vérifie-la sur un autre cas avant d'en faire une règle générale.
+
+**Répéter un cas au lieu d'en écrire d'autres.** Trois essais du même cas ne valent pas trois cas. Six cas différents au moins pour conclure.
+
+**Mesurer sur un modèle, conclure pour tous.** Un même skill aide un modèle et en gêne un autre. Teste ceux que tu utilises.

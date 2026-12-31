@@ -1,0 +1,32 @@
+{
+  "skill_name": "{{name}}",
+  "evals": [
+    {
+      "id": "main-case",
+      "prompt": "[TO COMPLETE: realistic request, with context, file names and casual wording]",
+      "expected_output": "[TO COMPLETE: the successful result, described concretely]",
+      "files": [],
+      "assertions": [
+        "[TO COMPLETE: verifiable statement, true only when the result is good; name the output file, if there is one]"
+      ]
+    },
+    {
+      "id": "variant-case",
+      "prompt": "[TO COMPLETE: another wording, input or language]",
+      "expected_output": "[TO COMPLETE: the expected result]",
+      "files": [],
+      "assertions": [
+        "[TO COMPLETE: verifiable statement, true only when the result is good; name the output file, if there is one]"
+      ]
+    },
+    {
+      "id": "edge-case",
+      "prompt": "[TO COMPLETE: empty, invalid or ambiguous input]",
+      "expected_output": "[TO COMPLETE: the expected behaviour, for example a clear message]",
+      "files": [],
+      "assertions": [
+        "[TO COMPLETE: verifiable statement, true only when the result is good; name the output file, if there is one]"
+      ]
+    }
+  ]
+}
